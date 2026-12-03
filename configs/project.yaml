@@ -1,0 +1,180 @@
+# ==============================================================================
+# AI-Driven Multimodal Phishing Detection and Response System
+# Master Experiment Configuration
+# ==============================================================================
+
+project:
+  name: "multimodal-phishing-detection"
+  version: "0.1.0"
+  description: "Multimodal investigation of URL, HTML/DOM, and Screenshot features for phishing detection"
+  author: "Information Security Research Group"
+  institution: "University Final-Semester Research"
+
+environment:
+  seed: 42
+  deterministic: true
+  device: "auto"          # Options: "auto", "cuda", "cpu"
+  num_workers: 4
+  log_level: "INFO"
+
+paths:
+  # Data directories
+  raw_data_dir: "data/raw"
+  processed_data_dir: "data/processed"
+  splits_dir: "data/splits"
+  
+  # Model checkpoints and serialized artifacts
+  models_dir: "models"
+  url_models_dir: "models/url"
+  html_models_dir: "models/html"
+  visual_models_dir: "models/visual"
+  fusion_models_dir: "models/fusion"
+  
+  # Reports, figures, and experiment tracking
+  experiments_dir: "experiments"
+  figures_dir: "reports/figures"
+  logs_dir: "logs"
+
+dataset:
+  # Train / Validation / Test split ratios (strictly fixed for research integrity)
+  split_ratios:
+    train: 0.70
+    val: 0.15
+    test: 0.15
+  stratified: true
+  leakage_prevention:
+    split_by_domain: false   # Optional domain-grouped split to test zero-day domain generalization
+    enforce_disjoint_ids: true
+
+modalities:
+  # ----------------------------------------------------------------------------
+  # Modality 1: URL Lexical and Structural Features
+  # ----------------------------------------------------------------------------
+  url:
+    enabled: true
+    feature_extraction:
+      extract_lexical: true
+      extract_structural: true
+      extract_entropy: true
+      extract_keyword_flags: true
+      max_url_length: 2048
+    model:
+      classifier_type: "xgboost"  # Options: "xgboost", "random_forest", "logistic_regression"
+      params:
+        n_estimators: 200
+        max_depth: 6
+        learning_rate: 0.05
+        subsample: 0.8
+        random_state: 42
+
+  # ----------------------------------------------------------------------------
+  # Modality 2: HTML/DOM and Webpage Text Features
+  # ----------------------------------------------------------------------------
+  html:
+    enabled: true
+    feature_extraction:
+      parse_dom_structure: true
+      extract_tag_counts: true
+      extract_external_resource_ratios: true
+      extract_form_action_anomalies: true
+      extract_script_iframe_entropy: true
+      max_text_tokens: 5000
+    model:
+      classifier_type: "xgboost"
+      params:
+        n_estimators: 200
+        max_depth: 6
+        learning_rate: 0.05
+        subsample: 0.8
+        random_state: 42
+
+  # ----------------------------------------------------------------------------
+  # Modality 3: Webpage Visual & Screenshot Features
+  # ----------------------------------------------------------------------------
+  visual:
+    enabled: true
+    feature_extraction:
+      image_size: [224, 224]
+      channels: 3
+      normalization:
+        mean: [0.485, 0.456, 0.406]
+        std: [0.229, 0.224, 0.225]
+      extract_color_moments: true
+      extract_visual_layout_features: true
+    model:
+      backbone: "resnet18"         # Lightweight, robust research baseline
+      pretrained: true
+      freeze_backbone: false
+      embedding_dim: 128
+      batch_size: 32
+      learning_rate: 0.0001
+      epochs: 15
+
+  # ----------------------------------------------------------------------------
+  # Modality Fusion: Combining Modality Information
+  # ----------------------------------------------------------------------------
+  fusion:
+    enabled: true
+    strategies:
+      - "early_fusion"          # Concatenation of extracted feature representations
+      - "late_fusion_average"   # Weighted average of individual unimodal probability predictions
+      - "late_fusion_stacking"  # Meta-classifier trained strictly on out-of-fold validation predictions
+    primary_strategy: "late_fusion_stacking"
+    meta_classifier:
+      type: "logistic_regression"
+      params:
+        C: 1.0
+        max_iter: 1000
+        random_state: 42
+    out_of_fold_cv_folds: 5     # Zero-leakage protocol for meta-training
+
+explainability:
+  enabled: true
+  method: "shap"               # Options: "shap", "feature_importance"
+  top_k_features: 15
+  generate_summary_plots: true
+  generate_waterfall_plots: true
+
+risk_thresholds:
+  tiers:
+    safe:
+      upper_bound: 0.25
+      action: "allow"
+      description: "Low phishing probability; normal traffic allowed."
+    suspicious:
+      lower_bound: 0.25
+      upper_bound: 0.70
+      action: "flag_and_quarantine"
+      description: "Moderate ambiguity; triggers defensive warning or sandboxing."
+    phishing:
+      lower_bound: 0.70
+      action: "block"
+      description: "High confidence phishing webpage; block access immediately."
+
+robustness_testing:
+  enabled: true
+  perturbations:
+    url_obfuscation:
+      - "typosquatting"
+      - "subdomain_stuffing"
+      - "url_shortening_simulation"
+    html_evasion:
+      - "hidden_div_injection"
+      - "script_scrambling"
+      - "zero_font_text"
+    visual_perturbation:
+      - "gaussian_noise"
+      - "brightness_contrast_jitter"
+      - "subtle_cropping"
+
+evaluation:
+  metrics:
+    - "accuracy"
+    - "precision"
+    - "recall"
+    - "f1_score"
+    - "roc_auc"
+    - "pr_auc"
+    - "confusion_matrix"
+    - "false_positive_rate"
+    - "false_negative_rate"
