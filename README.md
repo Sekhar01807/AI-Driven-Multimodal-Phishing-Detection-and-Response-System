@@ -242,10 +242,28 @@ All evaluation reports, figures, and data files are accessible in the repository
 - **Error Analysis & Robustness Report:** [`reports/error_robustness_analysis.md`](file:///c:/Users/SOMA%20SEKHAR/OneDrive/Desktop/IS/Information%20Security/reports/error_robustness_analysis.md)
 - **Risk Policy Evaluation Report:** [`reports/risk_policy_evaluation.md`](file:///c:/Users/SOMA%20SEKHAR/OneDrive/Desktop/IS/Information%20Security/reports/risk_policy_evaluation.md)
 - **Explainability Evaluation Report:** [`reports/explainability_evaluation.md`](file:///c:/Users/SOMA%20SEKHAR/OneDrive/Desktop/IS/Information%20Security/reports/explainability_evaluation.md)
+- **Application Repository Audit:** [`reports/application/repository_audit.md`](file:///c:/Users/SOMA%20SEKHAR/OneDrive/Desktop/IS/Information%20Security/reports/application/repository_audit.md)
+- **Application Implementation Report:** [`reports/application/implementation_report.md`](file:///c:/Users/SOMA%20SEKHAR/OneDrive/Desktop/IS/Information%20Security/reports/application/implementation_report.md)
 
 ---
 
-## 9. Academic Citations & Dataset Provenance
+## 9. Full-Stack Web Application (FastAPI + Next.js + PostgreSQL)
+
+An interactive web interface and REST API wrap the frozen baseline ML models without modifying or retraining any research artifacts:
+
+- **Backend (`backend/`):** FastAPI service exposing `/health`, `/ready`, `/api/v1/analyze`, `/api/v1/history`, `/api/v1/models`, `/api/v1/metrics`, `/api/v1/robustness`, `/api/v1/dataset-insights`, `/api/v1/review-queue`, and PDF generation at `/api/v1/reports/{analysis_id}` backed by SQLAlchemy + Alembic + PostgreSQL (with SQLite fallback for offline local dev/testing).
+- **Frontend (`frontend/`):** Next.js App Router + TypeScript + Tailwind CSS dashboard featuring Overview, Analyse Webpage (URL + HTML + Screenshot uploads), Per-Modality TreeSHAP Explainability, Scan History (TanStack Table), Frozen Benchmark Performance & Confusion Matrices, Robustness & Perturbations, Dataset Insights, PDF Reports, Analyst Review Queue, and Model Registry Settings.
+- **Setup & Deployment Docs:** See [`docs/LOCAL_SETUP.md`](file:///c:/Users/SOMA%20SEKHAR/OneDrive/Desktop/IS/Information%20Security/docs/LOCAL_SETUP.md), [`docs/API.md`](file:///c:/Users/SOMA%20SEKHAR/OneDrive/Desktop/IS/Information%20Security/docs/API.md), [`docs/MODEL_INFERENCE.md`](file:///c:/Users/SOMA%20SEKHAR/OneDrive/Desktop/IS/Information%20Security/docs/MODEL_INFERENCE.md), [`docs/APP_ARCHITECTURE.md`](file:///c:/Users/SOMA%20SEKHAR/OneDrive/Desktop/IS/Information%20Security/docs/APP_ARCHITECTURE.md), and [`docs/SECURITY.md`](file:///c:/Users/SOMA%20SEKHAR/OneDrive/Desktop/IS/Information%20Security/docs/SECURITY.md).
+
+```bash
+# Quick start with Docker Compose (PostgreSQL + FastAPI + Next.js)
+cp .env.example .env
+docker compose up --build
+```
+
+---
+
+## 10. Academic Citations & Dataset Provenance
 
 If utilizing this codebase or its experimental findings, please cite the underlying academic benchmarks:
 

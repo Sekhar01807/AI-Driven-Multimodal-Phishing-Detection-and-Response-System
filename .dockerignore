@@ -1,0 +1,14 @@
+.git
+.github
+venv
+.venv
+.pytest_cache
+__pycache__
+*.pyc
+frontend/node_modules
+frontend/.next
+scratch
+data/raw
+*.db
+*.log
+powershell.cmd

@@ -73,5 +73,13 @@ htmlcov/
 .mypy_cache/
 .ruff_cache/
 
-# Local runner wrapper
+# Local runner wrapper & application runtime artifacts
 powershell.cmd
+.env
+*.db
+backend/storage/
+frontend/node_modules/
+frontend/.next/
+frontend/playwright-report/
+frontend/test-results/
+frontend/.env.local
