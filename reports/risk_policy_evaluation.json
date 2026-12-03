@@ -1,0 +1,483 @@
+{
+  "phase": 8,
+  "title": "Phase 8: Phishing Risk Scoring and Offline Response Simulation Report",
+  "generated_at": "2026-10-17T08:46:38.616964+00:00",
+  "elapsed_seconds": 3.25,
+  "manifest_audit": {
+    "train": {
+      "total": 1297,
+      "phishing": 202,
+      "legitimate": 1095
+    },
+    "validation": {
+      "total": 278,
+      "phishing": 43,
+      "legitimate": 235
+    },
+    "test": {
+      "total": 278,
+      "phishing": 43,
+      "legitimate": 235
+    },
+    "splits_verified": true
+  },
+  "frozen_phase6_verification": {
+    "weights": {
+      "url": 0.45,
+      "html": 0.25,
+      "visual": 0.3
+    },
+    "threshold": 0.38999999999999996,
+    "bootstrap_statistically_inconclusive": true,
+    "bootstrap_f1_ci": [
+      -0.0256,
+      0.0944
+    ],
+    "bootstrap_p_value": 0.169
+  },
+  "confirmed_html_limitations": {
+    "total_features": 25,
+    "constant_features_across_all_splits": 17,
+    "varying_in_train": 8,
+    "varying_in_test": 4,
+    "test_varying_features": [
+      "html_length",
+      "visible_text_length",
+      "n_text_tokens",
+      "n_buttons"
+    ],
+    "scripts_and_external_resources_zero_in_eval": true,
+    "anchors_and_submit_buttons_zero_rf_importance": true
+  },
+  "calibration_results": {
+    "validation": {
+      "brier_score": 0.0866,
+      "brier_score_prevalence_baseline": 0.1308,
+      "log_loss": 0.3171,
+      "log_loss_prevalence_baseline": 0.4307,
+      "expected_calibration_error": 0.1491,
+      "n_bins": 10,
+      "bin_details": [
+        {
+          "bin_idx": 0,
+          "bin_range": [
+            0.0,
+            0.1
+          ],
+          "sample_count": 32,
+          "bin_accuracy": 0.0,
+          "bin_confidence": 0.0837,
+          "calibration_gap": 0.0837
+        },
+        {
+          "bin_idx": 1,
+          "bin_range": [
+            0.1,
+            0.2
+          ],
+          "sample_count": 103,
+          "bin_accuracy": 0.0194,
+          "bin_confidence": 0.1508,
+          "calibration_gap": 0.1314
+        },
+        {
+          "bin_idx": 2,
+          "bin_range": [
+            0.2,
+            0.3
+          ],
+          "sample_count": 68,
+          "bin_accuracy": 0.0441,
+          "bin_confidence": 0.2477,
+          "calibration_gap": 0.2036
+        },
+        {
+          "bin_idx": 3,
+          "bin_range": [
+            0.3,
+            0.4
+          ],
+          "sample_count": 25,
+          "bin_accuracy": 0.2,
+          "bin_confidence": 0.3371,
+          "calibration_gap": 0.1371
+        },
+        {
+          "bin_idx": 4,
+          "bin_range": [
+            0.4,
+            0.5
+          ],
+          "sample_count": 13,
+          "bin_accuracy": 0.5385,
+          "bin_confidence": 0.4481,
+          "calibration_gap": 0.0904
+        },
+        {
+          "bin_idx": 5,
+          "bin_range": [
+            0.5,
+            0.6
+          ],
+          "sample_count": 15,
+          "bin_accuracy": 0.4,
+          "bin_confidence": 0.5484,
+          "calibration_gap": 0.1484
+        },
+        {
+          "bin_idx": 6,
+          "bin_range": [
+            0.6,
+            0.7
+          ],
+          "sample_count": 12,
+          "bin_accuracy": 0.8333,
+          "bin_confidence": 0.6532,
+          "calibration_gap": 0.1801
+        },
+        {
+          "bin_idx": 7,
+          "bin_range": [
+            0.7,
+            0.8
+          ],
+          "sample_count": 8,
+          "bin_accuracy": 1.0,
+          "bin_confidence": 0.7443,
+          "calibration_gap": 0.2557
+        },
+        {
+          "bin_idx": 8,
+          "bin_range": [
+            0.8,
+            0.9
+          ],
+          "sample_count": 2,
+          "bin_accuracy": 1.0,
+          "bin_confidence": 0.8135,
+          "calibration_gap": 0.1865
+        }
+      ]
+    },
+    "test": {
+      "brier_score": 0.0946,
+      "brier_score_prevalence_baseline": 0.1308,
+      "log_loss": 0.3399,
+      "log_loss_prevalence_baseline": 0.4307,
+      "expected_calibration_error": 0.1501,
+      "n_bins": 10,
+      "bin_details": [
+        {
+          "bin_idx": 0,
+          "bin_range": [
+            0.0,
+            0.1
+          ],
+          "sample_count": 28,
+          "bin_accuracy": 0.0,
+          "bin_confidence": 0.0815,
+          "calibration_gap": 0.0815
+        },
+        {
+          "bin_idx": 1,
+          "bin_range": [
+            0.1,
+            0.2
+          ],
+          "sample_count": 95,
+          "bin_accuracy": 0.0421,
+          "bin_confidence": 0.1512,
+          "calibration_gap": 0.1091
+        },
+        {
+          "bin_idx": 2,
+          "bin_range": [
+            0.2,
+            0.3
+          ],
+          "sample_count": 73,
+          "bin_accuracy": 0.0411,
+          "bin_confidence": 0.2489,
+          "calibration_gap": 0.2078
+        },
+        {
+          "bin_idx": 3,
+          "bin_range": [
+            0.3,
+            0.4
+          ],
+          "sample_count": 43,
+          "bin_accuracy": 0.1628,
+          "bin_confidence": 0.341,
+          "calibration_gap": 0.1782
+        },
+        {
+          "bin_idx": 4,
+          "bin_range": [
+            0.4,
+            0.5
+          ],
+          "sample_count": 11,
+          "bin_accuracy": 0.5455,
+          "bin_confidence": 0.437,
+          "calibration_gap": 0.1085
+        },
+        {
+          "bin_idx": 5,
+          "bin_range": [
+            0.5,
+            0.6
+          ],
+          "sample_count": 12,
+          "bin_accuracy": 0.75,
+          "bin_confidence": 0.5657,
+          "calibration_gap": 0.1843
+        },
+        {
+          "bin_idx": 6,
+          "bin_range": [
+            0.6,
+            0.7
+          ],
+          "sample_count": 9,
+          "bin_accuracy": 0.7778,
+          "bin_confidence": 0.6543,
+          "calibration_gap": 0.1235
+        },
+        {
+          "bin_idx": 7,
+          "bin_range": [
+            0.7,
+            0.8
+          ],
+          "sample_count": 7,
+          "bin_accuracy": 1.0,
+          "bin_confidence": 0.7508,
+          "calibration_gap": 0.2492
+        }
+      ]
+    },
+    "status": "Uncalibrated model-derived risk index (small test phishing sample count N=43)"
+  },
+  "policy_configuration": {
+    "warning_threshold": 0.17647058823529413,
+    "block_threshold": 0.6097058823529411,
+    "reference_threshold": 0.38999999999999996,
+    "policy_version": "v1.0-validation-optimized",
+    "is_simulation": true
+  },
+  "cost_matrix": {
+    "c_leak_allow": 100.0,
+    "c_warn_phish": 15.0,
+    "c_false_block": 25.0,
+    "c_unnec_warn": 0.5,
+    "c_review": 2.0
+  },
+  "test_outcome_summary": [
+    {
+      "outcome": "ALLOW",
+      "total_count": 96,
+      "total_pct": 34.53237410071942,
+      "phishing_count": 2,
+      "phishing_pct_of_class": 4.651162790697675,
+      "legitimate_count": 94,
+      "legitimate_pct_of_class": 40.0,
+      "phishing_density": 2.083333333333333
+    },
+    {
+      "outcome": "WARN",
+      "total_count": 168,
+      "total_pct": 60.431654676258994,
+      "phishing_count": 29,
+      "phishing_pct_of_class": 67.44186046511628,
+      "legitimate_count": 139,
+      "legitimate_pct_of_class": 59.148936170212764,
+      "phishing_density": 17.261904761904763
+    },
+    {
+      "outcome": "SIMULATE_BLOCK",
+      "total_count": 14,
+      "total_pct": 5.0359712230215825,
+      "phishing_count": 12,
+      "phishing_pct_of_class": 27.906976744186046,
+      "legitimate_count": 2,
+      "legitimate_pct_of_class": 0.851063829787234,
+      "phishing_density": 85.71428571428571
+    },
+    {
+      "outcome": "REVIEW_REQUIRED",
+      "total_count": 0,
+      "total_pct": 0.0,
+      "phishing_count": 0,
+      "phishing_pct_of_class": 0.0,
+      "legitimate_count": 0,
+      "legitimate_pct_of_class": 0.0,
+      "phishing_density": 0.0
+    }
+  ],
+  "test_cost_breakdown": {
+    "cost_leak_allow": 200.0,
+    "cost_warn_phish": 435.0,
+    "cost_false_block": 50.0,
+    "cost_unnecessary_warn": 69.5,
+    "cost_review": 0.0,
+    "total_cost": 754.5,
+    "phish_allow_count": 2,
+    "phish_warn_count": 29,
+    "phish_block_count": 12,
+    "legit_allow_count": 94,
+    "legit_warn_count": 139,
+    "legit_block_count": 2,
+    "review_count": 0
+  },
+  "policy_comparison": [
+    {
+      "policy_name": "Proposed_Multimodal_Tiered_Policy",
+      "warning_threshold": 0.17647058823529413,
+      "block_threshold": 0.6097058823529411,
+      "total_cost": 754.5,
+      "phishing_captured": 41,
+      "phishing_captured_pct": 95.34883720930233,
+      "missed_phishing": 2,
+      "false_blocks": 2,
+      "unnecessary_warnings": 139,
+      "frictionless_allows": 94,
+      "review_required": 0,
+      "block_precision": 0.8571428571428571,
+      "fpr_block": 0.00851063829787234
+    },
+    {
+      "policy_name": "Phase6_Binary_Cutoff",
+      "warning_threshold": 0.38999999999999996,
+      "block_threshold": 0.38999999999999996,
+      "total_cost": 1700.0,
+      "phishing_captured": 29,
+      "phishing_captured_pct": 67.44186046511628,
+      "missed_phishing": 14,
+      "false_blocks": 12,
+      "unnecessary_warnings": 0,
+      "frictionless_allows": 223,
+      "review_required": 0,
+      "block_precision": 0.7073170731707317,
+      "fpr_block": 0.05106382978723404
+    },
+    {
+      "policy_name": "URL_Only_Tiered_Policy",
+      "warning_threshold": 0.1,
+      "block_threshold": 0.8341176470588235,
+      "total_cost": 781.0,
+      "phishing_captured": 39,
+      "phishing_captured_pct": 90.69767441860465,
+      "missed_phishing": 4,
+      "false_blocks": 3,
+      "unnecessary_warnings": 102,
+      "frictionless_allows": 130,
+      "review_required": 0,
+      "block_precision": 0.88,
+      "fpr_block": 0.01276595744680851
+    },
+    {
+      "policy_name": "Majority_Class_Baseline",
+      "warning_threshold": 1.0,
+      "block_threshold": 1.0,
+      "total_cost": 4300.0,
+      "phishing_captured": 0,
+      "phishing_captured_pct": 0.0,
+      "missed_phishing": 43,
+      "false_blocks": 0,
+      "unnecessary_warnings": 0,
+      "frictionless_allows": 235,
+      "review_required": 0,
+      "block_precision": 0.0,
+      "fpr_block": 0.0
+    }
+  ],
+  "confusion_matrix_reconciliation": {
+    "saved_artifact_weights": {
+      "url": 0.45,
+      "html": 0.25,
+      "visual": 0.3
+    },
+    "saved_artifact_threshold": 0.39,
+    "saved_artifact_confusion_matrix": {
+      "tn": 223,
+      "fp": 12,
+      "fn": 14,
+      "tp": 29
+    },
+    "saved_artifact_accuracy": 0.906475,
+    "saved_artifact_f1": 0.690476,
+    "candidate_text_weights": {
+      "url": 0.4,
+      "html": 0.3,
+      "visual": 0.3
+    },
+    "candidate_text_confusion_matrix": {
+      "tn": 222,
+      "fp": 13,
+      "fn": 14,
+      "tp": 29
+    },
+    "candidate_text_accuracy": 0.902878,
+    "candidate_text_f1": 0.682353,
+    "explanation": "The original Phase 6 markdown text table cited an intermediate candidate weighting scheme (w=[0.40, 0.30, 0.30]) yielding TN=222, FP=13, FN=14, TP=29 (90.29% accuracy, 0.6824 F1). The final validation-optimized model saved in mmllm_test_predictions.csv and multimodal_fusion_evaluation.json uses w=[0.45, 0.25, 0.30], yielding TN=223, FP=12, FN=14, TP=29 (90.65% accuracy, 0.6905 F1). Exactly 5 legitimate samples shifted across the 0.39 threshold between the two weighting schemes, netting a 1-sample difference in false positives (12 vs 13). Phishing detections (TP=29, FN=14) were identical across both schemes."
+  },
+  "alternative_4tier_policy_comparison": {
+    "policy_name": "Enterprise_4Tier_Policy",
+    "reference_file": "reports/response_policy_simulation.md",
+    "tiers": [
+      {
+        "tier_id": 1,
+        "action": "ALLOW",
+        "range": "[0.00, 0.1731)",
+        "total": 92,
+        "phish": 2,
+        "legit": 90
+      },
+      {
+        "tier_id": 2,
+        "action": "ISOLATE_MFA",
+        "range": "[0.1731, 0.3900)",
+        "total": 145,
+        "phish": 12,
+        "legit": 133
+      },
+      {
+        "tier_id": 3,
+        "action": "SOC_ESCALATE",
+        "range": "[0.3900, 0.6110)",
+        "total": 27,
+        "phish": 17,
+        "legit": 10
+      },
+      {
+        "tier_id": 4,
+        "action": "AUTOMATED_BLOCK",
+        "range": "[0.6110, 1.0000]",
+        "total": 14,
+        "phish": 12,
+        "legit": 2
+      }
+    ],
+    "total_cost": 510.6,
+    "cost_parameters": {
+      "c_breach_allow": 100.0,
+      "c_breach_mfa": 15.0,
+      "c_analyst_review": 2.0,
+      "c_user_friction_mfa": 0.2,
+      "c_false_block": 25.0
+    },
+    "status": "Preserved as separate enterprise multi-tier architecture experiment."
+  },
+  "audit_trail": {
+    "audit_date": "2026-10-17T14:15:00Z",
+    "scope": "Phase 8 reconciliation audit without retraining",
+    "recomputed_counts_verified": true,
+    "cost_function_consistency_verified": true,
+    "language_sanitized": true,
+    "models_retrained": false,
+    "splits_regenerated": false,
+    "historical_results_preserved": true
+  },
+  "is_simulation": true
+}

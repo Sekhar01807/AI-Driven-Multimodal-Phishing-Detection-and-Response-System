@@ -1,0 +1,817 @@
+[
+  {
+    "sample_id": "mmllm_7b0c5c24bf5b2f285bdda14183c6cf8fb6e8b3f1bd3b355d9081fe33770cb19d",
+    "true_label": 1,
+    "true_class": "phishing",
+    "predicted_label": 1,
+    "predicted_class": "phishing",
+    "is_correct": true,
+    "threshold": 0.38999999999999996,
+    "fused_probability": 0.5584688707344704,
+    "level_a_modality_decomposition": {
+      "weights": {
+        "url": 0.45,
+        "html": 0.25,
+        "visual": 0.3
+      },
+      "probabilities": {
+        "url": 0.9907082319259644,
+        "html": 0.34043109545481515,
+        "visual": 0.09180797501360877
+      },
+      "score_contributions": {
+        "url": 0.44581870436668397,
+        "html": 0.08510777386370379,
+        "visual": 0.02754239250408263
+      },
+      "percentage_shares": {
+        "url": 79.82874744305182,
+        "html": 15.239483939682133,
+        "visual": 4.931768617266035
+      },
+      "dominant_modality": "url"
+    },
+    "level_b_base_model_attributions": {
+      "url": {
+        "sample_id": "mmllm_7b0c5c24bf5b2f285bdda14183c6cf8fb6e8b3f1bd3b355d9081fe33770cb19d",
+        "predicted_prob": 0.9907082319259644,
+        "base_value": 0.20815179185597632,
+        "reconstruction_error": 5.691960791587292e-09,
+        "top_positive_features": [
+          {
+            "feature": "hostname_length",
+            "shap_value": 0.19421661325889278
+          },
+          {
+            "feature": "url_length",
+            "shap_value": 0.19002527015357662
+          },
+          {
+            "feature": "digit_ratio",
+            "shap_value": 0.16086053481531695
+          }
+        ],
+        "top_negative_features": [
+          {
+            "feature": "query_length",
+            "shap_value": -0.047423465510213786
+          },
+          {
+            "feature": "n_alpha",
+            "shap_value": -0.022636138745724323
+          },
+          {
+            "feature": "n_path_segments",
+            "shap_value": -0.014389809911870161
+          }
+        ]
+      },
+      "html": {
+        "sample_id": "mmllm_7b0c5c24bf5b2f285bdda14183c6cf8fb6e8b3f1bd3b355d9081fe33770cb19d",
+        "predicted_prob": 0.34043109545481515,
+        "base_value": 0.4995567476572238,
+        "reconstruction_error": 3.885780586188048e-15,
+        "top_positive_features": [
+          {
+            "feature": "n_scripts",
+            "shap_value": 0.00013694050061738663
+          },
+          {
+            "feature": "n_external_resources",
+            "shap_value": 0.0001023308009098815
+          },
+          {
+            "feature": "n_buttons",
+            "shap_value": 2.700214093644419e-05
+          }
+        ],
+        "top_negative_features": [
+          {
+            "feature": "n_text_tokens",
+            "shap_value": -0.06381143558860206
+          },
+          {
+            "feature": "html_length",
+            "shap_value": -0.05863397225297584
+          },
+          {
+            "feature": "visible_text_length",
+            "shap_value": -0.0369465178032906
+          }
+        ]
+      },
+      "visual": {
+        "sample_id": "mmllm_7b0c5c24bf5b2f285bdda14183c6cf8fb6e8b3f1bd3b355d9081fe33770cb19d",
+        "predicted_prob": 0.09180797501360877,
+        "base_value": 0.4995567476572241,
+        "reconstruction_error": 4.274358644806853e-15,
+        "top_positive_features": [
+          {
+            "feature": "std_b",
+            "shap_value": 0.004380564737124145
+          },
+          {
+            "feature": "color_entropy",
+            "shap_value": 0.002791709146246992
+          },
+          {
+            "feature": "skew_r",
+            "shap_value": 0.001501292317236811
+          }
+        ],
+        "top_negative_features": [
+          {
+            "feature": "log_height",
+            "shap_value": -0.06205735353684536
+          },
+          {
+            "feature": "total_pixels",
+            "shap_value": -0.05209825603594358
+          },
+          {
+            "feature": "aspect_ratio",
+            "shap_value": -0.05155942335033552
+          }
+        ]
+      }
+    },
+    "scientific_caveat": "Modality contributions reflect the linear combination of unimodal probabilities under frozen weights [0.45, 0.25, 0.30]. Base-model SHAP attributions explain isolated unimodal predictions and are not SHAP values for the full late fusion system.",
+    "case_type": "True Positive (Confirmed Phishing)",
+    "narrative": "Attack accurately detected across both URL-only and Late Fusion systems."
+  },
+  {
+    "sample_id": "mmllm_03d309f67afe0987f5e603011e7f6ecf538dfd017b80dba9233a026f7e596c18",
+    "true_label": 1,
+    "true_class": "phishing",
+    "predicted_label": 0,
+    "predicted_class": "legitimate",
+    "is_correct": false,
+    "threshold": 0.38999999999999996,
+    "fused_probability": 0.3364472123694032,
+    "level_a_modality_decomposition": {
+      "weights": {
+        "url": 0.45,
+        "html": 0.25,
+        "visual": 0.3
+      },
+      "probabilities": {
+        "url": 0.3542323708534241,
+        "html": 0.4487120651094786,
+        "visual": 0.21621543069330904
+      },
+      "score_contributions": {
+        "url": 0.15940456688404084,
+        "html": 0.11217801627736965,
+        "visual": 0.06486462920799271
+      },
+      "percentage_shares": {
+        "url": 47.37877474491366,
+        "html": 33.34193661090687,
+        "visual": 19.279288644179463
+      },
+      "dominant_modality": "url"
+    },
+    "level_b_base_model_attributions": {
+      "url": {
+        "sample_id": "mmllm_03d309f67afe0987f5e603011e7f6ecf538dfd017b80dba9233a026f7e596c18",
+        "predicted_prob": 0.3542323708534241,
+        "base_value": 0.20815179185597632,
+        "reconstruction_error": 3.703886020112179e-08,
+        "top_positive_features": [
+          {
+            "feature": "n_subdomains",
+            "shap_value": 0.104159705709759
+          },
+          {
+            "feature": "fragment_length",
+            "shap_value": 0.05211151994673039
+          },
+          {
+            "feature": "suspicious_token_count",
+            "shap_value": 0.043960874543095135
+          }
+        ],
+        "top_negative_features": [
+          {
+            "feature": "path_length",
+            "shap_value": -0.043899266225904635
+          },
+          {
+            "feature": "digit_ratio",
+            "shap_value": -0.025465090623698464
+          },
+          {
+            "feature": "hostname_length",
+            "shap_value": -0.021952547867579983
+          }
+        ]
+      },
+      "html": {
+        "sample_id": "mmllm_03d309f67afe0987f5e603011e7f6ecf538dfd017b80dba9233a026f7e596c18",
+        "predicted_prob": 0.4487120651094786,
+        "base_value": 0.4995567476572238,
+        "reconstruction_error": 4.163336342344337e-15,
+        "top_positive_features": [
+          {
+            "feature": "n_text_tokens",
+            "shap_value": 0.0059711596493174195
+          },
+          {
+            "feature": "n_scripts",
+            "shap_value": 0.000128482804145795
+          },
+          {
+            "feature": "n_external_resources",
+            "shap_value": 5.680971058187236e-05
+          }
+        ],
+        "top_negative_features": [
+          {
+            "feature": "html_length",
+            "shap_value": -0.03042119696167951
+          },
+          {
+            "feature": "visible_text_length",
+            "shap_value": -0.026599171434074743
+          }
+        ]
+      },
+      "visual": {
+        "sample_id": "mmllm_03d309f67afe0987f5e603011e7f6ecf538dfd017b80dba9233a026f7e596c18",
+        "predicted_prob": 0.21621543069330904,
+        "base_value": 0.4995567476572241,
+        "reconstruction_error": 4.3021142204224816e-15,
+        "top_positive_features": [
+          {
+            "feature": "hist_g_0",
+            "shap_value": 0.01087156163978021
+          },
+          {
+            "feature": "hist_b_1",
+            "shap_value": 0.009702281423446587
+          },
+          {
+            "feature": "mean_g",
+            "shap_value": 0.004430896699623267
+          }
+        ],
+        "top_negative_features": [
+          {
+            "feature": "log_height",
+            "shap_value": -0.04954969934854845
+          },
+          {
+            "feature": "total_pixels",
+            "shap_value": -0.037610684708781976
+          },
+          {
+            "feature": "aspect_ratio",
+            "shap_value": -0.030575981317484888
+          }
+        ]
+      }
+    },
+    "scientific_caveat": "Modality contributions reflect the linear combination of unimodal probabilities under frozen weights [0.45, 0.25, 0.30]. Base-model SHAP attributions explain isolated unimodal predictions and are not SHAP values for the full late fusion system.",
+    "case_type": "False Negative (Missed Phishing)",
+    "narrative": "Subtle phishing page evading both URL and Late Fusion detection thresholds."
+  },
+  {
+    "sample_id": "mmllm_05af252bb8f0b78fec1b2af3a1eb50429c113eb418724fa36dfe8467ce707355",
+    "true_label": 0,
+    "true_class": "legitimate",
+    "predicted_label": 1,
+    "predicted_class": "phishing",
+    "is_correct": false,
+    "threshold": 0.38999999999999996,
+    "fused_probability": 0.40160231535747803,
+    "level_a_modality_decomposition": {
+      "weights": {
+        "url": 0.45,
+        "html": 0.25,
+        "visual": 0.3
+      },
+      "probabilities": {
+        "url": 0.7163513898849487,
+        "html": 0.2773471875492082,
+        "visual": 0.03302464340649671
+      },
+      "score_contributions": {
+        "url": 0.32235812544822695,
+        "html": 0.06933679688730204,
+        "visual": 0.009907393021949013
+      },
+      "percentage_shares": {
+        "url": 80.2679947602609,
+        "html": 17.265039128468,
+        "visual": 2.466966111271084
+      },
+      "dominant_modality": "url"
+    },
+    "level_b_base_model_attributions": {
+      "url": {
+        "sample_id": "mmllm_05af252bb8f0b78fec1b2af3a1eb50429c113eb418724fa36dfe8467ce707355",
+        "predicted_prob": 0.7163513898849487,
+        "base_value": 0.20815179185597632,
+        "reconstruction_error": 2.255577835619249e-09,
+        "top_positive_features": [
+          {
+            "feature": "n_subdomains",
+            "shap_value": 0.3247642528193992
+          },
+          {
+            "feature": "path_length",
+            "shap_value": 0.1590494073282639
+          },
+          {
+            "feature": "suspicious_token_count",
+            "shap_value": 0.10638599405809611
+          }
+        ],
+        "top_negative_features": [
+          {
+            "feature": "hostname_length",
+            "shap_value": -0.16005537671915349
+          },
+          {
+            "feature": "n_path_segments",
+            "shap_value": -0.030800789705304314
+          },
+          {
+            "feature": "n_dots",
+            "shap_value": -0.008934051936960653
+          }
+        ]
+      },
+      "html": {
+        "sample_id": "mmllm_05af252bb8f0b78fec1b2af3a1eb50429c113eb418724fa36dfe8467ce707355",
+        "predicted_prob": 0.2773471875492082,
+        "base_value": 0.4995567476572238,
+        "reconstruction_error": 3.885780586188048e-15,
+        "top_positive_features": [
+          {
+            "feature": "n_scripts",
+            "shap_value": 0.00013615954814872
+          },
+          {
+            "feature": "n_external_resources",
+            "shap_value": 6.066158135869954e-05
+          },
+          {
+            "feature": "n_buttons",
+            "shap_value": 2.6255743079090435e-05
+          }
+        ],
+        "top_negative_features": [
+          {
+            "feature": "n_text_tokens",
+            "shap_value": -0.08621430952279657
+          },
+          {
+            "feature": "html_length",
+            "shap_value": -0.0815686174198443
+          },
+          {
+            "feature": "visible_text_length",
+            "shap_value": -0.05464971003795738
+          }
+        ]
+      },
+      "visual": {
+        "sample_id": "mmllm_05af252bb8f0b78fec1b2af3a1eb50429c113eb418724fa36dfe8467ce707355",
+        "predicted_prob": 0.03302464340649671,
+        "base_value": 0.4995567476572241,
+        "reconstruction_error": 4.364564265557647e-15,
+        "top_positive_features": [
+          {
+            "feature": "hist_r_0",
+            "shap_value": 0.003552215352355978
+          }
+        ],
+        "top_negative_features": [
+          {
+            "feature": "log_height",
+            "shap_value": -0.08162482904312077
+          },
+          {
+            "feature": "total_pixels",
+            "shap_value": -0.07709556071353338
+          },
+          {
+            "feature": "aspect_ratio",
+            "shap_value": -0.061299649210207134
+          }
+        ]
+      }
+    },
+    "scientific_caveat": "Modality contributions reflect the linear combination of unimodal probabilities under frozen weights [0.45, 0.25, 0.30]. Base-model SHAP attributions explain isolated unimodal predictions and are not SHAP values for the full late fusion system.",
+    "case_type": "False Positive (False Alarm)",
+    "narrative": "Legitimate webpage incorrectly flagged as phishing by URL and Late Fusion."
+  },
+  {
+    "sample_id": "mmllm_264c22b46ac7bd13cd1d598f214b9f68bc37cbbe9f327174770ce33cd08768ba",
+    "true_label": 0,
+    "true_class": "legitimate",
+    "predicted_label": 0,
+    "predicted_class": "legitimate",
+    "is_correct": true,
+    "threshold": 0.38999999999999996,
+    "fused_probability": 0.11231890556039821,
+    "level_a_modality_decomposition": {
+      "weights": {
+        "url": 0.45,
+        "html": 0.25,
+        "visual": 0.3
+      },
+      "probabilities": {
+        "url": 0.09693805128335953,
+        "html": 0.20942944534310381,
+        "visual": 0.054464737157034884
+      },
+      "score_contributions": {
+        "url": 0.04362212307751179,
+        "html": 0.052357361335775954,
+        "visual": 0.016339421147110466
+      },
+      "percentage_shares": {
+        "url": 38.8377387224936,
+        "html": 46.61491409175224,
+        "visual": 14.547347185754164
+      },
+      "dominant_modality": "html"
+    },
+    "level_b_base_model_attributions": {
+      "url": {
+        "sample_id": "mmllm_264c22b46ac7bd13cd1d598f214b9f68bc37cbbe9f327174770ce33cd08768ba",
+        "predicted_prob": 0.09693805128335953,
+        "base_value": 0.20815179185597632,
+        "reconstruction_error": 2.518335692758278e-08,
+        "top_positive_features": [
+          {
+            "feature": "suspicious_token_count",
+            "shap_value": 0.025613744772672645
+          },
+          {
+            "feature": "n_path_segments",
+            "shap_value": 0.014219216155228327
+          },
+          {
+            "feature": "n_alpha",
+            "shap_value": 0.00971293873417137
+          }
+        ],
+        "top_negative_features": [
+          {
+            "feature": "n_subdomains",
+            "shap_value": -0.05032911037539425
+          },
+          {
+            "feature": "path_length",
+            "shap_value": -0.02863339199698881
+          },
+          {
+            "feature": "hostname_length",
+            "shap_value": -0.026396657894928004
+          }
+        ]
+      },
+      "html": {
+        "sample_id": "mmllm_264c22b46ac7bd13cd1d598f214b9f68bc37cbbe9f327174770ce33cd08768ba",
+        "predicted_prob": 0.20942944534310381,
+        "base_value": 0.4995567476572238,
+        "reconstruction_error": 4.3298697960381105e-15,
+        "top_positive_features": [
+          {
+            "feature": "n_scripts",
+            "shap_value": 0.0001171076485063181
+          },
+          {
+            "feature": "n_external_resources",
+            "shap_value": 5.808247625429328e-05
+          },
+          {
+            "feature": "n_buttons",
+            "shap_value": 2.55319992342713e-05
+          }
+        ],
+        "top_negative_features": [
+          {
+            "feature": "html_length",
+            "shap_value": -0.10950622045535134
+          },
+          {
+            "feature": "visible_text_length",
+            "shap_value": -0.09262548908436785
+          },
+          {
+            "feature": "n_text_tokens",
+            "shap_value": -0.08819631489839137
+          }
+        ]
+      },
+      "visual": {
+        "sample_id": "mmllm_264c22b46ac7bd13cd1d598f214b9f68bc37cbbe9f327174770ce33cd08768ba",
+        "predicted_prob": 0.054464737157034884,
+        "base_value": 0.4995567476572241,
+        "reconstruction_error": 4.260480856999038e-15,
+        "top_positive_features": [
+          {
+            "feature": "hist_b_3",
+            "shap_value": 0.007007462453420745
+          },
+          {
+            "feature": "hist_b_1",
+            "shap_value": 0.0032559725823780006
+          },
+          {
+            "feature": "brightness_mean",
+            "shap_value": 0.0022589172858375885
+          }
+        ],
+        "top_negative_features": [
+          {
+            "feature": "total_pixels",
+            "shap_value": -0.1006567146029284
+          },
+          {
+            "feature": "log_height",
+            "shap_value": -0.08629349640379051
+          },
+          {
+            "feature": "aspect_ratio",
+            "shap_value": -0.07050345144175373
+          }
+        ]
+      }
+    },
+    "scientific_caveat": "Modality contributions reflect the linear combination of unimodal probabilities under frozen weights [0.45, 0.25, 0.30]. Base-model SHAP attributions explain isolated unimodal predictions and are not SHAP values for the full late fusion system.",
+    "case_type": "True Negative (Correct Benign)",
+    "narrative": "Standard legitimate site correctly classified as benign across all systems."
+  },
+  {
+    "sample_id": "mmllm_00345c36760e78342d4f56bf76ca3b94e3ed170a98139f9d60d0f089639bdb88",
+    "true_label": 1,
+    "true_class": "phishing",
+    "predicted_label": 1,
+    "predicted_class": "phishing",
+    "is_correct": true,
+    "threshold": 0.38999999999999996,
+    "fused_probability": 0.5440790098808794,
+    "level_a_modality_decomposition": {
+      "weights": {
+        "url": 0.45,
+        "html": 0.25,
+        "visual": 0.3
+      },
+      "probabilities": {
+        "url": 0.496940016746521,
+        "html": 0.7176795556060128,
+        "visual": 0.47012037814480584
+      },
+      "score_contributions": {
+        "url": 0.22362300753593445,
+        "html": 0.1794198889015032,
+        "visual": 0.14103611344344175
+      },
+      "percentage_shares": {
+        "url": 41.10120101580365,
+        "html": 32.97680771415632,
+        "visual": 25.921991270040017
+      },
+      "dominant_modality": "url"
+    },
+    "level_b_base_model_attributions": {
+      "url": {
+        "sample_id": "mmllm_00345c36760e78342d4f56bf76ca3b94e3ed170a98139f9d60d0f089639bdb88",
+        "predicted_prob": 0.496940016746521,
+        "base_value": 0.20815179185597632,
+        "reconstruction_error": 1.2341142802130278e-07,
+        "top_positive_features": [
+          {
+            "feature": "hostname_length",
+            "shap_value": 0.5921794805804598
+          },
+          {
+            "feature": "url_length",
+            "shap_value": 0.056288655089165855
+          },
+          {
+            "feature": "n_path_segments",
+            "shap_value": 0.014357931326065892
+          }
+        ],
+        "top_negative_features": [
+          {
+            "feature": "suspicious_token_count",
+            "shap_value": -0.21154591658244615
+          },
+          {
+            "feature": "n_subdomains",
+            "shap_value": -0.07495026272728253
+          },
+          {
+            "feature": "n_alpha",
+            "shap_value": -0.059931113934221916
+          }
+        ]
+      },
+      "html": {
+        "sample_id": "mmllm_00345c36760e78342d4f56bf76ca3b94e3ed170a98139f9d60d0f089639bdb88",
+        "predicted_prob": 0.7176795556060128,
+        "base_value": 0.4995567476572238,
+        "reconstruction_error": 3.6637359812630166e-15,
+        "top_positive_features": [
+          {
+            "feature": "html_length",
+            "shap_value": 0.07891775531410275
+          },
+          {
+            "feature": "n_text_tokens",
+            "shap_value": 0.0741929742269334
+          },
+          {
+            "feature": "visible_text_length",
+            "shap_value": 0.06476777107593339
+          }
+        ],
+        "top_negative_features": []
+      },
+      "visual": {
+        "sample_id": "mmllm_00345c36760e78342d4f56bf76ca3b94e3ed170a98139f9d60d0f089639bdb88",
+        "predicted_prob": 0.47012037814480584,
+        "base_value": 0.4995567476572241,
+        "reconstruction_error": 4.3298697960381105e-15,
+        "top_positive_features": [
+          {
+            "feature": "edge_density",
+            "shap_value": 0.03070699174979522
+          },
+          {
+            "feature": "log_height",
+            "shap_value": 0.027223410886712054
+          },
+          {
+            "feature": "total_pixels",
+            "shap_value": 0.02304049515877081
+          }
+        ],
+        "top_negative_features": [
+          {
+            "feature": "hist_g_3",
+            "shap_value": -0.02524209378741257
+          },
+          {
+            "feature": "white_pixel_ratio",
+            "shap_value": -0.024056559576424073
+          },
+          {
+            "feature": "std_r",
+            "shap_value": -0.022692233829063813
+          }
+        ]
+      }
+    },
+    "scientific_caveat": "Modality contributions reflect the linear combination of unimodal probabilities under frozen weights [0.45, 0.25, 0.30]. Base-model SHAP attributions explain isolated unimodal predictions and are not SHAP values for the full late fusion system.",
+    "case_type": "Rescued Phishing (Multimodal Gain)",
+    "narrative": "Phishing attack missed by URL (P=0.497 < 0.55), rescued by Late Fusion (P=0.544 >= 0.39) due to elevated HTML (P=0.718) and Visual (P=0.470) suspicion scores."
+  },
+  {
+    "sample_id": "mmllm_721a476d024a0dfd32057c312a00b60d6d2f3f751a1bb09548dcd11e9ba634aa",
+    "true_label": 1,
+    "true_class": "phishing",
+    "predicted_label": 0,
+    "predicted_class": "legitimate",
+    "is_correct": false,
+    "threshold": 0.38999999999999996,
+    "fused_probability": 0.18307660784640084,
+    "level_a_modality_decomposition": {
+      "weights": {
+        "url": 0.45,
+        "html": 0.25,
+        "visual": 0.3
+      },
+      "probabilities": {
+        "url": 0.0666394904255867,
+        "html": 0.30713062547182995,
+        "visual": 0.25435393595643113
+      },
+      "score_contributions": {
+        "url": 0.029987770691514017,
+        "html": 0.07678265636795749,
+        "visual": 0.07630618078692934
+      },
+      "percentage_shares": {
+        "url": 16.37990295115879,
+        "html": 41.94017863405971,
+        "visual": 41.679918414781504
+      },
+      "dominant_modality": "html"
+    },
+    "level_b_base_model_attributions": {
+      "url": {
+        "sample_id": "mmllm_721a476d024a0dfd32057c312a00b60d6d2f3f751a1bb09548dcd11e9ba634aa",
+        "predicted_prob": 0.0666394904255867,
+        "base_value": 0.20815179185597632,
+        "reconstruction_error": 4.240154588552869e-09,
+        "top_positive_features": [
+          {
+            "feature": "hostname_length",
+            "shap_value": 0.08610970458656693
+          },
+          {
+            "feature": "n_hyphens",
+            "shap_value": 0.04750066493199736
+          },
+          {
+            "feature": "url_length",
+            "shap_value": 0.029596273310479235
+          }
+        ],
+        "top_negative_features": [
+          {
+            "feature": "suspicious_token_count",
+            "shap_value": -0.15996044048968602
+          },
+          {
+            "feature": "n_subdomains",
+            "shap_value": -0.09131797139372586
+          },
+          {
+            "feature": "n_alpha",
+            "shap_value": -0.03103972103622596
+          }
+        ]
+      },
+      "html": {
+        "sample_id": "mmllm_721a476d024a0dfd32057c312a00b60d6d2f3f751a1bb09548dcd11e9ba634aa",
+        "predicted_prob": 0.30713062547182995,
+        "base_value": 0.4995567476572238,
+        "reconstruction_error": 3.941291737419306e-15,
+        "top_positive_features": [
+          {
+            "feature": "n_scripts",
+            "shap_value": 0.00012513321086769704
+          },
+          {
+            "feature": "n_external_resources",
+            "shap_value": 5.6912850788441664e-05
+          },
+          {
+            "feature": "n_buttons",
+            "shap_value": 2.2750614215106125e-05
+          }
+        ],
+        "top_negative_features": [
+          {
+            "feature": "n_text_tokens",
+            "shap_value": -0.09292755792384928
+          },
+          {
+            "feature": "html_length",
+            "shap_value": -0.06314729926538523
+          },
+          {
+            "feature": "visible_text_length",
+            "shap_value": -0.036556061672026595
+          }
+        ]
+      },
+      "visual": {
+        "sample_id": "mmllm_721a476d024a0dfd32057c312a00b60d6d2f3f751a1bb09548dcd11e9ba634aa",
+        "predicted_prob": 0.25435393595643113,
+        "base_value": 0.4995567476572241,
+        "reconstruction_error": 4.163336342344337e-15,
+        "top_positive_features": [
+          {
+            "feature": "log_height",
+            "shap_value": 0.03955504913677484
+          },
+          {
+            "feature": "mean_edge_intensity",
+            "shap_value": 0.027598999905984797
+          },
+          {
+            "feature": "total_pixels",
+            "shap_value": 0.023135220167649975
+          }
+        ],
+        "top_negative_features": [
+          {
+            "feature": "std_b",
+            "shap_value": -0.045217400961056704
+          },
+          {
+            "feature": "hist_g_2",
+            "shap_value": -0.044478110557698895
+          },
+          {
+            "feature": "std_g",
+            "shap_value": -0.03937953012754085
+          }
+        ]
+      }
+    },
+    "scientific_caveat": "Modality contributions reflect the linear combination of unimodal probabilities under frozen weights [0.45, 0.25, 0.30]. Base-model SHAP attributions explain isolated unimodal predictions and are not SHAP values for the full late fusion system.",
+    "case_type": "Persistent Evasion (Multimodal Blindspot)",
+    "narrative": "Zero-day phishing sample evading every unimodal detector and multimodal fusion."
+  }
+]

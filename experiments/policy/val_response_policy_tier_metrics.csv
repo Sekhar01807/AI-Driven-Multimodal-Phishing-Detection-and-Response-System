@@ -1,0 +1,5 @@
+tier_id,tier_name,action_code,action_name,traffic_count,traffic_pct,phishing_count,phishing_share_pct,legitimate_count,legitimate_share_pct,phishing_density_pct
+1,Low Risk,ALLOW,Direct Access (Allow),107,38.489208633093526,0,0.0,107,45.53191489361702,0.0
+2,Medium Risk,ISOLATE_MFA,Browser Isolation & MFA Step-Up,121,43.52517985611511,10,23.25581395348837,111,47.23404255319149,8.264462809917356
+3,High Risk,SOC_ESCALATE,Quarantine & SOC Analyst Escalation,30,10.79136690647482,13,30.23255813953488,17,7.234042553191489,43.333333333333336
+4,Critical Risk,AUTOMATED_BLOCK,Autonomous Perimeter Sinkhole,20,7.194244604316546,20,46.51162790697674,0,0.0,100.0

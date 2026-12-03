@@ -1,0 +1,142 @@
+{
+  "phase": 8,
+  "title": "Phase 8 Response Policy Simulation and Risk Scoring Report",
+  "generated_at": "2026-10-17T07:48:17.790212+00:00",
+  "elapsed_seconds": 2.81,
+  "cost_matrix": {
+    "c_breach_allow": 100.0,
+    "c_breach_mfa": 15.0,
+    "c_analyst_review": 2.0,
+    "c_user_friction_mfa": 0.2,
+    "c_false_block": 25.0
+  },
+  "threshold_selection": {
+    "protocol": "Strictly validation-optimized (fixed theta_med=0.39 from Phase 6)",
+    "theta_low": 0.17310344827586205,
+    "theta_med": 0.38999999999999996,
+    "theta_high": 0.6110344827586207,
+    "validation_min_cost": 232.2
+  },
+  "test_tier_metrics": [
+    {
+      "tier_id": 1,
+      "tier_name": "Low Risk",
+      "action_code": "ALLOW",
+      "action_name": "Direct Access (Allow)",
+      "traffic_count": 92,
+      "traffic_pct": 33.093525179856115,
+      "phishing_count": 2,
+      "phishing_share_pct": 4.651162790697675,
+      "legitimate_count": 90,
+      "legitimate_share_pct": 38.297872340425535,
+      "phishing_density_pct": 2.1739130434782608
+    },
+    {
+      "tier_id": 2,
+      "tier_name": "Medium Risk",
+      "action_code": "ISOLATE_MFA",
+      "action_name": "Browser Isolation & MFA Step-Up",
+      "traffic_count": 145,
+      "traffic_pct": 52.15827338129496,
+      "phishing_count": 12,
+      "phishing_share_pct": 27.906976744186046,
+      "legitimate_count": 133,
+      "legitimate_share_pct": 56.59574468085107,
+      "phishing_density_pct": 8.275862068965518
+    },
+    {
+      "tier_id": 3,
+      "tier_name": "High Risk",
+      "action_code": "SOC_ESCALATE",
+      "action_name": "Quarantine & SOC Analyst Escalation",
+      "traffic_count": 27,
+      "traffic_pct": 9.712230215827338,
+      "phishing_count": 17,
+      "phishing_share_pct": 39.53488372093023,
+      "legitimate_count": 10,
+      "legitimate_share_pct": 4.25531914893617,
+      "phishing_density_pct": 62.96296296296296
+    },
+    {
+      "tier_id": 4,
+      "tier_name": "Critical Risk",
+      "action_code": "AUTOMATED_BLOCK",
+      "action_name": "Autonomous Perimeter Sinkhole",
+      "traffic_count": 14,
+      "traffic_pct": 5.0359712230215825,
+      "phishing_count": 12,
+      "phishing_share_pct": 27.906976744186046,
+      "legitimate_count": 2,
+      "legitimate_share_pct": 0.851063829787234,
+      "phishing_density_pct": 85.71428571428571
+    }
+  ],
+  "test_cost_breakdown": {
+    "fn_allow_count": 2,
+    "fn_mfa_count": 12,
+    "fp_mfa_count": 133,
+    "escalated_count": 27,
+    "fp_block_count": 2,
+    "tp_block_count": 12,
+    "cost_breach_allow": 200.0,
+    "cost_breach_mfa": 180.0,
+    "cost_analyst": 54.0,
+    "cost_friction": 26.6,
+    "cost_false_block": 50.0,
+    "total_cost": 510.6
+  },
+  "test_workload_metrics": {
+    "frictionless_clear_rate_pct": 38.297872340425535,
+    "autonomous_block_rate_pct": 27.906976744186046,
+    "soc_analyst_burden_pct": 9.712230215827338,
+    "false_block_rate_pct": 0.851063829787234,
+    "leakage_rate_pct": 4.651162790697675
+  },
+  "policy_comparison": [
+    {
+      "policy_name": "Multimodal_Tiered_Policy",
+      "theta_low": 0.17310344827586205,
+      "theta_med": 0.38999999999999996,
+      "theta_high": 0.6110344827586207,
+      "total_cost": 510.6,
+      "fn_allow_count": 2,
+      "fp_block_count": 2,
+      "escalated_count": 27,
+      "frictionless_clear_pct": 38.297872340425535,
+      "autonomous_block_pct": 27.906976744186046,
+      "soc_burden_pct": 9.712230215827338
+    },
+    {
+      "policy_name": "Naive_Binary_Cutoff",
+      "theta_low": 0.38999999999999996,
+      "theta_med": 0.38999999999999996,
+      "theta_high": 0.38999999999999996,
+      "total_cost": 1700.0,
+      "fn_allow_count": 14,
+      "fp_block_count": 12,
+      "escalated_count": 0,
+      "frictionless_clear_pct": 94.8936170212766,
+      "autonomous_block_pct": 67.44186046511628,
+      "soc_burden_pct": 0.0
+    },
+    {
+      "policy_name": "URL_Only_Tiered_Policy",
+      "theta_low": 0.12,
+      "theta_med": 0.55,
+      "theta_high": 0.7241379310344828,
+      "total_cost": 785.4,
+      "fn_allow_count": 4,
+      "fp_block_count": 7,
+      "escalated_count": 7,
+      "frictionless_clear_pct": 60.0,
+      "autonomous_block_pct": 58.139534883720934,
+      "soc_burden_pct": 2.5179856115107913
+    }
+  ],
+  "research_limitations": [
+    "Simulation is conducted on static held-out benchmark splits (MMLLM N=278 test samples).",
+    "Cost units represent standard enterprise loss ratios and should be calibrated to specific SOC telemetry.",
+    "Remote Browser Isolation and MFA challenges are modeled as operational friction and partial mitigation, not live daemon hooks.",
+    "All models, splits, and Phase 6 thresholds remained strictly frozen."
+  ]
+}

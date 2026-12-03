@@ -1,0 +1,323 @@
+{
+  "phase": 7,
+  "title": "Phase 7 Explainable AI (XAI) Evaluation Report",
+  "generated_at": "2026-10-17T06:27:45.863718+00:00",
+  "elapsed_seconds": 11.17,
+  "dataset": "MMLLM (Multimodal Phishing Benchmark)",
+  "sample_counts": {
+    "train": 1297,
+    "val": 278,
+    "test": 278,
+    "test_phishing": 43,
+    "test_legitimate": 235
+  },
+  "background_configuration": {
+    "source": "train_df strictly",
+    "n_samples": 100,
+    "random_seed": 42
+  },
+  "numerical_reconstruction_verification": {
+    "url_xgboost": {
+      "max_reconstruction_error": 1.2341142802130278e-07,
+      "verified": true,
+      "output_space": "probability",
+      "feature_count": 30
+    },
+    "html_random_forest": {
+      "max_reconstruction_error": 4.440892098500626e-15,
+      "verified": true,
+      "output_space": "probability",
+      "feature_count": 25
+    },
+    "visual_random_forest": {
+      "max_reconstruction_error": 4.8433479449272454e-15,
+      "verified": true,
+      "output_space": "probability",
+      "feature_count": 33
+    },
+    "early_fusion_xgboost": {
+      "max_reconstruction_error": 1.0581766463069187e-07,
+      "verified": true,
+      "output_space": "probability",
+      "feature_count": 88
+    },
+    "weighted_late_fusion": {
+      "arithmetic_conservation_verified": true,
+      "weights": {
+        "url": 0.45,
+        "html": 0.25,
+        "visual": 0.3
+      },
+      "threshold": 0.38999999999999996
+    }
+  },
+  "global_importance_top5": {
+    "url": [
+      {
+        "rank": 1,
+        "feature": "hostname_length",
+        "mean_abs_shap": 0.1187793859388239,
+        "mean_signed_shap": 0.005713524668464894
+      },
+      {
+        "rank": 2,
+        "feature": "n_subdomains",
+        "mean_abs_shap": 0.08408803784839589,
+        "mean_signed_shap": -0.0028520574527551297
+      },
+      {
+        "rank": 3,
+        "feature": "suspicious_token_count",
+        "mean_abs_shap": 0.05502081521001623,
+        "mean_signed_shap": 0.004913865997068762
+      },
+      {
+        "rank": 4,
+        "feature": "url_length",
+        "mean_abs_shap": 0.03741914144445781,
+        "mean_signed_shap": 0.003595018050511359
+      },
+      {
+        "rank": 5,
+        "feature": "path_length",
+        "mean_abs_shap": 0.03677525242118878,
+        "mean_signed_shap": -0.004832657572274321
+      }
+    ],
+    "html": [
+      {
+        "rank": 1,
+        "feature": "html_length",
+        "mean_abs_shap": 0.06855536425745358,
+        "mean_signed_shap": -0.05842957325396034
+      },
+      {
+        "rank": 2,
+        "feature": "n_text_tokens",
+        "mean_abs_shap": 0.06626202196325294,
+        "mean_signed_shap": -0.044411646924913804
+      },
+      {
+        "rank": 3,
+        "feature": "visible_text_length",
+        "mean_abs_shap": 0.059060243700010506,
+        "mean_signed_shap": -0.04637343486460722
+      },
+      {
+        "rank": 4,
+        "feature": "n_scripts",
+        "mean_abs_shap": 0.00013285399248699962,
+        "mean_signed_shap": 0.00013285399248699962
+      },
+      {
+        "rank": 5,
+        "feature": "n_buttons",
+        "mean_abs_shap": 7.776794982301581e-05,
+        "mean_signed_shap": -2.466690085035058e-05
+      }
+    ],
+    "visual": [
+      {
+        "rank": 1,
+        "feature": "log_height",
+        "mean_abs_shap": 0.05365595714735081,
+        "mean_signed_shap": -0.02310391045215844
+      },
+      {
+        "rank": 2,
+        "feature": "total_pixels",
+        "mean_abs_shap": 0.046619909650342406,
+        "mean_signed_shap": -0.02352095808430922
+      },
+      {
+        "rank": 3,
+        "feature": "aspect_ratio",
+        "mean_abs_shap": 0.03630547051154374,
+        "mean_signed_shap": -0.015782039983330266
+      },
+      {
+        "rank": 4,
+        "feature": "edge_density",
+        "mean_abs_shap": 0.029134004520252017,
+        "mean_signed_shap": -0.013443458900302711
+      },
+      {
+        "rank": 5,
+        "feature": "mean_edge_intensity",
+        "mean_abs_shap": 0.0222583019326178,
+        "mean_signed_shap": -0.009456665670420977
+      }
+    ],
+    "early_fusion": [
+      {
+        "rank": 1,
+        "feature": "hostname_length",
+        "mean_abs_shap": 0.07400982305129339,
+        "mean_signed_shap": 0.00763147119246482
+      },
+      {
+        "rank": 2,
+        "feature": "suspicious_token_count",
+        "mean_abs_shap": 0.05954612402258923,
+        "mean_signed_shap": 0.008526840089439493
+      },
+      {
+        "rank": 3,
+        "feature": "n_subdomains",
+        "mean_abs_shap": 0.05731232270112571,
+        "mean_signed_shap": -0.0023141957051037096
+      },
+      {
+        "rank": 4,
+        "feature": "html_length",
+        "mean_abs_shap": 0.03513167648836005,
+        "mean_signed_shap": -0.0023794483247232684
+      },
+      {
+        "rank": 5,
+        "feature": "n_text_tokens",
+        "mean_abs_shap": 0.026518690086911,
+        "mean_signed_shap": -0.0007553334778232731
+      }
+    ],
+    "early_fusion_modality_breakdown": [
+      {
+        "modality": "url",
+        "feature_count": 30,
+        "total_mean_abs_shap": 0.30311237330677027,
+        "percentage_share": 52.66179270965097
+      },
+      {
+        "modality": "visual",
+        "feature_count": 33,
+        "total_mean_abs_shap": 0.20033376400590389,
+        "percentage_share": 34.80535960221524
+      },
+      {
+        "modality": "html",
+        "feature_count": 25,
+        "total_mean_abs_shap": 0.07213695188820092,
+        "percentage_share": 12.532847688133788
+      }
+    ]
+  },
+  "late_fusion_modality_summary": {
+    "overall": {
+      "count": 278,
+      "c_url_mean": 0.0984134732432774,
+      "c_url_std": 0.12794768330229098,
+      "c_html_mean": 0.08762730560722509,
+      "c_html_std": 0.034519562538132424,
+      "c_vis_mean": 0.07372990022452143,
+      "c_vis_std": 0.055947476154885364,
+      "p_weighted_late_mean": 0.25977067907502394
+    },
+    "legitimate": {
+      "count": 235,
+      "c_url_mean": 0.0632768887981396,
+      "c_url_std": 0.08014344709963693,
+      "c_html_mean": 0.08357739920169899,
+      "c_html_std": 0.03172339162421154,
+      "c_vis_mean": 0.0699755084688535,
+      "c_vis_std": 0.05534465490493826,
+      "p_weighted_late_mean": 0.2168297964686921
+    },
+    "phishing": {
+      "count": 43,
+      "c_url_mean": 0.2904389928853096,
+      "c_url_std": 0.16590184961172144,
+      "c_html_mean": 0.10976051503277479,
+      "c_html_std": 0.04072633212102951,
+      "c_vis_mean": 0.09424808772642755,
+      "c_vis_std": 0.05539442762516398,
+      "p_weighted_late_mean": 0.49444759564451196
+    }
+  },
+  "representative_cases_summary": [
+    {
+      "case_type": "True Positive (Confirmed Phishing)",
+      "sample_id": "mmllm_7b0c5c24bf...",
+      "true_label": 1,
+      "fused_prob": 0.5585,
+      "is_correct": true,
+      "dominant_modality": "url",
+      "contributions": {
+        "url": 0.4458,
+        "html": 0.0851,
+        "visual": 0.0275
+      }
+    },
+    {
+      "case_type": "False Negative (Missed Phishing)",
+      "sample_id": "mmllm_03d309f67a...",
+      "true_label": 1,
+      "fused_prob": 0.3364,
+      "is_correct": false,
+      "dominant_modality": "url",
+      "contributions": {
+        "url": 0.1594,
+        "html": 0.1122,
+        "visual": 0.0649
+      }
+    },
+    {
+      "case_type": "False Positive (False Alarm)",
+      "sample_id": "mmllm_05af252bb8...",
+      "true_label": 0,
+      "fused_prob": 0.4016,
+      "is_correct": false,
+      "dominant_modality": "url",
+      "contributions": {
+        "url": 0.3224,
+        "html": 0.0693,
+        "visual": 0.0099
+      }
+    },
+    {
+      "case_type": "True Negative (Correct Benign)",
+      "sample_id": "mmllm_264c22b46a...",
+      "true_label": 0,
+      "fused_prob": 0.1123,
+      "is_correct": true,
+      "dominant_modality": "html",
+      "contributions": {
+        "url": 0.0436,
+        "html": 0.0524,
+        "visual": 0.0163
+      }
+    },
+    {
+      "case_type": "Rescued Phishing (Multimodal Gain)",
+      "sample_id": "mmllm_00345c3676...",
+      "true_label": 1,
+      "fused_prob": 0.5441,
+      "is_correct": true,
+      "dominant_modality": "url",
+      "contributions": {
+        "url": 0.2236,
+        "html": 0.1794,
+        "visual": 0.141
+      }
+    },
+    {
+      "case_type": "Persistent Evasion (Multimodal Blindspot)",
+      "sample_id": "mmllm_721a476d02...",
+      "true_label": 1,
+      "fused_prob": 0.1831,
+      "is_correct": false,
+      "dominant_modality": "html",
+      "contributions": {
+        "url": 0.03,
+        "html": 0.0768,
+        "visual": 0.0763
+      }
+    }
+  ],
+  "research_limitations": [
+    "MMLLM test set contains 43 phishing samples; confidence intervals on metric deltas cross zero.",
+    "SHAP explanations explain model behavior relative to training background, not causal truth.",
+    "HTML features represent 25 statistical summary descriptors, not complete DOM structural semantics.",
+    "Visual features represent 33 classical descriptors, not deep convolutional or visual transformer embeddings.",
+    "Base-model SHAP attributions reflect unimodal feature influences; they are not SHAP values of late fusion."
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "warning_threshold": 0.17647058823529413,
+  "block_threshold": 0.6097058823529411,
+  "reference_threshold": 0.38999999999999996,
+  "policy_version": "v1.0-validation-optimized",
+  "is_simulation": true
+}

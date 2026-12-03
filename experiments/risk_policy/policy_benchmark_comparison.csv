@@ -1,0 +1,5 @@
+policy_name,warning_threshold,block_threshold,total_cost,phishing_captured,phishing_captured_pct,missed_phishing,false_blocks,unnecessary_warnings,frictionless_allows,review_required,block_precision,fpr_block
+Proposed_Multimodal_Tiered_Policy,0.17647058823529413,0.6097058823529411,754.5,41,95.34883720930233,2,2,139,94,0,0.8571428571428571,0.00851063829787234
+Phase6_Binary_Cutoff,0.38999999999999996,0.38999999999999996,1700.0,29,67.44186046511628,14,12,0,223,0,0.7073170731707317,0.05106382978723404
+URL_Only_Tiered_Policy,0.1,0.8341176470588235,781.0,39,90.69767441860465,4,3,102,130,0,0.88,0.01276595744680851
+Majority_Class_Baseline,1.0,1.0,4300.0,0,0.0,43,0,0,235,0,0.0,0.0
