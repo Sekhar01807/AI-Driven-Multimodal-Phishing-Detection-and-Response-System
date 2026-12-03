@@ -1,0 +1,15 @@
+{
+  "dataset_name": "mmllm",
+  "split_name": "val",
+  "n_samples": 278,
+  "class_counts": {
+    "0": 235,
+    "1": 43
+  },
+  "created_at": "2026-10-15T15:53:21.885069+00:00",
+  "seed": 42,
+  "train_ratio": 0.7,
+  "val_ratio": 0.15,
+  "test_ratio": 0.15,
+  "csv_path": "C:\\Users\\SOMA SEKHAR\\OneDrive\\Desktop\\Course\\Information Security\\data\\splits\\mmllm\\val.csv"
+}

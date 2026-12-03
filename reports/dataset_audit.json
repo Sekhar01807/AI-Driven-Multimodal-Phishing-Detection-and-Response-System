@@ -1,0 +1,694 @@
+{
+  "audit_version": "1.0.0",
+  "timestamp": "2026-10-15T19:59:11.816410",
+  "environment": {
+    "python_version": "3.15.0",
+    "dependencies_status": "Missing external ML libraries (numpy, pandas, etc.); pure standard library audit used."
+  },
+  "raw_directory_status": {
+    "raw_dir": "data\\raw",
+    "raw_dir_exists": true,
+    "raw_dir_empty": true,
+    "loose_files_count": 0,
+    "archive_files_count": 3,
+    "unsupported_files_count": 0
+  },
+  "discovered_files": [
+    {
+      "relative_path": "Dataset(D1).zip",
+      "filename": "Dataset(D1).zip",
+      "extension": ".zip",
+      "size_bytes": 650730282,
+      "size_mb": 620.585,
+      "size_gb": 0.606,
+      "sha256": "c65f1c5142644b4cadd962099e46becc2111ad214a4ba92120d310351cb74554",
+      "readable": true,
+      "error": null,
+      "is_archive": true,
+      "format": ".zip",
+      "total_entries": 60249,
+      "uncompressed_bytes": 3157662256,
+      "is_encrypted": false,
+      "contains_tabular": true,
+      "contains_html": false,
+      "contains_images": false,
+      "sample_entries": [
+        "URLs_id_map.txt",
+        "sourc_Data(D1)/",
+        "sourc_Data(D1)/100005.txt",
+        "sourc_Data(D1)/100013.txt",
+        "sourc_Data(D1)/100017.txt",
+        "sourc_Data(D1)/100018.txt",
+        "sourc_Data(D1)/100033.txt",
+        "sourc_Data(D1)/100041.txt",
+        "sourc_Data(D1)/100042.txt",
+        "sourc_Data(D1)/100044.txt"
+      ],
+      "extensions_summary": {
+        ".txt": 60247,
+        "": 1,
+        ".csv": 1
+      }
+    },
+    {
+      "relative_path": "Multimodal_LLM_Phishing_Detection-main.zip",
+      "filename": "Multimodal_LLM_Phishing_Detection-main.zip",
+      "extension": ".zip",
+      "size_bytes": 3270517935,
+      "size_mb": 3119.009,
+      "size_gb": 3.0459,
+      "sha256": "bf90e5e8056ed6dfa844d07e033f4b11e05726cf9892c45692c47af5f58afeb7",
+      "readable": true,
+      "error": null,
+      "is_archive": true,
+      "format": ".zip",
+      "total_entries": 1937,
+      "uncompressed_bytes": 3270992407,
+      "is_encrypted": false,
+      "contains_tabular": false,
+      "contains_html": false,
+      "contains_images": false,
+      "sample_entries": [
+        "Multimodal_LLM_Phishing_Detection-main/",
+        "Multimodal_LLM_Phishing_Detection-main/.gitignore",
+        "Multimodal_LLM_Phishing_Detection-main/README.md",
+        "Multimodal_LLM_Phishing_Detection-main/data/",
+        "Multimodal_LLM_Phishing_Detection-main/data/MMLLM_Benign/",
+        "Multimodal_LLM_Phishing_Detection-main/data/MMLLM_Benign/1/",
+        "Multimodal_LLM_Phishing_Detection-main/data/MMLLM_Benign/1/1000menu.zip",
+        "Multimodal_LLM_Phishing_Detection-main/data/MMLLM_Benign/1/11versatel.zip",
+        "Multimodal_LLM_Phishing_Detection-main/data/MMLLM_Benign/1/123movies.zip",
+        "Multimodal_LLM_Phishing_Detection-main/data/MMLLM_Benign/1/16personalities.zip"
+      ],
+      "extensions_summary": {
+        "": 69,
+        ".md": 1,
+        ".zip": 1855,
+        ".txt": 7,
+        ".py": 5
+      }
+    },
+    {
+      "relative_path": "phish360.zip",
+      "filename": "phish360.zip",
+      "extension": ".zip",
+      "size_bytes": 5315934869,
+      "size_mb": 5069.671,
+      "size_gb": 4.9509,
+      "sha256": "64f573e6e52a9deb486f9d07d87c56e245065545fa161e8db6f080732d5ddd5f",
+      "readable": true,
+      "error": null,
+      "is_archive": true,
+      "format": ".zip",
+      "total_entries": 96740,
+      "uncompressed_bytes": 6919105249,
+      "is_encrypted": true,
+      "contains_tabular": false,
+      "contains_html": true,
+      "contains_images": true,
+      "sample_entries": [
+        "Phish360/",
+        "Phish360/test/",
+        "Phish360/test/L00001_legitimate/",
+        "Phish360/test/L00001_legitimate/Label/",
+        "Phish360/test/L00001_legitimate/Label/label.txt",
+        "Phish360/test/L00001_legitimate/RAW-HTML/",
+        "Phish360/test/L00001_legitimate/RAW-HTML/index.html",
+        "Phish360/test/L00001_legitimate/SCREEN-SHOT/",
+        "Phish360/test/L00001_legitimate/SCREEN-SHOT/screen_shoot.png",
+        "Phish360/test/L00001_legitimate/URL/"
+      ],
+      "extensions_summary": {
+        "": 53745,
+        ".txt": 21497,
+        ".html": 10749,
+        ".png": 10748,
+        ".gif": 1
+      }
+    }
+  ],
+  "datasets": {
+    "Dataset(D1)": {
+      "name": "Dataset(D1)",
+      "archive_path": "Dataset(D1).zip",
+      "sha256": "c65f1c5142644b4cadd962099e46becc2111ad214a4ba92120d310351cb74554",
+      "size_bytes": 650730282,
+      "provenance": "Academic benchmark for URL/HTML phishing detection (Al-Sarem et al.)",
+      "modalities_present": [
+        "URL",
+        "HTML"
+      ],
+      "modalities_absent": [
+        "Visual Screenshot"
+      ],
+      "tabular_schema": {
+        "dataset_name": "Dataset(D1)_ID__URLs_labell",
+        "total_records": 60252,
+        "total_columns": 3,
+        "columns": [
+          "id",
+          "url",
+          "typ"
+        ],
+        "malformed_rows": 0,
+        "columns_audit": {
+          "id": {
+            "name": "id",
+            "inferred_type": "integer",
+            "total_count": 60252,
+            "missing_count": 0,
+            "empty_string_count": 0,
+            "missing_total": 0,
+            "missing_pct": 0.0,
+            "distinct_count": 60252,
+            "is_constant": false,
+            "sample_distinct_values": [
+              "179575",
+              "1274901",
+              "71845",
+              "1706420",
+              "1479510"
+            ]
+          },
+          "url": {
+            "name": "url",
+            "inferred_type": "string",
+            "total_count": 60252,
+            "missing_count": 0,
+            "empty_string_count": 0,
+            "missing_total": 0,
+            "missing_pct": 0.0,
+            "distinct_count": 60240,
+            "is_constant": false,
+            "sample_distinct_values": [
+              "avtopasker.ru",
+              "babycenter.com/baby-names-jaron-464955.htm",
+              "webvasco.com/social/templates/atomic/agoravaicoracao/\t\n",
+              "airnav.com/airport/M50",
+              "androidauthority.com/file-manager-explorer-apps-android-279800/"
+            ]
+          },
+          "typ": {
+            "name": "typ",
+            "inferred_type": "integer",
+            "total_count": 60252,
+            "missing_count": 0,
+            "empty_string_count": 0,
+            "missing_total": 0,
+            "missing_pct": 0.0,
+            "distinct_count": 2,
+            "is_constant": false,
+            "sample_distinct_values": [
+              "+1",
+              "-1"
+            ]
+          }
+        },
+        "candidate_identifiers": [
+          "id"
+        ],
+        "candidate_targets": [
+          "typ"
+        ],
+        "duplicate_urls_count": 12,
+        "conflicting_labels_count": 12,
+        "conflicting_samples_preview": [
+          {
+            "url": "101places.de",
+            "conflicting_labels": [
+              "-1",
+              "+1"
+            ]
+          },
+          {
+            "url": "affiliatebootcamp.com",
+            "conflicting_labels": [
+              "-1",
+              "+1"
+            ]
+          },
+          {
+            "url": "americanexpressindia.co.in",
+            "conflicting_labels": [
+              "-1",
+              "+1"
+            ]
+          },
+          {
+            "url": "anmez.com",
+            "conflicting_labels": [
+              "-1",
+              "+1"
+            ]
+          },
+          {
+            "url": "appsupport.jp",
+            "conflicting_labels": [
+              "-1",
+              "+1"
+            ]
+          }
+        ]
+      },
+      "label_audit": {
+        "dataset_name": "Dataset(D1)",
+        "target_column": "typ",
+        "total_samples": 60252,
+        "observed_labels": [
+          "+1",
+          "-1"
+        ],
+        "class_counts": {
+          "+1": 27280,
+          "-1": 32972
+        },
+        "class_proportions": {
+          "+1": 45.28,
+          "-1": 54.72
+        },
+        "missing_count": 0,
+        "missing_pct": 0.0,
+        "is_binary": true,
+        "is_balanced": true,
+        "imbalance_ratio": 1.21,
+        "majority_class": "-1",
+        "minority_class": "+1"
+      },
+      "url_audit": {
+        "dataset_name": "Dataset(D1)",
+        "total_urls": 60252,
+        "valid_urls": 60252,
+        "unique_urls": 59968,
+        "uniqueness_ratio": 0.9953,
+        "duplicate_count": 284,
+        "missing_or_empty_count": 0,
+        "malformed_count": 0,
+        "https_indicator_count": 0,
+        "https_percentage": 0.0,
+        "ip_address_host_count": 0,
+        "punycode_count": 42,
+        "at_symbol_count": 778,
+        "double_slash_redirect_count": 89,
+        "url_length_stats": {
+          "min": 4,
+          "max": 6091,
+          "mean": 39.67,
+          "median": 29.0,
+          "std": 55.04
+        },
+        "hostname_length_stats": {
+          "min": 4,
+          "max": 62,
+          "mean": 14.39,
+          "median": 14.0,
+          "std": 4.79
+        },
+        "path_length_stats": {
+          "min": 0,
+          "max": 385,
+          "mean": 20.57,
+          "median": 13.0,
+          "std": 26.11
+        },
+        "query_length_stats": {
+          "min": 0,
+          "max": 6036,
+          "mean": 4.53,
+          "median": 0.0,
+          "std": 46.46
+        },
+        "dot_count_stats": {
+          "min": 1,
+          "max": 22,
+          "mean": 1.5,
+          "median": 1.0,
+          "std": 1.1
+        },
+        "hyphen_count_stats": {
+          "min": 0,
+          "max": 35,
+          "mean": 0.78,
+          "median": 0.0,
+          "std": 1.58
+        },
+        "digit_count_stats": {
+          "min": 0,
+          "max": 751,
+          "mean": 4.18,
+          "median": 0.0,
+          "std": 11.57
+        },
+        "subdomain_depth_stats": {
+          "min": 0,
+          "max": 8,
+          "mean": 0.14,
+          "median": 0.0,
+          "std": 0.37
+        }
+      },
+      "html_audit": {
+        "dataset_name": "Dataset(D1)",
+        "total_checked": 300,
+        "valid_html_records": 299,
+        "missing_or_empty_count": 1,
+        "missing_pct": 0.33,
+        "usable_text_count": 297,
+        "usable_text_pct": 99.33,
+        "parsing_errors": 0,
+        "document_length_bytes": {
+          "min": 28,
+          "max": 485577,
+          "mean": 25297.41,
+          "median": 4962,
+          "std": 51575.19
+        },
+        "visible_text_length_chars": {
+          "min": 3,
+          "max": 451046,
+          "mean": 12956.84,
+          "median": 2041,
+          "std": 38269.1
+        },
+        "dom_tag_totals": {
+          "forms": 195,
+          "inputs": 1136,
+          "password_inputs": 13,
+          "scripts": 2824,
+          "iframes": 1,
+          "anchors": 6225
+        },
+        "dom_tags_per_sample": {
+          "avg_forms": 0.65,
+          "avg_inputs": 3.8,
+          "avg_password_inputs": 0.04,
+          "avg_scripts": 9.44,
+          "avg_iframes": 0.0,
+          "avg_anchors": 20.82
+        },
+        "total_archive_html_files": 60246
+      },
+      "cross_modality": {
+        "dataset_name": "Dataset(D1)",
+        "total_samples": 60252,
+        "individual_modalities": {
+          "url_available": 60252,
+          "url_available_pct": 100.0,
+          "html_available": 60246,
+          "html_available_pct": 99.99,
+          "screenshot_available": 0,
+          "screenshot_available_pct": 0.0,
+          "label_available": 60252,
+          "label_available_pct": 100.0
+        },
+        "modality_combinations": {
+          "url_only": 6,
+          "url_and_html_only": 60246,
+          "url_and_screenshot_only": 0,
+          "url_html_and_screenshot_triplet": 0,
+          "html_and_screenshot_no_url": 0,
+          "other_combinations": 0
+        },
+        "modality_combinations_pct": {
+          "url_only": 0.01,
+          "url_and_html_only": 99.99,
+          "url_and_screenshot_only": 0.0,
+          "url_html_and_screenshot_triplet": 0.0,
+          "html_and_screenshot_no_url": 0.0,
+          "other_combinations": 0.0
+        },
+        "conflicting_labels_count": 12,
+        "conflicting_labels_preview": [
+          {
+            "url": "101places.de",
+            "labels": [
+              "+1",
+              "-1"
+            ]
+          },
+          {
+            "url": "affiliatebootcamp.com",
+            "labels": [
+              "+1",
+              "-1"
+            ]
+          },
+          {
+            "url": "americanexpressindia.co.in",
+            "labels": [
+              "+1",
+              "-1"
+            ]
+          },
+          {
+            "url": "anmez.com",
+            "labels": [
+              "+1",
+              "-1"
+            ]
+          },
+          {
+            "url": "appsupport.jp",
+            "labels": [
+              "+1",
+              "-1"
+            ]
+          }
+        ]
+      }
+    },
+    "Multimodal_LLM": {
+      "name": "Multimodal_LLM_Phishing_Detection",
+      "archive_path": "Multimodal_LLM_Phishing_Detection-main.zip",
+      "sha256": "bf90e5e8056ed6dfa844d07e033f4b11e05726cf9892c45692c47af5f58afeb7",
+      "size_bytes": 3270517935,
+      "provenance": "eCrime 2024 paper (Lee et al., Trustwave / NUS)",
+      "modalities_present": [
+        "URL",
+        "HTML Text Features",
+        "Visual Screenshot"
+      ],
+      "modalities_absent": [],
+      "samples_count": 1855,
+      "label_audit": {
+        "dataset_name": "Multimodal_LLM",
+        "target_column": "folder_class",
+        "total_samples": 1855,
+        "observed_labels": [
+          "benign",
+          "phishing"
+        ],
+        "class_counts": {
+          "benign": 1566,
+          "phishing": 289
+        },
+        "class_proportions": {
+          "benign": 84.42,
+          "phishing": 15.58
+        },
+        "missing_count": 0,
+        "missing_pct": 0.0,
+        "is_binary": true,
+        "is_balanced": false,
+        "imbalance_ratio": 5.42,
+        "majority_class": "benign",
+        "minority_class": "phishing"
+      },
+      "url_audit": {
+        "dataset_name": "Multimodal_LLM",
+        "total_urls": 1855,
+        "valid_urls": 1855,
+        "unique_urls": 1854,
+        "uniqueness_ratio": 0.9995,
+        "duplicate_count": 1,
+        "missing_or_empty_count": 0,
+        "malformed_count": 0,
+        "https_indicator_count": 1806,
+        "https_percentage": 97.36,
+        "ip_address_host_count": 1,
+        "punycode_count": 0,
+        "at_symbol_count": 5,
+        "double_slash_redirect_count": 2,
+        "url_length_stats": {
+          "min": 13,
+          "max": 3649,
+          "mean": 45.2,
+          "median": 26,
+          "std": 113.74
+        },
+        "hostname_length_stats": {
+          "min": 4,
+          "max": 76,
+          "mean": 15.93,
+          "median": 15,
+          "std": 6.58
+        },
+        "path_length_stats": {
+          "min": 1,
+          "max": 3624,
+          "mean": 8.52,
+          "median": 1,
+          "std": 84.99
+        },
+        "query_length_stats": {
+          "min": 0,
+          "max": 1435,
+          "mean": 12.33,
+          "median": 0,
+          "std": 71.95
+        },
+        "dot_count_stats": {
+          "min": 1,
+          "max": 110,
+          "mean": 2.09,
+          "median": 2,
+          "std": 2.82
+        },
+        "hyphen_count_stats": {
+          "min": 0,
+          "max": 303,
+          "mean": 0.51,
+          "median": 0,
+          "std": 7.13
+        },
+        "digit_count_stats": {
+          "min": 0,
+          "max": 1370,
+          "mean": 3.67,
+          "median": 0,
+          "std": 35.34
+        },
+        "subdomain_depth_stats": {
+          "min": 0,
+          "max": 5,
+          "mean": 0.78,
+          "median": 1,
+          "std": 0.58
+        }
+      },
+      "image_audit": {
+        "dataset_name": "Multimodal_LLM",
+        "total_references": 1855,
+        "available_images": 1855,
+        "availability_pct": 100.0,
+        "missing_or_unreadable": 0,
+        "formats_distribution": {
+          "PNG": 1855
+        },
+        "top_resolutions": {
+          "1280x720": 320,
+          "1280x721": 4,
+          "1280x735": 3,
+          "1280x5292": 3,
+          "1280x1102": 3,
+          "1280x6583": 3,
+          "1280x4245": 3,
+          "1280x952": 3,
+          "1280x766": 3,
+          "1280x913": 3
+        },
+        "availability_by_class": {
+          "benign": {
+            "total": 1566,
+            "available": 1566,
+            "missing": 0
+          },
+          "phishing": {
+            "total": 289,
+            "available": 289,
+            "missing": 0
+          }
+        }
+      },
+      "cross_modality": {
+        "dataset_name": "Multimodal_LLM",
+        "total_samples": 1855,
+        "individual_modalities": {
+          "url_available": 1855,
+          "url_available_pct": 100.0,
+          "html_available": 1855,
+          "html_available_pct": 100.0,
+          "screenshot_available": 1855,
+          "screenshot_available_pct": 100.0,
+          "label_available": 1855,
+          "label_available_pct": 100.0
+        },
+        "modality_combinations": {
+          "url_only": 0,
+          "url_and_html_only": 0,
+          "url_and_screenshot_only": 0,
+          "url_html_and_screenshot_triplet": 1855,
+          "html_and_screenshot_no_url": 0,
+          "other_combinations": 0
+        },
+        "modality_combinations_pct": {
+          "url_only": 0.0,
+          "url_and_html_only": 0.0,
+          "url_and_screenshot_only": 0.0,
+          "url_html_and_screenshot_triplet": 100.0,
+          "html_and_screenshot_no_url": 0.0,
+          "other_combinations": 0.0
+        },
+        "conflicting_labels_count": 1,
+        "conflicting_labels_preview": [
+          {
+            "url": "https://disqus.com/",
+            "labels": [
+              "benign",
+              "phishing"
+            ]
+          }
+        ]
+      }
+    },
+    "Phish360": {
+      "name": "Phish360",
+      "archive_path": "phish360.zip",
+      "sha256": "64f573e6e52a9deb486f9d07d87c56e245065545fa161e8db6f080732d5ddd5f",
+      "size_bytes": 5315934869,
+      "provenance": "CrossPhire multimodal benchmark (Almakhamreh & Bozkir, Applied Sciences 2026)",
+      "encryption_status": "AES-99 Encrypted (Password Protected)",
+      "is_encrypted": true,
+      "modalities_present_in_structure": [
+        "URL",
+        "HTML",
+        "Visual Screenshot"
+      ],
+      "modalities_accessible": false,
+      "reason_inaccessible": "Archive entries encrypted with WinZip AES-99. Decryption key required.",
+      "total_sample_directories": 10748,
+      "splits": {
+        "trainval": 7977,
+        "test": 2771
+      }
+    }
+  },
+  "cross_dataset_comparison": {},
+  "potential_leakage_risks": [
+    {
+      "category": "Conflicting Labels on Duplicate URLs",
+      "description": "Dataset(D1) contains 12 URLs that have conflicting labels (+1 and -1 simultaneously), including affiliatebootcamp.com and 101places.de.",
+      "severity": "HIGH",
+      "action": "Must deduplicate and resolve conflicting ground truth before split creation in Phase 2."
+    },
+    {
+      "category": "Inter-Class Duplicate URLs",
+      "description": "Multimodal_LLM dataset contains duplicate URL 'https://disqus.com/' present in both benign and phishing splits.",
+      "severity": "HIGH",
+      "action": "Must purge or resolve ambiguous domain samples prior to model training."
+    },
+    {
+      "category": "Severe Class Imbalance in Multimodal LLM",
+      "description": "Multimodal_LLM has 1,566 benign samples (84.42%) vs only 289 phishing samples (15.58%), yielding a 5.42:1 class imbalance ratio.",
+      "severity": "MEDIUM",
+      "action": "Stratified cross-validation and PR-AUC metric prioritization required."
+    },
+    {
+      "category": "Encryption Gate on Primary Multimodal Triplet Benchmark",
+      "description": "Phish360.zip contains 10,748 complete URL/HTML/screenshot triplets but is locked under AES-99 encryption.",
+      "severity": "CRITICAL",
+      "action": "Requires archive decryption key or parquet benchmark mirror to access 10,748 visual triplets."
+    }
+  ],
+  "limitations": [],
+  "recommendations": []
+}

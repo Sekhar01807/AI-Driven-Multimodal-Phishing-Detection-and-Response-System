@@ -1,0 +1,15 @@
+{
+  "dataset_name": "d1",
+  "split_name": "val",
+  "n_samples": 9035,
+  "class_counts": {
+    "0": 4945,
+    "1": 4090
+  },
+  "created_at": "2026-10-15T15:53:17.736823+00:00",
+  "seed": 42,
+  "train_ratio": 0.7,
+  "val_ratio": 0.15,
+  "test_ratio": 0.15,
+  "csv_path": "C:\\Users\\SOMA SEKHAR\\OneDrive\\Desktop\\Course\\Information Security\\data\\splits\\d1\\val.csv"
+}

@@ -1,0 +1,15 @@
+{
+  "dataset_name": "mmllm",
+  "split_name": "train",
+  "n_samples": 1297,
+  "class_counts": {
+    "0": 1095,
+    "1": 202
+  },
+  "created_at": "2026-10-15T15:53:21.885069+00:00",
+  "seed": 42,
+  "train_ratio": 0.7,
+  "val_ratio": 0.15,
+  "test_ratio": 0.15,
+  "csv_path": "C:\\Users\\SOMA SEKHAR\\OneDrive\\Desktop\\Course\\Information Security\\data\\splits\\mmllm\\train.csv"
+}

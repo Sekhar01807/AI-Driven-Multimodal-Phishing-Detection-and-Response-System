@@ -1,0 +1,33 @@
+{
+  "dataset_name": "mmllm",
+  "created_at": "2026-10-15T15:53:21.885069+00:00",
+  "seed": 42,
+  "ratios": {
+    "train": 0.7,
+    "val": 0.15,
+    "test": 0.15
+  },
+  "splits": {
+    "train": {
+      "n_samples": 1297,
+      "class_counts": {
+        "0": 1095,
+        "1": 202
+      }
+    },
+    "val": {
+      "n_samples": 278,
+      "class_counts": {
+        "0": 235,
+        "1": 43
+      }
+    },
+    "test": {
+      "n_samples": 278,
+      "class_counts": {
+        "0": 235,
+        "1": 43
+      }
+    }
+  }
+}
