@@ -1,0 +1,46 @@
+{
+  "phase": 3,
+  "description": "Multimodal Feature Engineering",
+  "generated_at": "2026-10-15T15:53:42.841858+00:00",
+  "elapsed_seconds": 25.6,
+  "dry_run": false,
+  "url_extraction": {
+    "d1": {
+      "n_rows": 60228,
+      "n_features": 30,
+      "n_missing_url": 0,
+      "n_malformed": 0,
+      "output": "C:\\Users\\SOMA SEKHAR\\OneDrive\\Desktop\\Course\\Information Security\\data\\processed\\url_features_d1.csv"
+    },
+    "mmllm": {
+      "n_rows": 1853,
+      "n_missing_url": 0,
+      "output": "C:\\Users\\SOMA SEKHAR\\OneDrive\\Desktop\\Course\\Information Security\\data\\processed\\url_features_mmllm.csv"
+    }
+  },
+  "html_extraction": {
+    "mmllm": {
+      "n_rows": 1853,
+      "n_missing_html": 0,
+      "n_parse_success": 1853,
+      "note": "html_brand_info is a text summary, not raw HTML; DOM features are not applicable",
+      "output": "C:\\Users\\SOMA SEKHAR\\OneDrive\\Desktop\\Course\\Information Security\\data\\processed\\html_features_mmllm.csv"
+    },
+    "d1": {
+      "n_rows": 0,
+      "blocker": "D1 HTML files not accessible (sourc_Data(D1)/ not in zip). Extract manually to data/raw/d1_html/ to unblock HTML extraction."
+    }
+  },
+  "visual_extraction": {
+    "mmllm": {
+      "n_rows": 1853,
+      "n_valid": 1853,
+      "n_invalid": 0,
+      "output": "C:\\Users\\SOMA SEKHAR\\OneDrive\\Desktop\\Course\\Information Security\\data\\processed\\visual_manifest_mmllm.csv"
+    }
+  },
+  "data_leakage_check": "PASS \u2014 label column absent from all feature tables",
+  "d1_html_blocker": "D1 HTML files are not present in Dataset(D1).zip. The audit found them in 'sourc_Data(D1)/' which must be manually extracted to data/raw/d1_html/ before HTML feature extraction for D1 can proceed.",
+  "phish360_blocker": "phish360.zip is AES-99 encrypted; skipped.",
+  "visual_embeddings_deferred": "Learned visual embeddings (ResNet18) are deferred to Phase 4. No pretrained weights were downloaded in this phase."
+}

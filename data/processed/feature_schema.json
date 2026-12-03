@@ -1,0 +1,486 @@
+{
+  "url_features": {
+    "url_length": {
+      "type": "int",
+      "missing": -1,
+      "desc": "Total URL character length"
+    },
+    "hostname_length": {
+      "type": "int",
+      "missing": -1,
+      "desc": "Hostname character length"
+    },
+    "registered_domain_len": {
+      "type": "int",
+      "missing": -1,
+      "desc": "Registered domain length (tldextract); -1 if unavailable"
+    },
+    "path_length": {
+      "type": "int",
+      "missing": -1,
+      "desc": "Path component character length"
+    },
+    "query_length": {
+      "type": "int",
+      "missing": -1,
+      "desc": "Query string character length"
+    },
+    "fragment_length": {
+      "type": "int",
+      "missing": -1,
+      "desc": "Fragment character length"
+    },
+    "n_path_segments": {
+      "type": "int",
+      "missing": -1,
+      "desc": "Number of non-empty path segments"
+    },
+    "n_query_params": {
+      "type": "int",
+      "missing": -1,
+      "desc": "Number of distinct query parameter keys"
+    },
+    "n_subdomains": {
+      "type": "int",
+      "missing": -1,
+      "desc": "Number of subdomain labels (tldextract-aware)"
+    },
+    "n_dots": {
+      "type": "int",
+      "missing": -1,
+      "desc": "Total dot count in full URL"
+    },
+    "n_hyphens": {
+      "type": "int",
+      "missing": -1,
+      "desc": "Total hyphen count in full URL"
+    },
+    "n_underscores": {
+      "type": "int",
+      "missing": -1,
+      "desc": "Total underscore count in full URL"
+    },
+    "n_digits": {
+      "type": "int",
+      "missing": -1,
+      "desc": "Total digit count in full URL"
+    },
+    "n_alpha": {
+      "type": "int",
+      "missing": -1,
+      "desc": "Total alphabetic character count in full URL"
+    },
+    "n_special": {
+      "type": "int",
+      "missing": -1,
+      "desc": "Special character count (not alphanumeric or common URL chars)"
+    },
+    "digit_ratio": {
+      "type": "float",
+      "missing": NaN,
+      "desc": "Digit count / (digit + alpha count); NaN if both zero"
+    },
+    "n_at": {
+      "type": "int",
+      "missing": -1,
+      "desc": "Count of '@' characters in full URL"
+    },
+    "n_percent_enc": {
+      "type": "int",
+      "missing": -1,
+      "desc": "Count of percent-encoded sequences (%XX)"
+    },
+    "long_token_count": {
+      "type": "int",
+      "missing": -1,
+      "desc": "Path segments with length > 30 chars"
+    },
+    "is_https": {
+      "type": "int",
+      "missing": -1,
+      "desc": "1 if scheme is https, 0 otherwise"
+    },
+    "is_ip_host": {
+      "type": "int",
+      "missing": -1,
+      "desc": "1 if hostname is an IP address (IPv4 or IPv6)"
+    },
+    "is_punycode": {
+      "type": "int",
+      "missing": -1,
+      "desc": "1 if hostname contains any xn-- ACE label"
+    },
+    "has_non_default_port": {
+      "type": "int",
+      "missing": -1,
+      "desc": "1 if explicit non-standard port is present"
+    },
+    "has_userinfo": {
+      "type": "int",
+      "missing": -1,
+      "desc": "1 if username or password is present in URL authority"
+    },
+    "has_at_in_authority": {
+      "type": "int",
+      "missing": -1,
+      "desc": "1 if '@' appears in the netloc component"
+    },
+    "has_ipv6_host": {
+      "type": "int",
+      "missing": -1,
+      "desc": "1 if hostname is an IPv6 literal"
+    },
+    "suspicious_token_count": {
+      "type": "int",
+      "missing": -1,
+      "desc": "Count of documented suspicious tokens (heuristic, not ground truth)"
+    },
+    "is_malformed": {
+      "type": "int",
+      "missing": -1,
+      "desc": "Metadata: 1 if URL was malformed/unparseable"
+    },
+    "no_scheme": {
+      "type": "int",
+      "missing": -1,
+      "desc": "Metadata: 1 if URL had no scheme and was prepended with http://"
+    },
+    "url_missing": {
+      "type": "int",
+      "missing": 1,
+      "desc": "Metadata: 1 if URL input was None or empty"
+    }
+  },
+  "html_features": {
+    "html_length": {
+      "type": "int",
+      "missing": -1,
+      "desc": "HTML string byte length"
+    },
+    "visible_text_length": {
+      "type": "int",
+      "missing": -1,
+      "desc": "Visible text character count (after stripping scripts/styles)"
+    },
+    "title_length": {
+      "type": "int",
+      "missing": -1,
+      "desc": "<title> tag text length"
+    },
+    "n_text_tokens": {
+      "type": "int",
+      "missing": -1,
+      "desc": "Non-empty whitespace-split text tokens"
+    },
+    "has_empty_title": {
+      "type": "int",
+      "missing": -1,
+      "desc": "1 if <title> is missing or empty"
+    },
+    "parse_success": {
+      "type": "int",
+      "missing": 0,
+      "desc": "1 if BeautifulSoup parsed without fatal error"
+    },
+    "html_missing": {
+      "type": "int",
+      "missing": 1,
+      "desc": "1 if HTML input was None (not available)"
+    },
+    "n_forms": {
+      "type": "int",
+      "missing": -1,
+      "desc": "Number of <form> elements"
+    },
+    "n_inputs": {
+      "type": "int",
+      "missing": -1,
+      "desc": "Number of <input> elements"
+    },
+    "n_password_inputs": {
+      "type": "int",
+      "missing": -1,
+      "desc": "Number of password-type inputs"
+    },
+    "n_submit_buttons": {
+      "type": "int",
+      "missing": -1,
+      "desc": "Number of submit inputs and buttons"
+    },
+    "n_buttons": {
+      "type": "int",
+      "missing": -1,
+      "desc": "Number of <button> elements"
+    },
+    "n_anchors": {
+      "type": "int",
+      "missing": -1,
+      "desc": "Number of <a> elements"
+    },
+    "n_scripts": {
+      "type": "int",
+      "missing": -1,
+      "desc": "Number of <script> elements"
+    },
+    "n_iframes": {
+      "type": "int",
+      "missing": -1,
+      "desc": "Number of <iframe> elements"
+    },
+    "n_images": {
+      "type": "int",
+      "missing": -1,
+      "desc": "Number of <img> elements"
+    },
+    "n_external_resources": {
+      "type": "int",
+      "missing": -1,
+      "desc": "External-looking resource refs (string comparison; requires base_url)"
+    },
+    "n_hidden": {
+      "type": "int",
+      "missing": -1,
+      "desc": "Elements with hidden attribute, type=hidden, or display:none/visibility:hidden style"
+    },
+    "n_event_handlers": {
+      "type": "int",
+      "missing": -1,
+      "desc": "Elements with any on* event-handler attribute"
+    },
+    "n_password_name_fields": {
+      "type": "int",
+      "missing": -1,
+      "desc": "Inputs with password-related name or autocomplete attributes"
+    },
+    "n_forms_missing_action": {
+      "type": "int",
+      "missing": -1,
+      "desc": "Forms with missing or empty action attribute"
+    },
+    "n_forms_external_action": {
+      "type": "int",
+      "missing": -1,
+      "desc": "Forms with action pointing to a different hostname (requires base_url)"
+    },
+    "n_anchors_missing_href": {
+      "type": "int",
+      "missing": -1,
+      "desc": "Anchor elements with missing or empty href"
+    },
+    "n_anchors_empty_text": {
+      "type": "int",
+      "missing": -1,
+      "desc": "Anchor elements with no visible text"
+    },
+    "n_forms_with_password": {
+      "type": "int",
+      "missing": -1,
+      "desc": "Forms that contain at least one password input"
+    }
+  },
+  "visual_manifest": {
+    "sample_id": {
+      "type": "str",
+      "missing": "",
+      "desc": "Sample identifier"
+    },
+    "source": {
+      "type": "str",
+      "missing": "<missing>",
+      "desc": "Image file path or archive path"
+    },
+    "width": {
+      "type": "int",
+      "missing": -1,
+      "desc": "Original image width in pixels"
+    },
+    "height": {
+      "type": "int",
+      "missing": -1,
+      "desc": "Original image height in pixels"
+    },
+    "mode": {
+      "type": "str",
+      "missing": "MISSING",
+      "desc": "PIL image mode (RGB, L, RGBA, etc.)"
+    },
+    "is_valid": {
+      "type": "int",
+      "missing": 0,
+      "desc": "1 if image loaded successfully; 0 otherwise"
+    },
+    "error_msg": {
+      "type": "str",
+      "missing": "",
+      "desc": "Error description if is_valid=0; empty string otherwise"
+    }
+  },
+  "generated_at": "2026-10-15T15:53:42.840496+00:00",
+  "visual_features": {
+    "aspect_ratio": {
+      "type": "float",
+      "missing": -1.0,
+      "desc": "Original image width-to-height ratio"
+    },
+    "log_width": {
+      "type": "float",
+      "missing": -1.0,
+      "desc": "Natural logarithm of original pixel width"
+    },
+    "log_height": {
+      "type": "float",
+      "missing": -1.0,
+      "desc": "Natural logarithm of original pixel height"
+    },
+    "total_pixels": {
+      "type": "float",
+      "missing": -1.0,
+      "desc": "Total pixel area (width * height)"
+    },
+    "mean_r": {
+      "type": "float",
+      "missing": -1.0,
+      "desc": "Mean red channel intensity (0-255)"
+    },
+    "mean_g": {
+      "type": "float",
+      "missing": -1.0,
+      "desc": "Mean green channel intensity (0-255)"
+    },
+    "mean_b": {
+      "type": "float",
+      "missing": -1.0,
+      "desc": "Mean blue channel intensity (0-255)"
+    },
+    "std_r": {
+      "type": "float",
+      "missing": -1.0,
+      "desc": "Standard deviation of red channel intensity"
+    },
+    "std_g": {
+      "type": "float",
+      "missing": -1.0,
+      "desc": "Standard deviation of green channel intensity"
+    },
+    "std_b": {
+      "type": "float",
+      "missing": -1.0,
+      "desc": "Standard deviation of blue channel intensity"
+    },
+    "skew_r": {
+      "type": "float",
+      "missing": 0.0,
+      "desc": "Skewness of red channel distribution"
+    },
+    "skew_g": {
+      "type": "float",
+      "missing": 0.0,
+      "desc": "Skewness of green channel distribution"
+    },
+    "skew_b": {
+      "type": "float",
+      "missing": 0.0,
+      "desc": "Skewness of blue channel distribution"
+    },
+    "brightness_mean": {
+      "type": "float",
+      "missing": -1.0,
+      "desc": "Mean luminance/grayscale intensity"
+    },
+    "brightness_std": {
+      "type": "float",
+      "missing": -1.0,
+      "desc": "Luminance standard deviation"
+    },
+    "contrast_rms": {
+      "type": "float",
+      "missing": -1.0,
+      "desc": "Root-mean-square (RMS) luminance contrast"
+    },
+    "white_pixel_ratio": {
+      "type": "float",
+      "missing": -1.0,
+      "desc": "Fraction of near-white pixels (R,G,B > 240)"
+    },
+    "dark_pixel_ratio": {
+      "type": "float",
+      "missing": -1.0,
+      "desc": "Fraction of dark pixels (R,G,B < 30)"
+    },
+    "color_entropy": {
+      "type": "float",
+      "missing": -1.0,
+      "desc": "Shannon entropy of grayscale histogram"
+    },
+    "edge_density": {
+      "type": "float",
+      "missing": -1.0,
+      "desc": "Fraction of pixels exceeding gradient threshold"
+    },
+    "mean_edge_intensity": {
+      "type": "float",
+      "missing": -1.0,
+      "desc": "Average spatial gradient magnitude"
+    },
+    "hist_r_0": {
+      "type": "float",
+      "missing": 0.0,
+      "desc": "Red histogram bin 0 (0-63)"
+    },
+    "hist_r_1": {
+      "type": "float",
+      "missing": 0.0,
+      "desc": "Red histogram bin 1 (64-127)"
+    },
+    "hist_r_2": {
+      "type": "float",
+      "missing": 0.0,
+      "desc": "Red histogram bin 2 (128-191)"
+    },
+    "hist_r_3": {
+      "type": "float",
+      "missing": 0.0,
+      "desc": "Red histogram bin 3 (192-255)"
+    },
+    "hist_g_0": {
+      "type": "float",
+      "missing": 0.0,
+      "desc": "Green histogram bin 0 (0-63)"
+    },
+    "hist_g_1": {
+      "type": "float",
+      "missing": 0.0,
+      "desc": "Green histogram bin 1 (64-127)"
+    },
+    "hist_g_2": {
+      "type": "float",
+      "missing": 0.0,
+      "desc": "Green histogram bin 2 (128-191)"
+    },
+    "hist_g_3": {
+      "type": "float",
+      "missing": 0.0,
+      "desc": "Green histogram bin 3 (192-255)"
+    },
+    "hist_b_0": {
+      "type": "float",
+      "missing": 0.0,
+      "desc": "Blue histogram bin 0 (0-63)"
+    },
+    "hist_b_1": {
+      "type": "float",
+      "missing": 0.0,
+      "desc": "Blue histogram bin 1 (64-127)"
+    },
+    "hist_b_2": {
+      "type": "float",
+      "missing": 0.0,
+      "desc": "Blue histogram bin 2 (128-191)"
+    },
+    "hist_b_3": {
+      "type": "float",
+      "missing": 0.0,
+      "desc": "Blue histogram bin 3 (192-255)"
+    }
+  }
+}
