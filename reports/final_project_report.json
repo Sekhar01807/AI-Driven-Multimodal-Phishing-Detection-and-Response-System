@@ -1,0 +1,461 @@
+{
+  "project_metadata": {
+    "project_name": "AI-Driven Multimodal Phishing Detection and Response System",
+    "academic_context": "University Information Security Final Research Project",
+    "version": "1.0.0-final",
+    "evaluation_timestamp": "2026-10-17T12:00:00+00:00",
+    "research_scope": "Offline ML/Security Research Framework Only (No live web blocking, browser extensions, or automated proxy mitigations)",
+    "reproducibility_status": "Fully Audited & Verified (255/255 Regression Tests Passing)"
+  },
+  "dataset_and_split_audit": {
+    "benchmark_dataset": "MMLLM (Multimodal Large Language Model Benchmark)",
+    "total_samples": 1853,
+    "class_breakdown": {
+      "legitimate_count": 1565,
+      "phishing_count": 288,
+      "phishing_prevalence": 0.1554236373448462
+    },
+    "partitions": {
+      "train": {
+        "total": 1297,
+        "legitimate": 1095,
+        "phishing": 202,
+        "phishing_rate": 0.15574402467232074
+      },
+      "validation": {
+        "total": 278,
+        "legitimate": 235,
+        "phishing": 43,
+        "phishing_rate": 0.15467625899280577
+      },
+      "test": {
+        "total": 278,
+        "legitimate": 235,
+        "phishing": 43,
+        "phishing_rate": 0.15467625899280577
+      }
+    },
+    "split_integrity": {
+      "split_mechanism": "Stratified random split with seed 42",
+      "leakage_auditing": "100% disjoint sample IDs; 1 conflicting duplicate URL in raw data deduplicated",
+      "domain_overlap": {
+        "unique_test_domains": 276,
+        "unseen_domain_count": 267,
+        "unseen_domain_pct": 96.0431654676259,
+        "seen_domain_count": 11,
+        "seen_domain_pct": 3.9568345323741005
+      }
+    },
+    "historical_d1_dataset": {
+      "total_samples": 60228,
+      "modalities": [
+        "URL",
+        "HTML"
+      ],
+      "train_samples": 42158,
+      "val_samples": 9035,
+      "test_samples": 9035,
+      "domain_overlap_in_random_split": 53.33,
+      "random_split_test_f1": 0.8128,
+      "domain_grouped_split_test_f1": 0.7778,
+      "generalization_penalty": -0.035
+    }
+  },
+  "feature_representations": {
+    "url_modality": {
+      "dimension": 30,
+      "categories": [
+        "lexical_lengths",
+        "character_frequencies",
+        "structural_subdomains",
+        "shannon_entropy",
+        "keyword_flags"
+      ],
+      "scaler": "RobustScaler (fitted strictly on training set)"
+    },
+    "html_modality": {
+      "dimension": 25,
+      "structural_limitations": {
+        "constant_features_across_all_splits": 17,
+        "varying_features_in_train": 8,
+        "varying_features_in_test": 4,
+        "test_varying_features": [
+          "html_length",
+          "visible_text_length",
+          "n_text_tokens",
+          "n_buttons"
+        ],
+        "zero_importance_features": [
+          "n_anchors",
+          "n_submit_buttons"
+        ],
+        "representation_nature": "Engineered text-summary and document length statistics (not a raw-DOM semantic parser)"
+      }
+    },
+    "visual_modality": {
+      "dimension": 33,
+      "representation_nature": "Classical image descriptors (color histograms across RGB, luminance, edge gradients, aspect ratio, canvas dimensions; no pretrained deep embeddings, OCR, or brand logo recognizers)"
+    },
+    "early_concatenation_dimension": 88
+  },
+  "primary_test_results_audit": {
+    "test_sample_count": 278,
+    "models": {
+      "dummy_majority": {
+        "threshold": 0.5,
+        "accuracy": 0.8453237410071942,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "roc_auc": 0.5,
+        "pr_auc": 0.15467625899280577,
+        "confusion_matrix": {
+          "tn": 235,
+          "fp": 0,
+          "fn": 43,
+          "tp": 0
+        }
+      },
+      "url_xgboost": {
+        "threshold": 0.55,
+        "accuracy": 0.8992805755395683,
+        "precision": 0.6923076923076923,
+        "recall": 0.627906976744186,
+        "f1_score": 0.6585365853658537,
+        "roc_auc": 0.88683819891143,
+        "pr_auc": 0.7356774874136616,
+        "confusion_matrix": {
+          "tn": 223,
+          "fp": 12,
+          "fn": 16,
+          "tp": 27
+        }
+      },
+      "html_random_forest": {
+        "threshold": 0.37,
+        "accuracy": 0.6762589928057554,
+        "precision": 0.25263157894736843,
+        "recall": 0.5581395348837209,
+        "f1_score": 0.34782608695652173,
+        "roc_auc": 0.7026719445818902,
+        "pr_auc": 0.34087175773151146,
+        "confusion_matrix": {
+          "tn": 164,
+          "fp": 71,
+          "fn": 19,
+          "tp": 24
+        }
+      },
+      "visual_random_forest": {
+        "threshold": 0.4,
+        "accuracy": 0.7086330935251799,
+        "precision": 0.22058823529411764,
+        "recall": 0.3488372093023256,
+        "f1_score": 0.2702702702702703,
+        "roc_auc": 0.6280059376546264,
+        "pr_auc": 0.2199255590749933,
+        "confusion_matrix": {
+          "tn": 182,
+          "fp": 53,
+          "fn": 28,
+          "tp": 15
+        }
+      },
+      "early_fusion_random_forest": {
+        "threshold": 0.46,
+        "accuracy": 0.8884892086330936,
+        "precision": 0.6875,
+        "recall": 0.5116279069767442,
+        "f1_score": 0.5866666666666667,
+        "roc_auc": 0.8758782780702622,
+        "pr_auc": 0.7051392683074093,
+        "confusion_matrix": {
+          "tn": 225,
+          "fp": 10,
+          "fn": 21,
+          "tp": 22
+        }
+      },
+      "weighted_late_fusion": {
+        "threshold": 0.39,
+        "weights": {
+          "url": 0.45,
+          "html": 0.25,
+          "visual": 0.3
+        },
+        "accuracy": 0.9064748201438849,
+        "precision": 0.7073170731707317,
+        "recall": 0.6744186046511628,
+        "f1_score": 0.6904761904761905,
+        "roc_auc": 0.8832261256803563,
+        "pr_auc": 0.7192013925893728,
+        "confusion_matrix": {
+          "tn": 223,
+          "fp": 12,
+          "fn": 14,
+          "tp": 29
+        }
+      },
+      "unweighted_late_fusion": {
+        "threshold": 0.39,
+        "weights": {
+          "url": 0.3333333333333333,
+          "html": 0.3333333333333333,
+          "visual": 0.3333333333333333
+        },
+        "accuracy": 0.8561151079136691,
+        "precision": 0.5306122448979592,
+        "recall": 0.6046511627906976,
+        "f1_score": 0.5652173913043478,
+        "roc_auc": 0.8729341909945572,
+        "pr_auc": 0.6825222274601892,
+        "confusion_matrix": {
+          "tn": 212,
+          "fp": 23,
+          "fn": 17,
+          "tp": 26
+        }
+      }
+    },
+    "reconciliation_notes": {
+      "selected_weights_vs_candidate": "Primary validation-optimized weights w=[0.45, 0.25, 0.30] at T*=0.39 yield TN=223, FP=12, FN=14, TP=29 (F1=0.6905, Acc=90.65%). The earlier candidate scheme w=[0.40, 0.30, 0.30] yielded TN=222, FP=13, FN=14, TP=29 (F1=0.6824, Acc=90.29%). Both schemes have identical phishing detection (TP=29, FN=14) and differ by exactly 1 false positive across 5 boundary samples.",
+      "pr_auc_definition": "Computed via average precision score (weighted average of precisions at each threshold), not trapezoidal approximation."
+    }
+  },
+  "statistical_evaluation_and_hypothesis_testing": {
+    "observed_f1_difference": {
+      "url_xgboost_f1": 0.6585365853658537,
+      "weighted_late_fusion_f1": 0.6904761904761905,
+      "observed_delta_f1": 0.03193960511033678,
+      "observed_delta_f1_percentage_points": 3.193960511033678
+    },
+    "paired_bootstrap_resampling": {
+      "n_bootstraps": 1000,
+      "seed": 42,
+      "delta_f1_mean_bootstrap": 0.0299837570034396,
+      "delta_f1_median_bootstrap": 0.029028249725990163,
+      "delta_f1_95_percentile_ci": [
+        -0.025651340996168604,
+        0.09436533249603384
+      ],
+      "ci_spans_zero": true,
+      "bootstrap_tail_proportion_le_zero": 0.169,
+      "doubled_bootstrap_tail_proportion": 0.338,
+      "statistical_status": "Statistically Inconclusive at alpha=0.05",
+      "methodological_qualification": "The values 0.169 and 0.338 are descriptive bootstrap tail proportions under the empirical resampling distribution (P*(Delta_F1* <= 0) and 2*P*(Delta_F1* <= 0)), NOT inferential frequentist p-values under an explicitly centered null hypothesis H0: Delta_F1 = 0. Primary statistical inference is governed by the paired-bootstrap 95% confidence interval [-0.0257, +0.0944], which encompasses zero."
+    },
+    "formal_paired_test": {
+      "test_name": "McNemar's test with continuity correction and exact binomial test",
+      "samples_evaluated": 278,
+      "concordant_both_correct": 247,
+      "concordant_both_incorrect": 23,
+      "discordant_url_correct_late_incorrect": 3,
+      "discordant_late_correct_url_incorrect": 5,
+      "total_discordant_pairs": 8,
+      "mcnemar_chi2_statistic": 0.125,
+      "mcnemar_asymptotic_p_value": 0.7236736098317629,
+      "mcnemar_exact_binomial_p_value": 0.7265625,
+      "null_hypothesis": "Marginal error-rate symmetry between URL XGBoost and Late Fusion (H0: p_b = p_c)",
+      "conclusion": "With 8 discordant pairs (b=3, c=5), the exact binomial test yields p=0.7266 (continuity-corrected chi2=0.1250, p=0.7237), confirming no statistically significant difference."
+    },
+    "authoritative_scientific_conclusion": "The observed F1 score of weighted late fusion is higher than that of URL-only detection on this test set. However, the paired-bootstrap confidence interval includes zero, and the reported McNemar tests do not identify a statistically significant difference in marginal accuracy. These results do not establish statistically reliable superiority of the multimodal model."
+  },
+  "explainability_and_attributions": {
+    "method": "TreeExplainer with probability output space",
+    "background_set_size": 100,
+    "probability_reconstruction_verification": {
+      "url_max_error": 1.23e-07,
+      "html_max_error": 4.44e-15,
+      "visual_max_error": 4.84e-15,
+      "early_fusion_max_error": 1.06e-07,
+      "late_fusion_max_error": 0.0,
+      "tolerance_threshold": 0.0001,
+      "all_verified": true
+    },
+    "late_fusion_decomposition": "Exact linear score contribution C_i = w_i * P_i with sum(C_i) = P_late",
+    "top_features_by_modality": {
+      "url": [
+        "hostname_length",
+        "n_subdomains",
+        "suspicious_token_count",
+        "url_length",
+        "path_length"
+      ],
+      "html": [
+        "html_length",
+        "n_text_tokens",
+        "visible_text_length",
+        "n_scripts",
+        "n_buttons"
+      ],
+      "visual": [
+        "log_height",
+        "total_pixels",
+        "aspect_ratio",
+        "edge_density",
+        "mean_edge_intensity"
+      ]
+    }
+  },
+  "risk_scoring_and_offline_response_policy": {
+    "risk_score_formula": "100 * P_weighted_late (uncalibrated model-derived suspicion index in [0, 100])",
+    "calibration_audit": {
+      "validation_brier": 0.0866,
+      "test_brier": 0.0946,
+      "prevalence_baseline_brier": 0.1308,
+      "validation_ece": 0.1491,
+      "test_ece": 0.1501,
+      "calibration_status": "Uncalibrated model-derived risk indices (ECE ~ 15%)"
+    },
+    "primary_three_tier_policy": {
+      "thresholds": {
+        "warning_threshold": 0.17647058823529413,
+        "block_threshold": 0.6097058823529411,
+        "reference_threshold": 0.39
+      },
+      "test_outcomes": {
+        "ALLOW": {
+          "total": 96,
+          "legitimate": 94,
+          "phishing": 2
+        },
+        "WARN": {
+          "total": 168,
+          "legitimate": 139,
+          "phishing": 29
+        },
+        "SIMULATE_BLOCK": {
+          "total": 14,
+          "legitimate": 2,
+          "phishing": 12
+        },
+        "REVIEW_REQUIRED": {
+          "total": 0,
+          "legitimate": 0,
+          "phishing": 0
+        }
+      },
+      "metrics": {
+        "block_precision": 0.8571428571428571,
+        "unmitigated_leakage_count": 2,
+        "simulated_loss_units": 754.5,
+        "binary_block_loss_units": 1700.0,
+        "majority_rule_loss_units": 4300.0
+      }
+    },
+    "alternative_four_tier_enterprise_policy": {
+      "test_outcomes": {
+        "ALLOW": {
+          "total": 92,
+          "legitimate": 90,
+          "phishing": 2
+        },
+        "ISOLATE_MFA": {
+          "total": 145,
+          "legitimate": 133,
+          "phishing": 12
+        },
+        "SOC_ESCALATE": {
+          "total": 27,
+          "legitimate": 10,
+          "phishing": 17
+        },
+        "AUTOMATED_BLOCK": {
+          "total": 14,
+          "legitimate": 2,
+          "phishing": 12
+        }
+      },
+      "distinction_note": "Evaluated as an alternative operational model under different cost assumptions; metrics are not directly comparable to the primary policy without a unified loss framework."
+    }
+  },
+  "error_analysis_and_robustness": {
+    "shared_phishing_misses_category_a": {
+      "count": 4,
+      "miss_rate": 0.09302325581395349,
+      "sample_ids": [
+        "mmllm_721a476d024a0dfd32057c312a00b60d6d2f3f751a1bb09548dcd11e9ba634aa",
+        "mmllm_01ec95975f5383644a19b1947b41d571a985384991ad0281dd2f9f2421faf1b0",
+        "mmllm_0dff9d1d5d115985fac945a6aab05211c83ae60fa30ab05e6b264b978216de35",
+        "mmllm_6ecf057eab4cdf1d0f1dd653432b638534f66727ee1bb85c66b721a770c62766"
+      ],
+      "common_characteristics": "Benign lexical disguise, short hostnames, sparse HTML markup, and generic minimalist login visual layouts."
+    },
+    "cross_modal_disagreements_category_b": {
+      "phishing_rescued_by_fusion": 2,
+      "false_positives_introduced_by_fusion": 3,
+      "false_positives_corrected_by_fusion": 3,
+      "high_modal_conflict_count": 90,
+      "high_modal_conflict_pct": 32.37410071942446
+    },
+    "perturbations_and_stress_tests": {
+      "hostname_case_upper": {
+        "category": "Strictly Label-Preserving",
+        "mean_delta_prob": 2.75e-09,
+        "flips": 0,
+        "flip_rate": 0.0
+      },
+      "scheme_case_upper": {
+        "category": "Strictly Label-Preserving",
+        "mean_delta_prob": 2.75e-09,
+        "flips": 0,
+        "flip_rate": 0.0
+      },
+      "query_param_reorder": {
+        "category": "Strictly Label-Preserving",
+        "mean_delta_prob": 0.0035,
+        "flips": 0,
+        "flip_rate": 0.0
+      },
+      "add_tracking_param": {
+        "category": "Augmentation Stress Test",
+        "mean_delta_prob": 0.1308,
+        "flips": 24,
+        "flip_rate": 0.0863
+      },
+      "path_percent_encoding": {
+        "category": "Adversarial Stress Test",
+        "mean_delta_prob": 0.142,
+        "flips": 11,
+        "flip_rate": 0.1325
+      }
+    },
+    "modality_ablations_protocol": {
+      "protocol_description": "Surviving modality weights renormalized to sum to 1.000; decision threshold held strictly fixed at 0.39 without re-tuning.",
+      "configurations": {
+        "Full Multimodal": {
+          "threshold": 0.39,
+          "f1": 0.6905,
+          "roc_auc": 0.8832,
+          "pr_auc": 0.7192
+        },
+        "Missing URL (HTML + Visual)": {
+          "threshold": 0.39,
+          "f1": 0.3167,
+          "roc_auc": 0.6775,
+          "pr_auc": 0.2866
+        },
+        "Missing HTML (URL + Visual)": {
+          "threshold": 0.39,
+          "f1": 0.6829,
+          "roc_auc": 0.8705,
+          "pr_auc": 0.7023
+        },
+        "Missing Visual (URL + HTML)": {
+          "threshold": 0.39,
+          "f1": 0.6517,
+          "roc_auc": 0.8971,
+          "pr_auc": 0.7573
+        }
+      }
+    },
+    "subgroup_stability_disclaimer": "Subgroups with sample sizes N < 20 (e.g., >=2 subdomains with N=5, very long URLs with N=13) are descriptive sample statistics with high estimation variance and do not represent stable population estimators."
+  },
+  "threats_to_validity_and_limitations": [
+    "Finite positive sample size on held-out test partition (N=43 positive phishing cases), leading to wide confidence intervals.",
+    "HTML modality features are extracted from text-summary dumps and lack raw-DOM structural tags (17 of 25 features constant).",
+    "Visual modality uses classical statistical color and edge descriptors rather than semantic deep representations, OCR, or brand-logo recognizers.",
+    "Perturbations represent synthetic feature sensitivities, not exhaustive adaptive zero-day adversarial attacks.",
+    "All response policies are evaluated offline on static benchmarks; no live blocking was conducted."
+  ]
+}
