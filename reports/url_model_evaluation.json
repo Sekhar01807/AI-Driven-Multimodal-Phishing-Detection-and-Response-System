@@ -1,0 +1,486 @@
+{
+  "phase": 4,
+  "title": "Phase 4 \u2014 URL Phishing Classification Models",
+  "generated_at": "2026-10-15T16:16:42.964315+00:00",
+  "elapsed_seconds": 8.9,
+  "results": {
+    "d1": {
+      "dataset": "d1",
+      "sample_counts": {
+        "train": 42158,
+        "val": 9035,
+        "test": 9035,
+        "total": 60228
+      },
+      "feature_count": 30,
+      "class_distribution": {
+        "train": {
+          "0_legitimate": 23071,
+          "1_phishing": 19087
+        },
+        "val": {
+          "0_legitimate": 4945,
+          "1_phishing": 4090
+        },
+        "test": {
+          "0_legitimate": 4944,
+          "1_phishing": 4091
+        }
+      },
+      "models": {
+        "logistic_regression": {
+          "fit_time_seconds": 0.32,
+          "artifact_path": "C:\\Users\\SOMA SEKHAR\\OneDrive\\Desktop\\Course\\Information Security\\models\\url\\d1_logistic_regression.joblib",
+          "validation_default_threshold_0_5": {
+            "threshold": 0.5,
+            "accuracy": 0.788267847260653,
+            "precision": 0.8043052837573386,
+            "recall": 0.7034229828850855,
+            "f1_score": 0.7504891091691666,
+            "roc_auc": 0.8540593719174983,
+            "pr_auc": 0.859964977899541,
+            "confusion_matrix": {
+              "tn": 4245,
+              "fp": 700,
+              "fn": 1213,
+              "tp": 2877
+            },
+            "fpr": 0.14155712841253792,
+            "fnr": 0.2965770171149144,
+            "support": {
+              "0_legitimate": 4945,
+              "1_phishing": 4090,
+              "total": 9035
+            },
+            "phishing_prevalence": 0.4526840066408412
+          },
+          "validation_optimal_threshold": {
+            "selected_threshold": 0.42999999999999994,
+            "selection_criterion": "F1-score maximization on validation split",
+            "metrics": {
+              "threshold": 0.42999999999999994,
+              "accuracy": 0.7778638627559491,
+              "precision": 0.7438538983844533,
+              "recall": 0.7767726161369193,
+              "f1_score": 0.759956942949408,
+              "roc_auc": 0.8540593719174983,
+              "pr_auc": 0.859964977899541,
+              "confusion_matrix": {
+                "tn": 3851,
+                "fp": 1094,
+                "fn": 913,
+                "tp": 3177
+              },
+              "fpr": 0.22123356926188067,
+              "fnr": 0.2232273838630807,
+              "support": {
+                "0_legitimate": 4945,
+                "1_phishing": 4090,
+                "total": 9035
+              },
+              "phishing_prevalence": 0.4526840066408412
+            }
+          }
+        },
+        "random_forest": {
+          "fit_time_seconds": 0.62,
+          "artifact_path": "C:\\Users\\SOMA SEKHAR\\OneDrive\\Desktop\\Course\\Information Security\\models\\url\\d1_random_forest.joblib",
+          "validation_default_threshold_0_5": {
+            "threshold": 0.5,
+            "accuracy": 0.8473713337022689,
+            "precision": 0.8619492656875835,
+            "recall": 0.789242053789731,
+            "f1_score": 0.8239948947032546,
+            "roc_auc": 0.9236168513798483,
+            "pr_auc": 0.9216558404162192,
+            "confusion_matrix": {
+              "tn": 4428,
+              "fp": 517,
+              "fn": 862,
+              "tp": 3228
+            },
+            "fpr": 0.1045500505561173,
+            "fnr": 0.21075794621026894,
+            "support": {
+              "0_legitimate": 4945,
+              "1_phishing": 4090,
+              "total": 9035
+            },
+            "phishing_prevalence": 0.4526840066408412
+          },
+          "validation_optimal_threshold": {
+            "selected_threshold": 0.4699999999999999,
+            "selection_criterion": "F1-score maximization on validation split",
+            "metrics": {
+              "threshold": 0.4699999999999999,
+              "accuracy": 0.8451577199778638,
+              "precision": 0.8452655889145496,
+              "recall": 0.8053789731051345,
+              "f1_score": 0.8248403655940904,
+              "roc_auc": 0.9236168513798483,
+              "pr_auc": 0.9216558404162192,
+              "confusion_matrix": {
+                "tn": 4342,
+                "fp": 603,
+                "fn": 796,
+                "tp": 3294
+              },
+              "fpr": 0.12194135490394338,
+              "fnr": 0.19462102689486552,
+              "support": {
+                "0_legitimate": 4945,
+                "1_phishing": 4090,
+                "total": 9035
+              },
+              "phishing_prevalence": 0.4526840066408412
+            }
+          }
+        },
+        "xgboost": {
+          "fit_time_seconds": 0.35,
+          "artifact_path": "C:\\Users\\SOMA SEKHAR\\OneDrive\\Desktop\\Course\\Information Security\\models\\url\\d1_xgboost.joblib",
+          "validation_default_threshold_0_5": {
+            "threshold": 0.5,
+            "accuracy": 0.840398450470393,
+            "precision": 0.8669623059866962,
+            "recall": 0.7647921760391198,
+            "f1_score": 0.8126786178228111,
+            "roc_auc": 0.9181788425739367,
+            "pr_auc": 0.9161098634943718,
+            "confusion_matrix": {
+              "tn": 4465,
+              "fp": 480,
+              "fn": 962,
+              "tp": 3128
+            },
+            "fpr": 0.09706774519716886,
+            "fnr": 0.2352078239608802,
+            "support": {
+              "0_legitimate": 4945,
+              "1_phishing": 4090,
+              "total": 9035
+            },
+            "phishing_prevalence": 0.4526840066408412
+          },
+          "validation_optimal_threshold": {
+            "selected_threshold": 0.4699999999999999,
+            "selection_criterion": "F1-score maximization on validation split",
+            "metrics": {
+              "threshold": 0.4699999999999999,
+              "accuracy": 0.8399557277255119,
+              "precision": 0.8448095983307251,
+              "recall": 0.7919315403422983,
+              "f1_score": 0.8175164058556285,
+              "roc_auc": 0.9181788425739367,
+              "pr_auc": 0.9161098634943718,
+              "confusion_matrix": {
+                "tn": 4350,
+                "fp": 595,
+                "fn": 851,
+                "tp": 3239
+              },
+              "fpr": 0.12032355915065723,
+              "fnr": 0.2080684596577017,
+              "support": {
+                "0_legitimate": 4945,
+                "1_phishing": 4090,
+                "total": 9035
+              },
+              "phishing_prevalence": 0.4526840066408412
+            }
+          }
+        }
+      },
+      "final_selection": {
+        "selected_model": "random_forest",
+        "selection_criterion": "Highest validation F1-score at validation-tuned threshold",
+        "frozen_decision_threshold": 0.4699999999999999,
+        "test_evaluation_default_0_5": {
+          "threshold": 0.5,
+          "accuracy": 0.8379634753735473,
+          "precision": 0.8524282264555944,
+          "recall": 0.7765827426057199,
+          "f1_score": 0.8127398311588642,
+          "roc_auc": 0.9161032307876078,
+          "pr_auc": 0.9147352867072522,
+          "confusion_matrix": {
+            "tn": 4394,
+            "fp": 550,
+            "fn": 914,
+            "tp": 3177
+          },
+          "fpr": 0.11124595469255663,
+          "fnr": 0.22341725739428012,
+          "support": {
+            "0_legitimate": 4944,
+            "1_phishing": 4091,
+            "total": 9035
+          },
+          "phishing_prevalence": 0.4527946873270614
+        },
+        "test_evaluation_frozen_threshold": {
+          "threshold": 0.4699999999999999,
+          "accuracy": 0.8345323741007195,
+          "precision": 0.8333333333333334,
+          "recall": 0.7932045954534344,
+          "f1_score": 0.812773951158422,
+          "roc_auc": 0.9161032307876078,
+          "pr_auc": 0.9147352867072522,
+          "confusion_matrix": {
+            "tn": 4295,
+            "fp": 649,
+            "fn": 846,
+            "tp": 3245
+          },
+          "fpr": 0.13127022653721682,
+          "fnr": 0.20679540454656564,
+          "support": {
+            "0_legitimate": 4944,
+            "1_phishing": 4091,
+            "total": 9035
+          },
+          "phishing_prevalence": 0.4527946873270614
+        }
+      }
+    },
+    "mmllm": {
+      "dataset": "mmllm",
+      "sample_counts": {
+        "train": 1297,
+        "val": 278,
+        "test": 278,
+        "total": 1853
+      },
+      "feature_count": 30,
+      "class_distribution": {
+        "train": {
+          "0_legitimate": 1095,
+          "1_phishing": 202
+        },
+        "val": {
+          "0_legitimate": 235,
+          "1_phishing": 43
+        },
+        "test": {
+          "0_legitimate": 235,
+          "1_phishing": 43
+        }
+      },
+      "models": {
+        "logistic_regression": {
+          "fit_time_seconds": 0.02,
+          "artifact_path": "C:\\Users\\SOMA SEKHAR\\OneDrive\\Desktop\\Course\\Information Security\\models\\url\\mmllm_logistic_regression.joblib",
+          "validation_default_threshold_0_5": {
+            "threshold": 0.5,
+            "accuracy": 0.8776978417266187,
+            "precision": 0.5737704918032787,
+            "recall": 0.813953488372093,
+            "f1_score": 0.6730769230769231,
+            "roc_auc": 0.9370113805047007,
+            "pr_auc": 0.7600388584643767,
+            "confusion_matrix": {
+              "tn": 209,
+              "fp": 26,
+              "fn": 8,
+              "tp": 35
+            },
+            "fpr": 0.11063829787234042,
+            "fnr": 0.18604651162790697,
+            "support": {
+              "0_legitimate": 235,
+              "1_phishing": 43,
+              "total": 278
+            },
+            "phishing_prevalence": 0.15467625899280577
+          },
+          "validation_optimal_threshold": {
+            "selected_threshold": 0.7799999999999999,
+            "selection_criterion": "F1-score maximization on validation split",
+            "metrics": {
+              "threshold": 0.7799999999999999,
+              "accuracy": 0.9100719424460432,
+              "precision": 0.7368421052631579,
+              "recall": 0.6511627906976745,
+              "f1_score": 0.691358024691358,
+              "roc_auc": 0.9370113805047007,
+              "pr_auc": 0.7600388584643767,
+              "confusion_matrix": {
+                "tn": 225,
+                "fp": 10,
+                "fn": 15,
+                "tp": 28
+              },
+              "fpr": 0.0425531914893617,
+              "fnr": 0.3488372093023256,
+              "support": {
+                "0_legitimate": 235,
+                "1_phishing": 43,
+                "total": 278
+              },
+              "phishing_prevalence": 0.15467625899280577
+            }
+          }
+        },
+        "random_forest": {
+          "fit_time_seconds": 0.13,
+          "artifact_path": "C:\\Users\\SOMA SEKHAR\\OneDrive\\Desktop\\Course\\Information Security\\models\\url\\mmllm_random_forest.joblib",
+          "validation_default_threshold_0_5": {
+            "threshold": 0.5,
+            "accuracy": 0.8884892086330936,
+            "precision": 0.6363636363636364,
+            "recall": 0.6511627906976745,
+            "f1_score": 0.6436781609195402,
+            "roc_auc": 0.8581395348837209,
+            "pr_auc": 0.7224456937549131,
+            "confusion_matrix": {
+              "tn": 219,
+              "fp": 16,
+              "fn": 15,
+              "tp": 28
+            },
+            "fpr": 0.06808510638297872,
+            "fnr": 0.3488372093023256,
+            "support": {
+              "0_legitimate": 235,
+              "1_phishing": 43,
+              "total": 278
+            },
+            "phishing_prevalence": 0.15467625899280577
+          },
+          "validation_optimal_threshold": {
+            "selected_threshold": 0.5199999999999999,
+            "selection_criterion": "F1-score maximization on validation split",
+            "metrics": {
+              "threshold": 0.5199999999999999,
+              "accuracy": 0.8920863309352518,
+              "precision": 0.6511627906976745,
+              "recall": 0.6511627906976745,
+              "f1_score": 0.6511627906976745,
+              "roc_auc": 0.8581395348837209,
+              "pr_auc": 0.7224456937549131,
+              "confusion_matrix": {
+                "tn": 220,
+                "fp": 15,
+                "fn": 15,
+                "tp": 28
+              },
+              "fpr": 0.06382978723404255,
+              "fnr": 0.3488372093023256,
+              "support": {
+                "0_legitimate": 235,
+                "1_phishing": 43,
+                "total": 278
+              },
+              "phishing_prevalence": 0.15467625899280577
+            }
+          }
+        },
+        "xgboost": {
+          "fit_time_seconds": 0.07,
+          "artifact_path": "C:\\Users\\SOMA SEKHAR\\OneDrive\\Desktop\\Course\\Information Security\\models\\url\\mmllm_xgboost.joblib",
+          "validation_default_threshold_0_5": {
+            "threshold": 0.5,
+            "accuracy": 0.8992805755395683,
+            "precision": 0.6666666666666666,
+            "recall": 0.6976744186046512,
+            "f1_score": 0.6818181818181818,
+            "roc_auc": 0.8978228599703117,
+            "pr_auc": 0.7361410812078639,
+            "confusion_matrix": {
+              "tn": 220,
+              "fp": 15,
+              "fn": 13,
+              "tp": 30
+            },
+            "fpr": 0.06382978723404255,
+            "fnr": 0.3023255813953488,
+            "support": {
+              "0_legitimate": 235,
+              "1_phishing": 43,
+              "total": 278
+            },
+            "phishing_prevalence": 0.15467625899280577
+          },
+          "validation_optimal_threshold": {
+            "selected_threshold": 0.5499999999999999,
+            "selection_criterion": "F1-score maximization on validation split",
+            "metrics": {
+              "threshold": 0.5499999999999999,
+              "accuracy": 0.9100719424460432,
+              "precision": 0.7142857142857143,
+              "recall": 0.6976744186046512,
+              "f1_score": 0.7058823529411765,
+              "roc_auc": 0.8978228599703117,
+              "pr_auc": 0.7361410812078639,
+              "confusion_matrix": {
+                "tn": 223,
+                "fp": 12,
+                "fn": 13,
+                "tp": 30
+              },
+              "fpr": 0.05106382978723404,
+              "fnr": 0.3023255813953488,
+              "support": {
+                "0_legitimate": 235,
+                "1_phishing": 43,
+                "total": 278
+              },
+              "phishing_prevalence": 0.15467625899280577
+            }
+          }
+        }
+      },
+      "final_selection": {
+        "selected_model": "xgboost",
+        "selection_criterion": "Highest validation F1-score at validation-tuned threshold",
+        "frozen_decision_threshold": 0.5499999999999999,
+        "test_evaluation_default_0_5": {
+          "threshold": 0.5,
+          "accuracy": 0.8920863309352518,
+          "precision": 0.6585365853658537,
+          "recall": 0.627906976744186,
+          "f1_score": 0.6428571428571429,
+          "roc_auc": 0.88683819891143,
+          "pr_auc": 0.7356774874136616,
+          "confusion_matrix": {
+            "tn": 221,
+            "fp": 14,
+            "fn": 16,
+            "tp": 27
+          },
+          "fpr": 0.059574468085106386,
+          "fnr": 0.37209302325581395,
+          "support": {
+            "0_legitimate": 235,
+            "1_phishing": 43,
+            "total": 278
+          },
+          "phishing_prevalence": 0.15467625899280577
+        },
+        "test_evaluation_frozen_threshold": {
+          "threshold": 0.5499999999999999,
+          "accuracy": 0.8992805755395683,
+          "precision": 0.6923076923076923,
+          "recall": 0.627906976744186,
+          "f1_score": 0.6585365853658537,
+          "roc_auc": 0.88683819891143,
+          "pr_auc": 0.7356774874136616,
+          "confusion_matrix": {
+            "tn": 223,
+            "fp": 12,
+            "fn": 16,
+            "tp": 27
+          },
+          "fpr": 0.05106382978723404,
+          "fnr": 0.37209302325581395,
+          "support": {
+            "0_legitimate": 235,
+            "1_phishing": 43,
+            "total": 278
+          },
+          "phishing_prevalence": 0.15467625899280577
+        }
+      }
+    }
+  }
+}
