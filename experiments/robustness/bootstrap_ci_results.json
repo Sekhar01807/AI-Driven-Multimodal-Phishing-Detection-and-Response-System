@@ -1,0 +1,60 @@
+{
+  "n_bootstraps": 1000,
+  "random_seed": 42,
+  "url_f1_point": 0.6585365853658537,
+  "url_f1_95_ci": [
+    0.5274436090225564,
+    0.775
+  ],
+  "late_fusion_f1_point": 0.6904761904761905,
+  "late_fusion_f1_95_ci": [
+    0.5714285714285714,
+    0.7907104523383592
+  ],
+  "observed_delta_f1": 0.03193960511033678,
+  "delta_f1_mean": 0.0299837570034396,
+  "delta_f1_mean_bootstrap": 0.0299837570034396,
+  "delta_f1_median": 0.029028249725990163,
+  "delta_f1_95_ci": [
+    -0.025651340996168604,
+    0.09436533249603384
+  ],
+  "bootstrap_tail_proportion_le_zero": 0.169,
+  "doubled_bootstrap_tail_proportion": 0.338,
+  "delta_f1_one_sided_p_value": 0.169,
+  "delta_f1_two_sided_p_value": 0.338,
+  "delta_f1_empirical_p_value": 0.338,
+  "is_statistically_significant_at_0_05": false,
+  "statistical_clarification": "The values 0.169 and 0.338 are descriptive bootstrap tail proportions under the empirical resampling distribution (P*(Delta_F1* <= 0) and 2*P*(Delta_F1* <= 0)), NOT inferential frequentist p-values under an explicitly centered null hypothesis H0: Delta_F1 = 0. Primary statistical inference is governed by the paired-bootstrap 95% confidence interval [-0.0257, +0.0944], which encompasses zero.",
+  "formal_paired_test": {
+    "test_name": "McNemar's test with continuity correction and exact binomial test",
+    "samples_evaluated": 278,
+    "concordant_both_correct": 247,
+    "concordant_both_incorrect": 23,
+    "discordant_url_correct_late_incorrect": 3,
+    "discordant_late_correct_url_incorrect": 5,
+    "total_discordant_pairs": 8,
+    "mcnemar_chi2_statistic": 0.125,
+    "mcnemar_asymptotic_p_value": 0.7236736098317629,
+    "mcnemar_exact_binomial_p_value": 0.7265625,
+    "null_hypothesis": "Marginal error-rate symmetry between URL XGBoost and Late Fusion (H0: p_b = p_c)",
+    "conclusion": "With 8 discordant pairs (b=3, c=5), the exact binomial test yields p=0.7266 (continuity-corrected chi2=0.1250, p=0.7237), confirming no statistically significant difference."
+  },
+  "delta_precision_95_ci": [
+    -0.07619958988380048,
+    0.10557539682539688
+  ],
+  "delta_recall_95_ci": [
+    0.0,
+    0.11538461538461542
+  ],
+  "delta_accuracy_95_ci": [
+    -0.010791366906474864,
+    0.02517985611510798
+  ],
+  "delta_pr_auc_95_ci": [
+    -0.08532153920499087,
+    0.04870678579374446
+  ],
+  "scientific_conclusion": "The 95% bootstrap CI for Delta F1 encompasses zero ([-0.0257, +0.0944]), confirming that the observed performance improvement (+0.03194) is statistically inconclusive on the MMLLM test set sample size (N=43 phishing attacks)."
+}

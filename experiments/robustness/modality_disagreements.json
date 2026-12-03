@@ -1,0 +1,50 @@
+{
+  "phishing_detected_by_url_only": {
+    "count": 10,
+    "pct_of_phishing": 23.25581395348837
+  },
+  "phishing_rescued_by_fusion": {
+    "count": 2,
+    "pct_of_phishing": 4.651162790697675,
+    "sample_ids": [
+      "mmllm_00345c36760e78342d4f56bf76ca3b94e3ed170a98139f9d60d0f089639bdb88",
+      "mmllm_12ec7a45e0d029c21f632af62594edbe0b66698991164d6ac42838b3a42210b4"
+    ]
+  },
+  "phishing_rescued_by_html_unimodal": {
+    "count": 10,
+    "pct_of_phishing": 23.25581395348837
+  },
+  "phishing_rescued_by_vis_unimodal": {
+    "count": 6,
+    "pct_of_phishing": 13.953488372093023
+  },
+  "legitimate_flagged_by_content_only": {
+    "count": 78,
+    "pct_of_legitimate": 33.191489361702125
+  },
+  "false_positives_introduced_by_fusion": {
+    "count": 3,
+    "pct_of_legitimate": 1.276595744680851,
+    "sample_ids": [
+      "mmllm_31eb896c415efbfe539a26138a43960482b25fbd107578a177cbe83c96e46174",
+      "mmllm_0f286d4d7268b9061fc1c4a3aee3d52f7ac419e366dadbe80a4a5aa9acb54317",
+      "mmllm_2c8507c3fb4fea42344d6af492469e88160df36f3818234aa365b92c26e23aa0"
+    ]
+  },
+  "false_positives_corrected_by_fusion": {
+    "count": 3,
+    "pct_of_legitimate": 1.276595744680851,
+    "sample_ids": [
+      "mmllm_2146b3da22a75b4a01d426b67d163f70853a08c277f39aa2dbc026e36be561db",
+      "mmllm_186caefdf75dfa767a37b8ea48a1c0f0bcfc9e2a79be0ab7b83e1911fbfcd529",
+      "mmllm_1bb3c9f7b75746bbcdd03133b9b9ef8441005cc6cfd04dcf901a0a9a07e1684c"
+    ]
+  },
+  "high_modal_conflict_cases": {
+    "total_count": 90,
+    "pct_of_all_samples": 32.37410071942446,
+    "phishing_in_conflict": 28,
+    "legitimate_in_conflict": 62
+  }
+}

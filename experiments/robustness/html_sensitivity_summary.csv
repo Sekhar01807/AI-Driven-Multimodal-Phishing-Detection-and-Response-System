@@ -1,0 +1,4 @@
+scenario,description,samples_evaluated,mean_abs_delta_html,max_abs_delta_html,html_prediction_flips,html_flip_rate,mean_abs_delta_late,max_abs_delta_late,late_fusion_flips,late_fusion_flip_rate
+text_length_plus_10pct,Scales varying text/token features up by +10%,278,0.07002956996651993,0.3720665080260552,48,0.17266187050359713,0.017507392491629983,0.09301662700651381,4,0.014388489208633094
+text_length_minus_10pct,Scales varying text/token features down by -10%,278,0.07115477528062102,0.4250087611097225,44,0.15827338129496402,0.017788693820155268,0.10625219027743077,7,0.025179856115107913
+degenerate_empty_html,Simulates empty/degenerate HTML by zeroing text features and setting html_missing=1,278,0.4526503249631592,0.6101094143507362,183,0.658273381294964,0.11316258124078984,0.15252735358768413,46,0.16546762589928057

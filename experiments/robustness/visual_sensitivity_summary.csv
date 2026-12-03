@@ -1,0 +1,3 @@
+scenario,description,samples_evaluated,mean_abs_delta_vis,max_abs_delta_vis,visual_prediction_flips,visual_flip_rate,mean_abs_delta_late,max_abs_delta_late,late_fusion_flips,late_fusion_flip_rate
+visual_feature_jitter_5pct,Adds bounded +/- 5% relative Gaussian noise to visual descriptors,278,0.04230608849165955,0.21991081092664455,8,0.02877697841726619,0.012691826547497878,0.06597324327799325,2,0.007194244604316547
+visual_feature_jitter_10pct,Adds bounded +/- 10% relative Gaussian noise to visual descriptors,278,0.06039376890892737,0.24555193126233577,22,0.07913669064748201,0.01811813067267823,0.07366557937870066,3,0.01079136690647482

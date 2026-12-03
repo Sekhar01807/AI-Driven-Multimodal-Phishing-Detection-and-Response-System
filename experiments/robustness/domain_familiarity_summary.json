@@ -1,0 +1,26 @@
+{
+  "mmllm_domain_overlap": {
+    "total_test_samples": 278,
+    "unique_test_domains": 276,
+    "seen_domain_samples": 11,
+    "seen_domain_pct": 3.9568345323741005,
+    "unseen_domain_samples": 267,
+    "unseen_domain_pct": 96.0431654676259,
+    "seen_domain_phishing": 11,
+    "seen_domain_legitimate": 0,
+    "unseen_domains_url_accuracy": 0.9026217228464419,
+    "unseen_domains_url_f1": 0.5806451612903226,
+    "unseen_domains_late_fusion_accuracy": 0.9063670411985019,
+    "unseen_domains_late_fusion_f1": 0.6031746031746031
+  },
+  "d1_historical_comparison": {
+    "d1_random_split_test_samples": 9035,
+    "d1_seen_domain_test_samples": 4818,
+    "d1_seen_domain_pct": 53.33,
+    "d1_random_split_test_f1": 0.8128,
+    "d1_domain_grouped_test_f1": 0.7778,
+    "d1_domain_grouped_f1_drop": 0.035,
+    "d1_domain_grouped_roc_auc_drop": 0.0456,
+    "finding": "Dataset D1 has high domain overlap (53.33% of test samples share domains with train), yielding an artificial familiarity advantage. In contrast, MMLLM has 96.04% unseen domains, evaluating true out-of-domain lexical and visual generalization."
+  }
+}
