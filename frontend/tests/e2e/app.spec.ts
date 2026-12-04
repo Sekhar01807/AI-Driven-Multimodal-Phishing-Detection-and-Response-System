@@ -1,17 +1,26 @@
 import { expect, test } from "@playwright/test";
 
-test.describe("PhishGuard ML Full-Stack E2E", () => {
-  test("renders overview dashboard and navigation pages", async ({ page }) => {
+test.describe("PhishGuard Full-Stack E2E", () => {
+  test("renders Security Operations overview and Research & Intelligence navigation", async ({
+    page,
+  }) => {
     await page.goto("/overview");
-    await expect(page.getByText("PhishGuard ML")).toBeVisible();
-    await expect(page.getByText("Live Application Database")).toBeVisible();
+    await expect(page.getByText("PhishGuard")).toBeVisible();
+    await expect(
+      page.getByText("Inspect a suspicious webpage")
+    ).toBeVisible();
 
     await page.getByRole("link", { name: "Model Performance" }).click();
     await expect(
-      page.getByText("Held-Out MMLLM Test Partition Table (N=278)")
+      page.getByText("Operating-Point Metrics (MMLLM Test Partition)")
     ).toBeVisible();
 
-    await page.getByRole("link", { name: "Robustness" }).click();
+    await page.getByRole("link", { name: "Modality Comparison" }).click();
+    await expect(
+      page.getByText("Modality Ablation Results")
+    ).toBeVisible();
+
+    await page.getByRole("link", { name: "Robustness Analysis" }).click();
     await expect(
       page.getByText("Controlled URL Perturbation Sensitivity")
     ).toBeVisible();
@@ -19,6 +28,11 @@ test.describe("PhishGuard ML Full-Stack E2E", () => {
     await page.getByRole("link", { name: "Dataset Insights" }).click();
     await expect(
       page.getByText("Canonical 88-Feature Schema Explorer")
+    ).toBeVisible();
+
+    await page.getByRole("link", { name: "Research Methodology" }).click();
+    await expect(
+      page.getByText("Research Methodology & Scientific Boundaries")
     ).toBeVisible();
   });
 
@@ -43,7 +57,7 @@ test.describe("PhishGuard ML Full-Stack E2E", () => {
     ).toBeVisible();
   });
 
-  test("runs full multimodal upload analysis, filters history, and verifies report link", async ({
+  test("runs full multimodal upload analysis, filters investigations, and verifies report link", async ({
     page,
   }) => {
     await page.goto("/analyze");
@@ -60,7 +74,6 @@ test.describe("PhishGuard ML Full-Stack E2E", () => {
       ),
     });
 
-    // Minimal valid 1x1 PNG buffer
     const pngBase64 =
       "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==";
     const imgInput = page.locator('input[accept=".png,.jpg,.jpeg,.webp"]');
@@ -70,15 +83,16 @@ test.describe("PhishGuard ML Full-Stack E2E", () => {
       buffer: Buffer.from(pngBase64, "base64"),
     });
 
-    await expect(page.getByText("Full Multimodal (URL + HTML + Visual)")).toBeVisible();
+    await expect(
+      page.getByText("Full Multimodal (URL + HTML + Visual)")
+    ).toBeVisible();
     await page.getByRole("button", { name: /Run Multimodal Analysis/i }).click();
 
     await page.waitForURL(/\/analysis\/scan-/);
     await expect(page.getByText("Full Multimodal")).toBeVisible();
-    await expect(page.getByText("Modality Score Comparison")).toBeVisible();
+    await expect(page.getByText("Modality Score Breakdown")).toBeVisible();
 
-    // Check Scan History filter
-    await page.getByRole("link", { name: "Scan History" }).click();
+    await page.getByRole("link", { name: "Investigations" }).click();
     await page.getByLabel("Search scan history").fill("portal.example.org");
     await expect(page.getByText("portal.example.org")).toBeVisible();
   });

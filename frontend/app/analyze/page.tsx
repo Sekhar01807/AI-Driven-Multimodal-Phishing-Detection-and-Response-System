@@ -35,12 +35,14 @@ export default function AnalyzePage() {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const detectedMode =
-    htmlFile && screenshotFile
-      ? "Full Multimodal (URL + HTML + Visual)"
-      : htmlFile || screenshotFile
-      ? "Partial Multimodal (Routed to REVIEW_REQUIRED)"
-      : "URL-Only Mode (Routed to REVIEW_REQUIRED)";
+  const isFullMultimodal = Boolean(htmlFile && screenshotFile);
+  const isPartial = Boolean((htmlFile && !screenshotFile) || (!htmlFile && screenshotFile));
+
+  const detectedModeLabel = isFullMultimodal
+    ? "Full Multimodal (URL + HTML + Visual)"
+    : isPartial
+    ? "Partial Multimodal (REVIEW_REQUIRED)"
+    : "URL-Only (REVIEW_REQUIRED)";
 
   function handleHtmlSelect(file: File | null) {
     setError(null);
@@ -120,26 +122,36 @@ export default function AnalyzePage() {
   }
 
   return (
-    <div className="mx-auto max-w-4xl space-y-6">
-      <AlertBanner
-        tone="info"
-        title="Static Offline Evidence Execution"
-        message="Submitted URLs are never fetched or crawled over the network. Uploaded HTML is parsed statically without JavaScript execution. Full weighted late fusion runs only when URL, HTML, and Screenshot are all provided; URL-only or partial submissions return REVIEW_REQUIRED."
-      />
+    <div className="mx-auto max-w-3xl space-y-5">
+      <div>
+        <h1 className="text-lg font-semibold tracking-tight text-slate-900">
+          Analyse Webpage
+        </h1>
+        <p className="mt-0.5 text-xs text-slate-500">
+          Submit a suspicious URL and optional HTML/screenshot evidence to run
+          PhishGuard&apos;s multimodal ML models offline.
+        </p>
+      </div>
 
       <Card>
         <CardHeader
-          title="Submit Webpage Evidence for ML Analysis"
-          description="Run the frozen URL XGBoost, HTML Random Forest, and Visual Random Forest pipelines"
+          title="Evidence Submission"
+          description="URLs are analyzed locally without remote crawling; uploaded HTML is never executed."
           action={
-            <Badge className="border-blue-200 bg-blue-50 text-blue-800">
-              {detectedMode}
+            <Badge
+              className={
+                isFullMultimodal
+                  ? "border-emerald-200 bg-emerald-50 text-emerald-700"
+                  : "border-slate-200 bg-slate-100 text-slate-700"
+              }
+            >
+              {detectedModeLabel}
             </Badge>
           }
         />
         <CardContent>
-          <form onSubmit={handleSubmit} className="space-y-6">
-            {/* URL Input */}
+          <form onSubmit={handleSubmit} className="space-y-5">
+            {/* Primary URL Input */}
             <div>
               <label
                 htmlFor="url-input"
@@ -147,31 +159,75 @@ export default function AnalyzePage() {
               >
                 Target URL <span className="text-rose-600">*</span>
               </label>
-              <input
-                id="url-input"
-                type="text"
-                value={url}
-                onChange={(e) => setUrl(e.target.value)}
-                placeholder="https://example-login-portal.com/signin?session=1"
-                className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
-                required
-              />
-              <p className="mt-1 text-[11px] text-slate-500">
-                Accepted schemes: http or https (or bare hostname). Maximum 2,048 characters.
+              <div className="mt-1.5 flex flex-col gap-2 sm:flex-row">
+                <input
+                  id="url-input"
+                  type="text"
+                  value={url}
+                  onChange={(e) => setUrl(e.target.value)}
+                  placeholder="https://example-login-portal.com/signin?session=1"
+                  className="h-10 flex-1 rounded-md border border-slate-300 bg-white px-3.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/15"
+                  required
+                />
+                <Button
+                  type="submit"
+                  size="lg"
+                  disabled={submitting}
+                  className="shrink-0"
+                >
+                  {submitting ? (
+                    <>
+                      <Loader2 className="h-4 w-4 animate-spin" /> Analysing...
+                    </>
+                  ) : (
+                    <>
+                      <ScanSearch className="h-4 w-4" /> Run Multimodal Analysis
+                    </>
+                  )}
+                </Button>
+              </div>
+              <p className="mt-1 text-[11px] text-slate-400">
+                Supports http/https URLs up to 2,048 characters.
               </p>
             </div>
 
-            {/* Optional HTML & Screenshot Uploads */}
+            {/* Available Modality Indicators */}
+            <div className="flex flex-wrap items-center gap-2 rounded-md border border-slate-200 bg-slate-50/70 px-3.5 py-2 text-xs">
+              <span className="font-medium text-slate-600">
+                Active Evidence:
+              </span>
+              <Badge className="border-emerald-200 bg-emerald-50 text-emerald-700">
+                URL: Required
+              </Badge>
+              <Badge
+                className={
+                  htmlFile
+                    ? "border-emerald-200 bg-emerald-50 text-emerald-700"
+                    : "border-slate-200 bg-white text-slate-500"
+                }
+              >
+                HTML: {htmlFile ? "Attached" : "Not attached"}
+              </Badge>
+              <Badge
+                className={
+                  screenshotFile
+                    ? "border-emerald-200 bg-emerald-50 text-emerald-700"
+                    : "border-slate-200 bg-white text-slate-500"
+                }
+              >
+                Visual: {screenshotFile ? "Attached" : "Not attached"}
+              </Badge>
+            </div>
+
+            {/* Optional HTML & Screenshot Dropzones */}
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-              {/* HTML Dropzone */}
               <div
                 onDragOver={(e) => e.preventDefault()}
                 onDrop={(e) => {
                   e.preventDefault();
-                  const f = e.dataTransfer.files?.[0] ?? null;
-                  handleHtmlSelect(f);
+                  handleHtmlSelect(e.dataTransfer.files?.[0] ?? null);
                 }}
-                className="flex flex-col justify-between rounded-xl border border-dashed border-slate-300 bg-slate-50/60 p-4"
+                className="flex flex-col justify-between rounded-lg border border-dashed border-slate-300 bg-slate-50/50 p-4 transition-colors hover:border-slate-400"
               >
                 <div>
                   <div className="flex items-center justify-between">
@@ -179,15 +235,16 @@ export default function AnalyzePage() {
                       <FileCode2 className="h-4 w-4 text-blue-700" />
                       HTML Source (Optional)
                     </span>
-                    <span className="text-[11px] text-slate-500">Max 2 MB</span>
+                    <span className="text-[11px] text-slate-400">Max 2 MB</span>
                   </div>
                   <p className="mt-1 text-xs text-slate-500">
-                    Drag & drop a `.html` / `.htm` file or browse. Parsed statically; never rendered or executed.
+                    Drop a `.html` or `.htm` file to enable the HTML Random Forest
+                    model.
                   </p>
                 </div>
 
                 {htmlFile ? (
-                  <div className="mt-4 flex items-center justify-between rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs">
+                  <div className="mt-4 flex items-center justify-between rounded-md border border-slate-200 bg-white px-3 py-2 text-xs">
                     <span className="truncate font-medium text-slate-800">
                       {htmlFile.name} ({(htmlFile.size / 1024).toFixed(1)} KB)
                     </span>
@@ -207,7 +264,9 @@ export default function AnalyzePage() {
                       type="file"
                       accept=".html,.htm,.txt"
                       className="hidden"
-                      onChange={(e) => handleHtmlSelect(e.target.files?.[0] ?? null)}
+                      onChange={(e) =>
+                        handleHtmlSelect(e.target.files?.[0] ?? null)
+                      }
                     />
                     <Button
                       type="button"
@@ -221,26 +280,27 @@ export default function AnalyzePage() {
                 )}
               </div>
 
-              {/* Screenshot Dropzone */}
               <div
                 onDragOver={(e) => e.preventDefault()}
                 onDrop={(e) => {
                   e.preventDefault();
-                  const f = e.dataTransfer.files?.[0] ?? null;
-                  handleImageSelect(f);
+                  handleImageSelect(e.dataTransfer.files?.[0] ?? null);
                 }}
-                className="flex flex-col justify-between rounded-xl border border-dashed border-slate-300 bg-slate-50/60 p-4"
+                className="flex flex-col justify-between rounded-lg border border-dashed border-slate-300 bg-slate-50/50 p-4 transition-colors hover:border-slate-400"
               >
                 <div>
                   <div className="flex items-center justify-between">
                     <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-800">
-                      <ImageIcon className="h-4 w-4 text-teal-700" />
+                      <ImageIcon className="h-4 w-4 text-blue-700" />
                       Screenshot Image (Optional)
                     </span>
-                    <span className="text-[11px] text-slate-500">Max 10 MB</span>
+                    <span className="text-[11px] text-slate-400">
+                      Max 10 MB
+                    </span>
                   </div>
                   <p className="mt-1 text-xs text-slate-500">
-                    Drag & drop a PNG, JPEG, or WEBP webpage screenshot.
+                    Drop a PNG, JPEG, or WEBP capture to enable the Visual
+                    Random Forest model.
                   </p>
                 </div>
 
@@ -250,12 +310,13 @@ export default function AnalyzePage() {
                       <img
                         src={screenshotPreview}
                         alt="Uploaded screenshot preview"
-                        className="max-h-28 w-full rounded-lg border border-slate-200 object-cover"
+                        className="max-h-24 w-full rounded-md border border-slate-200 object-cover"
                       />
                     )}
-                    <div className="flex items-center justify-between rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs">
+                    <div className="flex items-center justify-between rounded-md border border-slate-200 bg-white px-3 py-2 text-xs">
                       <span className="truncate font-medium text-slate-800">
-                        {screenshotFile.name} ({(screenshotFile.size / 1024).toFixed(1)} KB)
+                        {screenshotFile.name} (
+                        {(screenshotFile.size / 1024).toFixed(1)} KB)
                       </span>
                       <button
                         type="button"
@@ -274,7 +335,9 @@ export default function AnalyzePage() {
                       type="file"
                       accept=".png,.jpg,.jpeg,.webp"
                       className="hidden"
-                      onChange={(e) => handleImageSelect(e.target.files?.[0] ?? null)}
+                      onChange={(e) =>
+                        handleImageSelect(e.target.files?.[0] ?? null)
+                      }
                     />
                     <Button
                       type="button"
@@ -289,51 +352,16 @@ export default function AnalyzePage() {
               </div>
             </div>
 
-            {/* Active Modality Summary */}
-            <div className="flex flex-wrap items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-4 py-2.5 text-xs">
-              <span className="font-semibold text-slate-700">Modalities:</span>
-              <Badge className="border-emerald-200 bg-emerald-50 text-emerald-800">
-                URL: Active
-              </Badge>
-              <Badge
-                className={
-                  htmlFile
-                    ? "border-emerald-200 bg-emerald-50 text-emerald-800"
-                    : "border-slate-200 bg-white text-slate-500"
-                }
-              >
-                HTML: {htmlFile ? "Attached" : "Missing"}
-              </Badge>
-              <Badge
-                className={
-                  screenshotFile
-                    ? "border-emerald-200 bg-emerald-50 text-emerald-800"
-                    : "border-slate-200 bg-white text-slate-500"
-                }
-              >
-                Visual: {screenshotFile ? "Attached" : "Missing"}
-              </Badge>
-            </div>
+            {error && (
+              <AlertBanner tone="error" title="Validation Error" message={error} />
+            )}
 
-            {error && <AlertBanner tone="error" title="Validation Error" message={error} />}
-
-            <div className="flex items-center justify-end gap-3">
-              <Button
-                type="submit"
-                size="lg"
-                disabled={submitting}
-              >
-                {submitting ? (
-                  <>
-                    <Loader2 className="h-4 w-4 animate-spin" /> Running ML Pipeline...
-                  </>
-                ) : (
-                  <>
-                    <ScanSearch className="h-4 w-4" /> Run Multimodal Analysis
-                  </>
-                )}
-              </Button>
-            </div>
+            {!isFullMultimodal && (
+              <AlertBanner
+                tone="info"
+                message="Incomplete submissions (URL-only or missing one upload) execute all supplied branches without weight renormalization and route to REVIEW_REQUIRED."
+              />
+            )}
           </form>
         </CardContent>
       </Card>

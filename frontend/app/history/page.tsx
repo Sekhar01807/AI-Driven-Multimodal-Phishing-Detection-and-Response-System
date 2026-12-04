@@ -13,6 +13,7 @@ import { apiClient } from "@/lib/api";
 import {
   analysisModeLabel,
   decisionBadgeStyle,
+  decisionDisplayLabel,
   formatDateTime,
   formatScore,
 } from "@/lib/utils";
@@ -58,7 +59,9 @@ export default function HistoryPage() {
         setError(null);
       })
       .catch((err) => {
-        setError(err instanceof Error ? err.message : "Failed to load history.");
+        setError(
+          err instanceof Error ? err.message : "Failed to load investigations."
+        );
       })
       .finally(() => setLoading(false));
   }, [q, decision, mode, dateFrom, dateTo, page]);
@@ -70,7 +73,7 @@ export default function HistoryPage() {
   const columns = useMemo<ColumnDef<AnalysisSummaryItem>[]>(
     () => [
       {
-        header: "Submitted URL",
+        header: "Target URL",
         accessorKey: "submitted_url",
         cell: ({ row }) => (
           <div className="max-w-xs">
@@ -99,7 +102,7 @@ export default function HistoryPage() {
         header: "Fused Score",
         accessorKey: "final_model_score",
         cell: ({ row }) => (
-          <span className="font-mono text-xs text-slate-800">
+          <span className="font-mono text-xs tabular-nums text-slate-800">
             {row.original.final_model_score !== null
               ? formatScore(row.original.final_model_score)
               : "Unfused"}
@@ -111,12 +114,12 @@ export default function HistoryPage() {
         accessorKey: "decision",
         cell: ({ row }) => (
           <Badge className={decisionBadgeStyle(row.original.decision)}>
-            {row.original.decision}
+            {decisionDisplayLabel(row.original.decision)}
           </Badge>
         ),
       },
       {
-        header: "Submitted",
+        header: "Timestamp",
         accessorKey: "created_at",
         cell: ({ row }) => (
           <span className="text-xs text-slate-500">
@@ -133,7 +136,7 @@ export default function HistoryPage() {
               href={`/analysis/${row.original.analysis_id}`}
               className="inline-flex items-center gap-1 rounded-md border border-slate-200 px-2 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50"
             >
-              View <ExternalLink className="h-3 w-3" />
+              Inspect <ExternalLink className="h-3 w-3" />
             </Link>
             <a
               href={apiClient.getReportDownloadUrl(row.original.analysis_id)}
@@ -158,17 +161,33 @@ export default function HistoryPage() {
   });
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 className="text-lg font-semibold tracking-tight text-slate-900">
+            Security Investigations
+          </h1>
+          <p className="mt-0.5 text-xs text-slate-500">
+            Search, filter, and inspect persisted phishing scans and evidence.
+          </p>
+        </div>
+        <Link
+          href="/review-queue"
+          className="inline-flex h-8 items-center rounded-md border border-slate-200 bg-white px-3 text-xs font-medium text-slate-700 hover:bg-slate-50"
+        >
+          View Review Queue
+        </Link>
+      </div>
+
       <Card>
         <CardHeader
-          title="Scan History"
-          description="Search, filter, and inspect persisted phishing analyses"
+          title="Investigation Log"
+          description="Persisted URL and multimodal analyses"
         />
         <CardContent className="space-y-4">
-          {/* Filters */}
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
             <div className="relative lg:col-span-2">
-              <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
+              <Search className="pointer-events-none absolute left-3 top-2.5 h-3.5 w-3.5 text-slate-400" />
               <input
                 type="text"
                 value={q}
@@ -176,9 +195,9 @@ export default function HistoryPage() {
                   setPage(1);
                   setQ(e.target.value);
                 }}
-                placeholder="Search URL or analysis ID..."
+                placeholder="Search URL or investigation ID..."
                 aria-label="Search scan history"
-                className="w-full rounded-lg border border-slate-300 bg-white py-2 pl-9 pr-3 text-xs text-slate-900 focus:border-blue-600 focus:outline-none"
+                className="h-9 w-full rounded-md border border-slate-300 bg-white pl-8 pr-3 text-xs text-slate-900 focus:border-blue-600 focus:outline-none"
               />
             </div>
 
@@ -189,7 +208,7 @@ export default function HistoryPage() {
                 setDecision(e.target.value);
               }}
               aria-label="Filter by decision"
-              className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-800"
+              className="h-9 rounded-md border border-slate-300 bg-white px-2.5 text-xs text-slate-800"
             >
               <option value="">All Decisions</option>
               <option value="ALLOW">ALLOW</option>
@@ -205,7 +224,7 @@ export default function HistoryPage() {
                 setMode(e.target.value);
               }}
               aria-label="Filter by analysis mode"
-              className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-800"
+              className="h-9 rounded-md border border-slate-300 bg-white px-2.5 text-xs text-slate-800"
             >
               <option value="">All Modes</option>
               <option value="full_multimodal">Full Multimodal</option>
@@ -222,7 +241,7 @@ export default function HistoryPage() {
                   setDateFrom(e.target.value);
                 }}
                 aria-label="From date"
-                className="w-full rounded-lg border border-slate-300 bg-white px-2 py-2 text-xs text-slate-700"
+                className="h-9 w-full rounded-md border border-slate-300 bg-white px-2 text-xs text-slate-700"
               />
               <input
                 type="date"
@@ -232,7 +251,7 @@ export default function HistoryPage() {
                   setDateTo(e.target.value);
                 }}
                 aria-label="To date"
-                className="w-full rounded-lg border border-slate-300 bg-white px-2 py-2 text-xs text-slate-700"
+                className="h-9 w-full rounded-md border border-slate-300 bg-white px-2 text-xs text-slate-700"
               />
             </div>
           </div>
@@ -244,18 +263,26 @@ export default function HistoryPage() {
           ) : !data || data.items.length === 0 ? (
             <EmptyState
               icon={History}
-              title="No matching analyses"
-              description="Try adjusting your search or filter criteria, or submit a new scan."
+              title="No matching investigations"
+              description="Adjust your search or filter criteria, or run a new webpage analysis."
+              action={
+                <Link
+                  href="/analyze"
+                  className="inline-flex h-8 items-center rounded-md bg-blue-700 px-3 text-xs font-medium text-white hover:bg-blue-800"
+                >
+                  New Analysis
+                </Link>
+              }
             />
           ) : (
             <>
-              <div className="overflow-x-auto rounded-lg border border-slate-200">
+              <div className="overflow-x-auto rounded-md border border-slate-200">
                 <table className="w-full text-left text-xs">
                   <thead className="bg-slate-50 text-slate-600">
                     {table.getHeaderGroups().map((hg) => (
                       <tr key={hg.id}>
                         {hg.headers.map((header) => (
-                          <th key={header.id} className="px-4 py-3 font-semibold">
+                          <th key={header.id} className="px-4 py-2.5 font-semibold">
                             {flexRender(
                               header.column.columnDef.header,
                               header.getContext()
@@ -269,7 +296,7 @@ export default function HistoryPage() {
                     {table.getRowModel().rows.map((row) => (
                       <tr key={row.id} className="hover:bg-slate-50/70">
                         {row.getVisibleCells().map((cell) => (
-                          <td key={cell.id} className="px-4 py-3">
+                          <td key={cell.id} className="px-4 py-2.5">
                             {flexRender(
                               cell.column.columnDef.cell,
                               cell.getContext()
@@ -282,9 +309,9 @@ export default function HistoryPage() {
                 </table>
               </div>
 
-              <div className="flex items-center justify-between text-xs text-slate-600">
+              <div className="flex items-center justify-between text-xs text-slate-500">
                 <span>
-                  Showing page {data.page} of {data.total_pages} ({data.total} total)
+                  Page {data.page} of {data.total_pages} ({data.total} investigations)
                 </span>
                 <div className="flex gap-2">
                   <Button

@@ -38,7 +38,12 @@ export default function DatasetInsightsPage() {
         if (active) setData(res);
       })
       .catch((err) => {
-        if (active) setError(err instanceof Error ? err.message : "Failed to load dataset insights.");
+        if (active)
+          setError(
+            err instanceof Error
+              ? err.message
+              : "Failed to load dataset insights."
+          );
       })
       .finally(() => {
         if (active) setLoading(false);
@@ -48,7 +53,7 @@ export default function DatasetInsightsPage() {
     };
   }, []);
 
-  if (loading) return <Skeleton className="h-96 w-full rounded-xl" />;
+  if (loading) return <Skeleton className="h-96 w-full rounded-lg" />;
   if (error || !data) {
     return (
       <AlertBanner
@@ -70,15 +75,18 @@ export default function DatasetInsightsPage() {
   const schemaRows = data.feature_schema[schemaTab] || [];
 
   return (
-    <div className="space-y-6">
-      <AlertBanner
-        tone="info"
-        title={data.source_label}
-        message="Statistics below are loaded directly from frozen split manifests (data/splits/*/splits_summary.json) and feature_schema.json. Raw dataset archives are never modified."
-      />
+    <div className="space-y-5">
+      <div>
+        <h1 className="text-lg font-semibold tracking-tight text-slate-900">
+          Dataset Statistics &amp; Feature Schema
+        </h1>
+        <p className="mt-0.5 text-xs text-slate-500">
+          Loaded directly from frozen split manifests and canonical 88-feature
+          schema definitions.
+        </p>
+      </div>
 
-      {/* Split & Class Distribution */}
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
         <Card>
           <CardHeader
             title="MMLLM Split & Class Distribution (Total = 1,853)"
@@ -93,8 +101,12 @@ export default function DatasetInsightsPage() {
                   <YAxis tick={{ fontSize: 12 }} />
                   <Tooltip />
                   <Legend wrapperStyle={{ fontSize: 12 }} />
-                  <Bar dataKey="Legitimate" fill="#0f766e" radius={[4, 4, 0, 0]} />
-                  <Bar dataKey="Phishing" fill="#be123c" radius={[4, 4, 0, 0]} />
+                  <Bar
+                    dataKey="Legitimate"
+                    fill="#0f766e"
+                    radius={[3, 3, 0, 0]}
+                  />
+                  <Bar dataKey="Phishing" fill="#be123c" radius={[3, 3, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -103,26 +115,26 @@ export default function DatasetInsightsPage() {
 
         <Card>
           <CardHeader
-            title="Audited HTML Representation Limits & Governance"
-            description="Critical structural findings documented in Phases 2, 7, and 8"
+            title="Audited HTML Representation & Governance"
+            description="Key structural findings from Phases 2, 7, and 8"
           />
           <CardContent className="space-y-3 text-xs">
-            <div className="grid grid-cols-2 gap-3">
-              <div className="rounded-lg border border-amber-200 bg-amber-50/70 p-3">
+            <div className="grid grid-cols-2 gap-3 tabular-nums">
+              <div className="rounded-md border border-amber-200 bg-amber-50/60 p-3">
                 <p className="text-amber-800">Constant HTML Features</p>
-                <p className="mt-1 text-xl font-bold text-amber-950">
-                  {data.html_representation_audit.constant_features_across_all_splits} /{" "}
-                  {data.html_representation_audit.total_features}
+                <p className="mt-1 text-lg font-semibold text-amber-950">
+                  {data.html_representation_audit.constant_features_across_all_splits}{" "}
+                  / {data.html_representation_audit.total_features}
                 </p>
               </div>
-              <div className="rounded-lg border border-blue-200 bg-blue-50/70 p-3">
-                <p className="text-blue-800">Total Engineered Features</p>
-                <p className="mt-1 text-xl font-bold text-blue-950">
-                  {data.feature_counts.total} (30 URL / 25 HTML / 33 Visual)
+              <div className="rounded-md border border-slate-200 bg-slate-50 p-3">
+                <p className="text-slate-600">Total Engineered Features</p>
+                <p className="mt-1 text-lg font-semibold text-slate-900">
+                  {data.feature_counts.total} (30 / 25 / 33)
                 </p>
               </div>
             </div>
-            <ul className="space-y-1.5 rounded-lg border border-slate-200 bg-slate-50 p-3 text-slate-700">
+            <ul className="space-y-1.5 rounded-md border border-slate-200 bg-slate-50/70 p-3 text-slate-700">
               {data.governance_notes.map((n, i) => (
                 <li key={i}>• {n}</li>
               ))}
@@ -131,13 +143,12 @@ export default function DatasetInsightsPage() {
         </Card>
       </div>
 
-      {/* Feature Schema Explorer */}
       <Card>
         <CardHeader
           title="Canonical 88-Feature Schema Explorer"
-          description="Exact input schema preserved across training and unified live inference"
+          description="Exact feature ordering preserved between training and live inference"
           action={
-            <div className="flex flex-wrap gap-1.5">
+            <div className="flex flex-wrap gap-1">
               {(
                 [
                   ["url_features", "URL (30)"],
@@ -149,10 +160,10 @@ export default function DatasetInsightsPage() {
                   key={key}
                   type="button"
                   onClick={() => setSchemaTab(key)}
-                  className={`rounded-md px-3 py-1.5 text-xs font-medium ${
+                  className={`rounded px-2.5 py-1 text-[11px] font-medium ${
                     schemaTab === key
                       ? "bg-blue-700 text-white"
-                      : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                      : "bg-slate-100 text-slate-600 hover:bg-slate-200"
                   }`}
                 >
                   {label}

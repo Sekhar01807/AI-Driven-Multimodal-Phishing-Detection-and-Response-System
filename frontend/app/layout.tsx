@@ -3,9 +3,9 @@ import "./globals.css";
 import { AppShell } from "@/components/layout/AppShell";
 
 export const metadata: Metadata = {
-  title: "PhishGuard ML | Multimodal Phishing Detection & Response",
+  title: "PhishGuard | Multimodal Phishing Detection & Investigation",
   description:
-    "Interactive research & analysis platform for URL, HTML, and Visual multimodal phishing detection.",
+    "Analyse suspicious webpages, understand phishing risk, inspect supporting evidence and manage security investigations.",
 };
 
 export default function RootLayout({
