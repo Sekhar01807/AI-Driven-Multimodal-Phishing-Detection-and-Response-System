@@ -11,26 +11,31 @@ test.describe("PhishGuard Full-Stack E2E", () => {
     ).toBeVisible();
 
     await page.getByRole("link", { name: "Benchmarks" }).click();
+    await expect(page).toHaveURL(/\/performance/);
     await expect(
       page.getByRole("button", { name: "Performance Comparison" })
     ).toBeVisible();
 
     await page.getByRole("link", { name: "Modalities" }).click();
+    await expect(page).toHaveURL(/\/modality-comparison/);
     await expect(
       page.getByText("Modality Ablation Results")
     ).toBeVisible();
 
     await page.getByRole("link", { name: "Robustness", exact: true }).click();
+    await expect(page).toHaveURL(/\/robustness/);
     await expect(
       page.getByText("Controlled URL Perturbation Sensitivity")
     ).toBeVisible();
 
     await page.getByRole("link", { name: "Datasets" }).click();
+    await expect(page).toHaveURL(/\/dataset-insights/);
     await expect(
       page.getByText("MMLLM Split & Class Distribution")
     ).toBeVisible();
 
     await page.getByRole("link", { name: "Methodology" }).click();
+    await expect(page).toHaveURL(/\/methodology/);
     await expect(
       page.getByText("1. Multimodal Pipeline Architecture")
     ).toBeVisible();
