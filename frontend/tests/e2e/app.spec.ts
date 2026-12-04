@@ -20,7 +20,7 @@ test.describe("PhishGuard Full-Stack E2E", () => {
       page.getByText("Modality Ablation Results")
     ).toBeVisible();
 
-    await page.getByRole("link", { name: "Robustness" }).click();
+    await page.getByRole("link", { name: "Robustness", exact: true }).click();
     await expect(
       page.getByText("Controlled URL Perturbation Sensitivity")
     ).toBeVisible();
@@ -42,7 +42,9 @@ test.describe("PhishGuard Full-Stack E2E", () => {
     await page.goto("/analyze");
     await page.getByLabel(/Target URL/i).fill("javascript:alert(1)");
     await page.getByRole("button", { name: /^Analyse$/i }).click();
-    await expect(page.getByRole("alert")).toBeVisible();
+    await expect(
+      page.getByRole("alert").filter({ hasText: /Unsupported URL scheme/i })
+    ).toBeVisible();
 
     await page
       .getByLabel(/Target URL/i)
@@ -90,8 +92,11 @@ test.describe("PhishGuard Full-Stack E2E", () => {
     await expect(page.getByText("Full Multimodal")).toBeVisible();
     await expect(page.getByText("Modality Outputs")).toBeVisible();
 
-    await page.getByRole("link", { name: "Investigations" }).click();
+    await page
+      .getByRole("navigation", { name: "Primary Navigation" })
+      .getByRole("link", { name: "Investigations" })
+      .click();
     await page.getByLabel("Search scan history").fill("portal.example.org");
-    await expect(page.getByText("portal.example.org")).toBeVisible();
+    await expect(page.getByText("portal.example.org").first()).toBeVisible();
   });
 });

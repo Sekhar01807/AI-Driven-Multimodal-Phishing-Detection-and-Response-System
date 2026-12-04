@@ -57,33 +57,28 @@ export default function RobustnessPage() {
   return (
     <div className="space-y-5">
       <ResearchSubNav />
-      <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-        <p className="text-xs text-slate-500">
-          Controlled offline perturbation experiments and domain-overlap audit on MMLLM (N=278).
-        </p>
 
-        <div className="flex flex-wrap gap-1 rounded-lg border border-slate-200 bg-white p-1">
-          {(
-            [
-              ["perturbations", "URL Perturbations"],
-              ["misses_domains", "Shared Misses & Domains"],
-              ["html_visual", "HTML & Visual Sensitivity"],
-            ] as const
-          ).map(([key, label]) => (
-            <button
-              key={key}
-              type="button"
-              onClick={() => setActiveTab(key)}
-              className={`rounded-md px-3 py-1.5 text-xs font-medium ${
-                activeTab === key
-                  ? "bg-slate-900 text-white"
-                  : "text-slate-600 hover:text-slate-900"
-              }`}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
+      <div className="inline-flex flex-wrap gap-1 rounded-lg border border-slate-200 bg-white p-1">
+        {(
+          [
+            ["perturbations", "URL Perturbations"],
+            ["misses_domains", "Shared Misses & Domains"],
+            ["html_visual", "HTML & Visual Sensitivity"],
+          ] as const
+        ).map(([key, label]) => (
+          <button
+            key={key}
+            type="button"
+            onClick={() => setActiveTab(key)}
+            className={`whitespace-nowrap rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
+              activeTab === key
+                ? "bg-slate-900 text-white"
+                : "text-slate-600 hover:text-slate-900"
+            }`}
+          >
+            {label}
+          </button>
+        ))}
       </div>
 
       {activeTab === "perturbations" && (
@@ -150,7 +145,7 @@ export default function RobustnessPage() {
       )}
 
       {activeTab === "misses_domains" && (
-        <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+        <div className="space-y-5">
           <Card>
             <CardHeader
               title="Persistent Shared Phishing Misses"
@@ -223,7 +218,7 @@ export default function RobustnessPage() {
       )}
 
       {activeTab === "html_visual" && (
-        <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+        <div className="space-y-5">
           <Card>
             <CardHeader
               title="HTML Modality Sensitivity"
