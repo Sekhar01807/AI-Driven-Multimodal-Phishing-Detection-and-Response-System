@@ -23,6 +23,7 @@ import {
 } from "@/components/ui/primitives";
 import { CollapsibleSection } from "@/components/ui/CollapsibleSection";
 import { ConfusionMatrixCard } from "@/components/charts/ConfusionMatrixCard";
+import { ResearchSubNav } from "@/components/layout/ResearchSubNav";
 import type { BenchmarkMetricsResponse } from "@/types/api";
 
 type PerfTab = "comparison" | "confusion" | "roc_pr";
@@ -92,16 +93,12 @@ export default function PerformancePage() {
 
   return (
     <div className="space-y-5">
+      <ResearchSubNav />
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-        <div>
-          <h1 className="text-lg font-semibold tracking-tight text-slate-900">
-            Model Performance
-          </h1>
-          <p className="mt-0.5 text-xs text-slate-500">
-            Frozen {data.dataset} held-out test split (N={data.sample_counts.test}
-            : 235 legitimate, 43 phishing). Distinct from live scan statistics.
-          </p>
-        </div>
+        <p className="text-xs text-slate-500">
+          Frozen {data.dataset} held-out test split (N={data.sample_counts.test}
+          : 235 legitimate, 43 phishing).
+        </p>
 
         <div className="flex flex-wrap gap-1 rounded-lg border border-slate-200 bg-white p-1">
           {(

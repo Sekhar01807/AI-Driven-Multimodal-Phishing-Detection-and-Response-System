@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/primitives";
 import { CollapsibleSection } from "@/components/ui/CollapsibleSection";
 import type { ModelVersionInfo, ReadinessResponse } from "@/types/api";
+import { ResearchSubNav } from "@/components/layout/ResearchSubNav";
 
 export default function SettingsPage() {
   const [models, setModels] = useState<ModelVersionInfo[]>([]);
@@ -45,15 +46,10 @@ export default function SettingsPage() {
 
   return (
     <div className="space-y-5">
-      <div>
-        <h1 className="text-lg font-semibold tracking-tight text-slate-900">
-          Model Versions &amp; Registry
-        </h1>
-        <p className="mt-0.5 text-xs text-slate-500">
-          Read-only provenance of frozen baseline artifacts, thresholds, and
-          system readiness.
-        </p>
-      </div>
+      <ResearchSubNav />
+      <p className="text-xs text-slate-500">
+        Frozen baseline artifacts, thresholds, and system readiness.
+      </p>
 
       {error && <AlertBanner tone="error" message={error} />}
 

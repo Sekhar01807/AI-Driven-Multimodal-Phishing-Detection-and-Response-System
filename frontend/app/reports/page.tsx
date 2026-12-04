@@ -52,19 +52,10 @@ export default function ReportsPage() {
 
   return (
     <div className="space-y-5">
-      <div>
-        <h1 className="text-lg font-semibold tracking-tight text-slate-900">
-          Investigation Reports
-        </h1>
-        <p className="mt-0.5 text-xs text-slate-500">
-          Generate and download audit-ready PDF summaries for any investigation.
-        </p>
-      </div>
-
       <Card>
         <CardHeader
-          title="Downloadable Investigation PDFs"
-          description="Includes modality scores, policy outcomes, TreeSHAP contributors, and calibration disclosures"
+          title="Investigation PDF Reports"
+          description="Download audit summaries for persisted investigations"
         />
         <CardContent>
           {scans.length === 0 ? (

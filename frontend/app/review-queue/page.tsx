@@ -86,21 +86,28 @@ export default function ReviewQueuePage() {
   }
 
   return (
-    <div className="space-y-5">
-      <div>
-        <h1 className="text-lg font-semibold tracking-tight text-slate-900">
-          Analyst Review Queue
-        </h1>
-        <p className="mt-0.5 text-xs text-slate-500">
-          Triage URL-only and partial multimodal investigations marked
-          REVIEW_REQUIRED. Human triage notes never alter ML model outputs.
-        </p>
+    <div className="space-y-4">
+      <div className="flex items-center justify-between">
+        <div className="flex gap-1 rounded-lg border border-slate-200 bg-white p-1">
+          <Link
+            href="/history"
+            className="rounded-md px-3 py-1.5 text-xs font-medium text-slate-600 hover:text-slate-900"
+          >
+            All Investigations
+          </Link>
+          <Link
+            href="/review-queue"
+            className="rounded-md bg-slate-900 px-3 py-1.5 text-xs font-medium text-white"
+          >
+            Review Queue
+          </Link>
+        </div>
       </div>
 
       <Card>
         <CardHeader
-          title="Quarantined Investigations"
-          description="Inspect incomplete evidence, record analyst findings, and export review logs"
+          title="REVIEW_REQUIRED Triage Queue"
+          description="Human triage notes never alter ML model predictions"
           action={
             <div className="flex flex-wrap items-center gap-2">
               <select

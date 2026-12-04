@@ -19,6 +19,7 @@ import {
   CardHeader,
   Skeleton,
 } from "@/components/ui/primitives";
+import { ResearchSubNav } from "@/components/layout/ResearchSubNav";
 import type { BenchmarkMetricsResponse, RobustnessResponse } from "@/types/api";
 
 export default function ModalityComparisonPage() {
@@ -69,15 +70,10 @@ export default function ModalityComparisonPage() {
 
   return (
     <div className="space-y-5">
-      <div>
-        <h1 className="text-lg font-semibold tracking-tight text-slate-900">
-          Modality Comparison &amp; Ablation Study
-        </h1>
-        <p className="mt-0.5 text-xs text-slate-500">
-          Compares URL, HTML, Visual, Early Fusion, and Weighted Late Fusion
-          (0.45 / 0.25 / 0.30) on the frozen MMLLM test split.
-        </p>
-      </div>
+      <ResearchSubNav />
+      <p className="text-xs text-slate-500">
+        Frozen MMLLM modality comparison and ablation study (w = 0.45 / 0.25 / 0.30).
+      </p>
 
       {/* Fusion Weight & Disagreement Summary */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">

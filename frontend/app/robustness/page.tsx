@@ -12,6 +12,7 @@ import {
   Skeleton,
 } from "@/components/ui/primitives";
 import type { RobustnessResponse } from "@/types/api";
+import { ResearchSubNav } from "@/components/layout/ResearchSubNav";
 
 type RobTab = "perturbations" | "misses_domains" | "html_visual";
 
@@ -55,16 +56,11 @@ export default function RobustnessPage() {
 
   return (
     <div className="space-y-5">
+      <ResearchSubNav />
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-        <div>
-          <h1 className="text-lg font-semibold tracking-tight text-slate-900">
-            Robustness &amp; Error Analysis
-          </h1>
-          <p className="mt-0.5 text-xs text-slate-500">
-            Controlled offline perturbation experiments and domain-overlap audit
-            on MMLLM (N=278).
-          </p>
-        </div>
+        <p className="text-xs text-slate-500">
+          Controlled offline perturbation experiments and domain-overlap audit on MMLLM (N=278).
+        </p>
 
         <div className="flex flex-wrap gap-1 rounded-lg border border-slate-200 bg-white p-1">
           {(

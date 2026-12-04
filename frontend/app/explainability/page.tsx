@@ -20,6 +20,7 @@ import {
   Skeleton,
 } from "@/components/ui/primitives";
 import { ShapContributionChart } from "@/components/charts/ModalityCharts";
+import { ResearchSubNav } from "@/components/layout/ResearchSubNav";
 import type {
   AnalysisResponse,
   AnalysisSummaryItem,
@@ -98,16 +99,11 @@ export default function ExplainabilityPage() {
 
   return (
     <div className="space-y-5">
+      <ResearchSubNav />
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-        <div>
-          <h1 className="text-lg font-semibold tracking-tight text-slate-900">
-            Explainability (TreeSHAP)
-          </h1>
-          <p className="mt-0.5 text-xs text-slate-500">
-            Per-model probability-space feature attributions. Base-model SHAP
-            values are isolated per modality.
-          </p>
-        </div>
+        <p className="text-xs text-slate-500">
+          Isolated per-model probability-space TreeSHAP feature attributions.
+        </p>
 
         <div className="flex gap-1 rounded-lg border border-slate-200 bg-white p-1">
           <button

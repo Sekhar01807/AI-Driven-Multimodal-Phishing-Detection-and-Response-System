@@ -10,6 +10,7 @@ import {
   Skeleton,
 } from "@/components/ui/primitives";
 import type { BenchmarkMetricsResponse, DatasetInsightsResponse } from "@/types/api";
+import { ResearchSubNav } from "@/components/layout/ResearchSubNav";
 
 export default function MethodologyPage() {
   const [metrics, setMetrics] = useState<BenchmarkMetricsResponse | null>(null);
@@ -46,15 +47,10 @@ export default function MethodologyPage() {
 
   return (
     <div className="space-y-5">
-      <div>
-        <h1 className="text-lg font-semibold tracking-tight text-slate-900">
-          Research Methodology &amp; Scientific Boundaries
-        </h1>
-        <p className="mt-0.5 text-xs text-slate-500">
-          Documents the offline multimodal ML pipeline, validation protocol, and
-          audited scope limitations.
-        </p>
-      </div>
+      <ResearchSubNav />
+      <p className="text-xs text-slate-500">
+        Offline multimodal ML pipeline, validation protocol, and audited scope boundaries.
+      </p>
 
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
         <Card>

@@ -13,7 +13,6 @@ import { apiClient } from "@/lib/api";
 import {
   analysisModeLabel,
   decisionBadgeStyle,
-  decisionDisplayLabel,
   formatDateTime,
   formatScore,
 } from "@/lib/utils";
@@ -23,7 +22,6 @@ import {
   Button,
   Card,
   CardContent,
-  CardHeader,
   EmptyState,
   Skeleton,
 } from "@/components/ui/primitives";
@@ -34,8 +32,6 @@ export default function HistoryPage() {
   const [q, setQ] = useState("");
   const [decision, setDecision] = useState("");
   const [mode, setMode] = useState("");
-  const [dateFrom, setDateFrom] = useState("");
-  const [dateTo, setDateTo] = useState("");
   const [page, setPage] = useState(1);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -47,10 +43,6 @@ export default function HistoryPage() {
         q: q || undefined,
         decision: decision || undefined,
         analysis_mode: mode || undefined,
-        date_from: dateFrom ? new Date(dateFrom).toISOString() : undefined,
-        date_to: dateTo
-          ? new Date(`${dateTo}T23:59:59`).toISOString()
-          : undefined,
         page,
         page_size: 15,
       })
@@ -64,7 +56,7 @@ export default function HistoryPage() {
         );
       })
       .finally(() => setLoading(false));
-  }, [q, decision, mode, dateFrom, dateTo, page]);
+  }, [q, decision, mode, page]);
 
   useEffect(() => {
     load();
@@ -99,13 +91,11 @@ export default function HistoryPage() {
         ),
       },
       {
-        header: "Fused Score",
+        header: "Score",
         accessorKey: "final_model_score",
         cell: ({ row }) => (
           <span className="font-mono text-xs tabular-nums text-slate-800">
-            {row.original.final_model_score !== null
-              ? formatScore(row.original.final_model_score)
-              : "Unfused"}
+            {formatScore(row.original.final_model_score)}
           </span>
         ),
       },
@@ -114,12 +104,12 @@ export default function HistoryPage() {
         accessorKey: "decision",
         cell: ({ row }) => (
           <Badge className={decisionBadgeStyle(row.original.decision)}>
-            {decisionDisplayLabel(row.original.decision)}
+            {row.original.decision}
           </Badge>
         ),
       },
       {
-        header: "Timestamp",
+        header: "Time",
         accessorKey: "created_at",
         cell: ({ row }) => (
           <span className="text-xs text-slate-500">
@@ -128,22 +118,21 @@ export default function HistoryPage() {
         ),
       },
       {
-        header: "Actions",
+        header: "",
         id: "actions",
         cell: ({ row }) => (
-          <div className="flex items-center gap-2">
+          <div className="flex items-center justify-end gap-2">
             <Link
               href={`/analysis/${row.original.analysis_id}`}
               className="inline-flex items-center gap-1 rounded-md border border-slate-200 px-2 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50"
             >
-              Inspect <ExternalLink className="h-3 w-3" />
+              View <ExternalLink className="h-3 w-3" />
             </Link>
             <a
               href={apiClient.getReportDownloadUrl(row.original.analysis_id)}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 rounded-md border border-slate-200 px-2 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50"
-              aria-label={`Download PDF report for ${row.original.analysis_id}`}
             >
               <Download className="h-3 w-3" /> PDF
             </a>
@@ -161,32 +150,28 @@ export default function HistoryPage() {
   });
 
   return (
-    <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-lg font-semibold tracking-tight text-slate-900">
-            Security Investigations
-          </h1>
-          <p className="mt-0.5 text-xs text-slate-500">
-            Search, filter, and inspect persisted phishing scans and evidence.
-          </p>
+    <div className="space-y-4">
+      <div className="flex items-center justify-between">
+        <div className="flex gap-1 rounded-lg border border-slate-200 bg-white p-1">
+          <Link
+            href="/history"
+            className="rounded-md bg-slate-900 px-3 py-1.5 text-xs font-medium text-white"
+          >
+            All Investigations
+          </Link>
+          <Link
+            href="/review-queue"
+            className="rounded-md px-3 py-1.5 text-xs font-medium text-slate-600 hover:text-slate-900"
+          >
+            Review Queue
+          </Link>
         </div>
-        <Link
-          href="/review-queue"
-          className="inline-flex h-8 items-center rounded-md border border-slate-200 bg-white px-3 text-xs font-medium text-slate-700 hover:bg-slate-50"
-        >
-          View Review Queue
-        </Link>
       </div>
 
       <Card>
-        <CardHeader
-          title="Investigation Log"
-          description="Persisted URL and multimodal analyses"
-        />
-        <CardContent className="space-y-4">
-          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
-            <div className="relative lg:col-span-2">
+        <CardContent className="space-y-4 p-5">
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-4">
+            <div className="relative sm:col-span-2">
               <Search className="pointer-events-none absolute left-3 top-2.5 h-3.5 w-3.5 text-slate-400" />
               <input
                 type="text"
@@ -195,7 +180,7 @@ export default function HistoryPage() {
                   setPage(1);
                   setQ(e.target.value);
                 }}
-                placeholder="Search URL or investigation ID..."
+                placeholder="Search URL or ID..."
                 aria-label="Search scan history"
                 className="h-9 w-full rounded-md border border-slate-300 bg-white pl-8 pr-3 text-xs text-slate-900 focus:border-blue-600 focus:outline-none"
               />
@@ -231,48 +216,17 @@ export default function HistoryPage() {
               <option value="url_only">URL-Only</option>
               <option value="partial_multimodal">Partial Multimodal</option>
             </select>
-
-            <div className="flex gap-2">
-              <input
-                type="date"
-                value={dateFrom}
-                onChange={(e) => {
-                  setPage(1);
-                  setDateFrom(e.target.value);
-                }}
-                aria-label="From date"
-                className="h-9 w-full rounded-md border border-slate-300 bg-white px-2 text-xs text-slate-700"
-              />
-              <input
-                type="date"
-                value={dateTo}
-                onChange={(e) => {
-                  setPage(1);
-                  setDateTo(e.target.value);
-                }}
-                aria-label="To date"
-                className="h-9 w-full rounded-md border border-slate-300 bg-white px-2 text-xs text-slate-700"
-              />
-            </div>
           </div>
 
           {error && <AlertBanner tone="error" message={error} />}
 
           {loading ? (
-            <Skeleton className="h-64 w-full" />
+            <Skeleton className="h-56 w-full" />
           ) : !data || data.items.length === 0 ? (
             <EmptyState
               icon={History}
               title="No matching investigations"
-              description="Adjust your search or filter criteria, or run a new webpage analysis."
-              action={
-                <Link
-                  href="/analyze"
-                  className="inline-flex h-8 items-center rounded-md bg-blue-700 px-3 text-xs font-medium text-white hover:bg-blue-800"
-                >
-                  New Analysis
-                </Link>
-              }
+              description="Adjust your search or submit a new webpage analysis."
             />
           ) : (
             <>
@@ -311,7 +265,7 @@ export default function HistoryPage() {
 
               <div className="flex items-center justify-between text-xs text-slate-500">
                 <span>
-                  Page {data.page} of {data.total_pages} ({data.total} investigations)
+                  Page {data.page} of {data.total_pages} ({data.total} total)
                 </span>
                 <div className="flex gap-2">
                   <Button
