@@ -37,11 +37,11 @@ jobs:
 
       - name: Run research regression suite
         run: |
-          pytest tests/ -q
+          python -m pytest tests/ -q
 
       - name: Run backend inference and API tests
         run: |
-          pytest backend/tests/ -v
+          python -m pytest backend/tests/ -v
 
   frontend-checks:
     name: Next.js Lint, Typecheck & Build

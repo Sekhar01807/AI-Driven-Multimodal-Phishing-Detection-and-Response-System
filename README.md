@@ -1,11 +1,16 @@
-# AI-Driven Multimodal Phishing Detection and Response System
+# AI-Driven Multimodal Phishing Detection and Response System (PhishGuard)
 
-[![Python Version](https://img.shields.io/badge/python-3.11%20%7C%203.12-blue.svg)](https://www.python.org/)
-[![Test Suite](https://img.shields.io/badge/tests-255%20passed-brightgreen.svg)](tests/)
-[![Research Stage](https://img.shields.io/badge/stage-Phase%2010%20Final%20Research%20Audit-success.svg)](#experimental-results-summary)
-[![License](https://img.shields.io/badge/license-Academic%20Research%20Only-lightgrey.svg)](LICENSE)
+[![Full-Stack CI](https://github.com/Sekhar01807/AI-Driven-Multimodal-Phishing-Detection-and-Response-System/actions/workflows/ci.yml/badge.svg)](https://github.com/Sekhar01807/AI-Driven-Multimodal-Phishing-Detection-and-Response-System/actions/workflows/ci.yml)
+[![Python 3.11 | 3.12](https://img.shields.io/badge/python-3.11%20%7C%203.12-blue.svg)](pyproject.toml)
+[![FastAPI](https://img.shields.io/badge/backend-FastAPI-009688.svg)](backend/app/main.py)
+[![Next.js 15](https://img.shields.io/badge/frontend-Next.js%2015-000000.svg)](frontend/package.json)
+[![ML Regression Suite](https://img.shields.io/badge/ML%20tests-255%20passed-brightgreen.svg)](tests/)
+[![Backend API Suite](https://img.shields.io/badge/API%20tests-14%20passed-brightgreen.svg)](backend/tests/)
+[![E2E Tests](https://img.shields.io/badge/Playwright%20E2E-3%20passed-brightgreen.svg)](frontend/tests/e2e/app.spec.ts)
+[![Research Stage](https://img.shields.io/badge/stage-Phase%2010%20Final%20Research%20Audit-success.svg)](#2-experimental-results-summary)
+[![Research Use](https://img.shields.io/badge/license-Academic%20Research-lightgrey.svg)](#9-academic-citations--dataset-provenance)
 
-An empirical machine-learning research framework evaluating whether fusing three distinct information modalities—**URL lexical/structural features**, **HTML/DOM content structures**, and **webpage visual screenshots**—yields statistically defensible detection gains and defensive resilience over isolated unimodal classifiers.
+An empirical machine-learning research framework and full-stack security investigation web application (**PhishGuard**) evaluating whether fusing three distinct information modalities—**URL lexical/structural features**, **HTML/DOM content structures**, and **webpage visual screenshots**—yields statistically defensible detection gains and defensive resilience over isolated unimodal classifiers.
 
 ---
 
@@ -86,184 +91,153 @@ Traditional anti-phishing defenses typically operate on isolated information cha
 
 ## 4. Repository Structure
 
-```
+```text
 .
+├── .github/workflows/ci.yml    # Full-Stack CI (Python ML, FastAPI, Next.js Lint/Typecheck/Build)
+├── backend/                    # FastAPI REST API, inference registry, TreeSHAP & PDF report engine
+│   ├── alembic/                # SQLAlchemy database schema migrations
+│   ├── app/                    # Routes, repositories, inference wrappers, upload security
+│   ├── tests/                  # Backend API & scientific regression tests (14 tests)
+│   ├── Dockerfile
+│   └── requirements.txt
+├── frontend/                   # Next.js 15 App Router + TypeScript + Tailwind CSS (PhishGuard UI)
+│   ├── app/                    # Security Operations & Research Intelligence routes
+│   ├── components/             # Layout shell, charts, collapsible inspection cards
+│   ├── lib/                    # Typed API client and formatting helpers
+│   ├── tests/e2e/              # Playwright Chromium end-to-end tests (3 tests)
+│   └── Dockerfile
 ├── configs/                    # Master experiment and logging YAML configurations
-│   ├── project.yaml
-│   └── logging.yaml
 ├── data/
-│   ├── raw/                    # Raw immutable dataset archives
+│   ├── raw/                    # Raw immutable dataset placeholders
 │   ├── processed/              # Extracted URL, HTML, and visual feature CSVs
 │   └── splits/                 # Stratified train/val/test manifests (MMLLM & D1)
-├── docs/                       # Architecture diagrams and research roadmaps
-├── experiments/                # Serialized model predictions and tabular results
-│   ├── url/                    # URL model test predictions
-│   ├── html/                   # HTML model test predictions
-│   ├── vision/                 # Visual model test predictions
-│   ├── fusion/                 # Multimodal fusion predictions
-│   ├── explainability/         # Test SHAP value CSVs
-│   ├── risk_policy/            # Primary 3-tier policy configurations & decisions
-│   └── robustness/             # Error analysis master tables, perturbations, bootstrap CI
-├── models/                     # Serialized scikit-learn and XGBoost pipelines (.joblib)
-│   ├── url/
-│   ├── html/
-│   ├── vision/
-│   └── fusion/
-├── reports/                    # Phase evaluation reports, indices, and figures
-│   ├── figures/                # 44 publication-grade evaluation charts & ROC curves
-│   ├── artifact_manifest.json  # Cryptographic SHA-256 hashes of 23 key artifacts
-│   ├── experiment_index.md     # Traceability index mapping Phases 2-9
-│   ├── final_project_report.md # Comprehensive 25-section final research submission
-│   └── final_project_report.json # Complete machine-readable research report
-├── scripts/                    # Fully reproducible standalone execution scripts
-│   ├── run_phase2_ingestion.py
-│   ├── run_phase3_feature_extraction.py
-│   ├── run_phase4_url_models.py
-│   ├── run_phase5a_html_models.py
-│   ├── run_phase5b_visual_models.py
-│   ├── run_phase6_multimodal_fusion.py
-│   ├── run_phase7_explainability.py
-│   ├── run_phase8_risk_policy.py
-│   ├── run_phase8_response_simulation.py
-│   ├── run_phase9_error_robustness.py
-│   └── verify_environment.py
-├── src/                        # Modular source package
-│   ├── data/                   # Ingestion, validation, and splitting routines
-│   ├── url/                    # URL feature extraction & modeling
-│   ├── html/                   # HTML summary extraction & modeling
-│   ├── vision/                 # Image descriptors & preprocessing
-│   ├── fusion/                 # Early & late fusion engines
-│   ├── explainability/         # TreeSHAP wrappers & probability reconstructors
-│   ├── policy/                 # Risk scoring & offline response simulator
-│   └── robustness/             # Error analysis, perturbations & bootstrap evaluation
-├── tests/                      # Automated pytest regression suite (255 tests)
-├── pyproject.toml              # Project metadata & packaging configuration
-├── pytest.ini                  # Pytest test-runner configuration
-├── requirements.txt            # Pinned dependency requirements
-└── README.md                   # This master documentation file
+├── docs/                       # Research & application architecture documentation
+├── experiments/                # Serialized model predictions, SHAP outputs, policy & robustness CSV/JSON
+├── models/                     # Frozen scikit-learn and XGBoost pipelines (.joblib)
+├── reports/                    # Phase evaluation reports, figures, SHA-256 manifest, app audit
+├── scripts/                    # Deterministic standalone pipeline scripts (Phases 2–9 & env verification)
+├── src/                        # Core modular ML research package (URL, HTML, Vision, Fusion, XAI, Policy)
+├── tests/                      # Automated ML research pytest suite (255 tests)
+├── docker-compose.yml          # Multi-service orchestration (PostgreSQL + FastAPI + Next.js)
+├── pyproject.toml              # Package metadata, Ruff/Black/Mypy & Pytest options
+├── pytest.ini                  # Pytest runner configuration (pythonpath = .)
+└── requirements.txt            # Research environment Python dependencies
 ```
 
 ---
 
-## 5. Python Environment & Installation
+## 5. Full-Stack Application & Workflows (PhishGuard)
 
-### Prerequisites
-- **Operating System:** Windows, Linux, or macOS.
-- **Python Version:** Python 3.11 or 3.12 (Virtualenv recommended).
+The interactive web interface wraps the frozen Phase 4–8 baseline ML models without modifying, retraining, or overriding any research artifacts or fusion thresholds.
 
-### Setup Instructions
+### Application Workspaces
+- **Security Operations (Default):**
+  - **Overview (`/overview`):** Quick URL inspection bar, scan volume KPIs, recent investigations, and cases requiring analyst review.
+  - **Analyse (`/analyze`):** Static URL validation with optional drag-and-drop `.html` and screenshot uploads showing live modality availability (`Full Multimodal` vs. `Partial / URL-Only -> REVIEW_REQUIRED`).
+  - **Investigation Detail (`/analysis/[id]`):** Overall risk index (`100 × fused score`), offline policy decision (`ALLOW`, `WARN`, `SIMULATE_BLOCK`, `REVIEW_REQUIRED`), unimodal score breakdown, downloadable PDF report, and collapsible TreeSHAP attributions + collected feature evidence.
+  - **Investigations & Review Queue (`/history`, `/review-queue`, `/reports`):** Searchable/filterable investigation log, `REVIEW_REQUIRED` triage workflow with CSV/JSON exports, and generated PDF archive.
+- **Research & Intelligence:**
+  - **Benchmarks (`/performance`), Explainability (`/explainability`), Modality Comparison (`/modality-comparison`), Robustness (`/robustness`), Datasets (`/dataset-insights`), Model Versions (`/settings`), and Methodology (`/methodology`):** Serves frozen held-out test metrics, confusion matrices, global TreeSHAP importances, perturbation sensitivity tables, split manifests, and scientific boundaries directly from [experiments/](experiments/) and [data/](data/).
 
-```powershell
-# 1. Clone the repository and navigate to the project root
-git clone <repository-url>
-cd "Information Security"
+### Run Locally (Development)
 
-# 2. Create and activate a dedicated virtual environment
-python -m venv venv
-.\venv\Scripts\Activate.ps1   # On Linux/macOS: source venv/bin/activate
-
-# 3. Upgrade packaging tools and install pinned dependencies
-python -m pip install --upgrade pip setuptools wheel
-pip install -r requirements.txt
-
-# 4. Verify system configuration, dependencies, and hardware
-python scripts\verify_environment.py
-```
-
----
-
-## 6. Dataset Access & Reproduction Commands
-
-### Dataset Access Requirements
-The project inspects three research archives:
-1. `Multimodal_LLM_Phishing_Detection-main.zip` (3.05 GB unencrypted, required for Phases 2–9).
-2. `Dataset(D1).zip` (0.61 GB unencrypted, required for Phase 4 baseline and domain-grouped comparisons).
-3. `phish360.zip` (4.95 GB encrypted AES-99, excluded from primary benchmarks).
-
-*Note: For legal and ethical compliance, raw dataset archives are maintained in accordance with academic licensing and must be obtained from their respective author repositories.*
-
-### Reproduction Commands for Completed Phases
-
-All phases are deterministic and can be reproduced sequentially using the frozen seeds (`random_state=42`):
-
-```powershell
-# Phase 2: Ingest archives and generate stratified leakage-safe split manifests
-python scripts\run_phase2_ingestion.py
-
-# Phase 3: Extract aligned URL (30), HTML (25), and Visual (33) features
-python scripts\run_phase3_feature_extraction.py
-
-# Phase 4: Train and evaluate URL baseline models (XGBoost, RF, LR)
-python scripts\run_phase4_url_models.py
-
-# Phase 5A: Train and evaluate HTML-summary models
-python scripts\run_phase5a_html_models.py
-
-# Phase 5B: Train and evaluate Visual classical descriptor models
-python scripts\run_phase5b_visual_models.py
-
-# Phase 6: Evaluate Early Concatenation and Weighted Late Fusion
-python scripts\run_phase6_multimodal_fusion.py
-
-# Phase 7: Execute TreeSHAP attributions and probability reconstruction audits
-python scripts\run_phase7_explainability.py
-
-# Phase 8: Run offline risk scoring and response policy simulation
-python scripts\run_phase8_risk_policy.py
-python scripts\run_phase8_response_simulation.py
-
-# Phase 9: Run error analysis, controlled perturbations, and bootstrap CI evaluation
-python scripts\run_phase9_error_robustness.py
-```
-
----
-
-## 7. Automated Test Suite
-
-The repository contains an automated regression suite with **255 unit and integration tests** verifying data ingestion, feature schemas, model pipelines, SHAP reconstructions, policy quarantines, and statistical bootstrap routines:
-
-```powershell
-# Run the complete project regression suite
-pytest tests\ -v
-
-# Verification Output:
-# ======================== 255 passed, 3 warnings in 45.60s =======================
-```
-
----
-
-## 8. Verified Research Artifact Index
-
-All evaluation reports, figures, and data files are accessible in the repository:
-- **Comprehensive Final Research Submission:** [`reports/final_project_report.md`](file:///c:/Users/SOMA%20SEKHAR/OneDrive/Desktop/IS/Information%20Security/reports/final_project_report.md)
-- **Machine-Readable Final Submission:** [`reports/final_project_report.json`](file:///c:/Users/SOMA%20SEKHAR/OneDrive/Desktop/IS/Information%20Security/reports/final_project_report.json)
-- **Traceable Experiment Index:** [`reports/experiment_index.md`](file:///c:/Users/SOMA%20SEKHAR/OneDrive/Desktop/IS/Information%20Security/reports/experiment_index.md)
-- **Cryptographic SHA-256 Manifest:** [`reports/artifact_manifest.json`](file:///c:/Users/SOMA%20SEKHAR/OneDrive/Desktop/IS/Information%20Security/reports/artifact_manifest.json)
-- **Error Analysis & Robustness Report:** [`reports/error_robustness_analysis.md`](file:///c:/Users/SOMA%20SEKHAR/OneDrive/Desktop/IS/Information%20Security/reports/error_robustness_analysis.md)
-- **Risk Policy Evaluation Report:** [`reports/risk_policy_evaluation.md`](file:///c:/Users/SOMA%20SEKHAR/OneDrive/Desktop/IS/Information%20Security/reports/risk_policy_evaluation.md)
-- **Explainability Evaluation Report:** [`reports/explainability_evaluation.md`](file:///c:/Users/SOMA%20SEKHAR/OneDrive/Desktop/IS/Information%20Security/reports/explainability_evaluation.md)
-- **Application Repository Audit:** [`reports/application/repository_audit.md`](file:///c:/Users/SOMA%20SEKHAR/OneDrive/Desktop/IS/Information%20Security/reports/application/repository_audit.md)
-- **Application Implementation Report:** [`reports/application/implementation_report.md`](file:///c:/Users/SOMA%20SEKHAR/OneDrive/Desktop/IS/Information%20Security/reports/application/implementation_report.md)
-
----
-
-## 9. Full-Stack Web Application (FastAPI + Next.js + PostgreSQL)
-
-An interactive web interface and REST API wrap the frozen baseline ML models without modifying or retraining any research artifacts:
-
-- **Backend (`backend/`):** FastAPI service exposing `/health`, `/ready`, `/api/v1/analyze`, `/api/v1/history`, `/api/v1/models`, `/api/v1/metrics`, `/api/v1/robustness`, `/api/v1/dataset-insights`, `/api/v1/review-queue`, and PDF generation at `/api/v1/reports/{analysis_id}` backed by SQLAlchemy + Alembic + PostgreSQL (with SQLite fallback for offline local dev/testing).
-- **Frontend (`frontend/`):** Next.js App Router + TypeScript + Tailwind CSS dashboard featuring Overview, Analyse Webpage (URL + HTML + Screenshot uploads), Per-Modality TreeSHAP Explainability, Scan History (TanStack Table), Frozen Benchmark Performance & Confusion Matrices, Robustness & Perturbations, Dataset Insights, PDF Reports, Analyst Review Queue, and Model Registry Settings.
-- **Setup & Deployment Docs:** See [`docs/LOCAL_SETUP.md`](file:///c:/Users/SOMA%20SEKHAR/OneDrive/Desktop/IS/Information%20Security/docs/LOCAL_SETUP.md), [`docs/API.md`](file:///c:/Users/SOMA%20SEKHAR/OneDrive/Desktop/IS/Information%20Security/docs/API.md), [`docs/MODEL_INFERENCE.md`](file:///c:/Users/SOMA%20SEKHAR/OneDrive/Desktop/IS/Information%20Security/docs/MODEL_INFERENCE.md), [`docs/APP_ARCHITECTURE.md`](file:///c:/Users/SOMA%20SEKHAR/OneDrive/Desktop/IS/Information%20Security/docs/APP_ARCHITECTURE.md), and [`docs/SECURITY.md`](file:///c:/Users/SOMA%20SEKHAR/OneDrive/Desktop/IS/Information%20Security/docs/SECURITY.md).
-
+**1. Backend API (FastAPI + SQLite/PostgreSQL):**
 ```bash
-# Quick start with Docker Compose (PostgreSQL + FastAPI + Next.js)
+python -m venv venv
+source venv/Scripts/activate   # Windows PowerShell: .\venv\Scripts\Activate.ps1
+pip install -r backend/requirements.txt
+
+# Optional: initialize PostgreSQL migrations instead of default local SQLite
+# alembic -c backend/alembic.ini upgrade head
+
+uvicorn backend.app.main:app --reload --port 8000
+```
+
+**2. Frontend UI (Next.js 15):**
+```bash
+cd frontend
+cp .env.example .env.local
+npm install
+npm run dev
+```
+Open `http://localhost:3000/overview` (API docs available at `http://localhost:8000/docs`).
+
+### Run with Docker Compose (PostgreSQL + FastAPI + Next.js)
+```bash
 cp .env.example .env
 docker compose up --build
 ```
 
 ---
 
-## 10. Academic Citations & Dataset Provenance
+## 6. Research Environment & Pipeline Reproduction
+
+### Setup & Verification
+```bash
+python -m pip install --upgrade pip setuptools wheel
+pip install -r requirements.txt
+python scripts/verify_environment.py
+```
+
+### Dataset Access Requirements
+The offline pipeline was built around three research archives:
+1. `Multimodal_LLM_Phishing_Detection-main.zip` (required to re-run Phases 2–9 from raw captures).
+2. `Dataset(D1).zip` (required for Phase 4 baseline and domain-grouped comparisons).
+3. `phish360.zip` (archived/excluded from primary benchmarks).
+
+*Pre-computed feature matrices, frozen split manifests, trained `.joblib` pipelines, and evaluation artifacts are already committed under [data/](data/), [models/](models/), and [experiments/](experiments/), so all tests and the web application run immediately without external dataset downloads.*
+
+### Deterministic Reproduction Commands (Phases 2–9, `random_state=42`)
+```bash
+python scripts/run_phase2_ingestion.py
+python scripts/run_phase3_feature_extraction.py
+python scripts/run_phase4_url_models.py
+python scripts/run_phase5a_html_models.py
+python scripts/run_phase5b_visual_models.py
+python scripts/run_phase6_multimodal_fusion.py
+python scripts/run_phase7_explainability.py
+python scripts/run_phase8_risk_policy.py
+python scripts/run_phase8_response_simulation.py
+python scripts/run_phase9_error_robustness.py
+```
+
+---
+
+## 7. Automated Tests & CI Workflows
+
+Every push and pull request targeting `main` or `feat/*` runs [`.github/workflows/ci.yml`](.github/workflows/ci.yml) across two parallel jobs:
+- **Python ML & FastAPI Tests:** Compiles `src` and `backend/app`, runs the `255`-test ML research regression suite ([tests/](tests/)), and runs the `14`-test FastAPI + live inference suite ([backend/tests/](backend/tests/)).
+- **Next.js Lint, Typecheck & Build:** Runs `npm run typecheck`, `npm run lint`, and production `npm run build` (`16` routes).
+
+```bash
+# 1. Python syntax, research tests (255 passed), and backend API tests (14 passed)
+python -m compileall -q src backend/app
+python -m pytest tests/ -q
+python -m pytest backend/tests/ -v
+
+# 2. Frontend typecheck, lint, and production build
+cd frontend
+npm run typecheck
+npm run lint
+npm run build
+
+# 3. End-to-end Playwright Chromium tests (auto-starts backend & frontend servers)
+npx playwright test
+```
+
+---
+
+## 8. Verified Research & Application Documentation
+
+- **Comprehensive Final Research Submission:** [reports/final_project_report.md](reports/final_project_report.md) ([JSON](reports/final_project_report.json))
+- **Traceable Experiment Index & SHA-256 Manifest:** [reports/experiment_index.md](reports/experiment_index.md) · [reports/artifact_manifest.json](reports/artifact_manifest.json)
+- **Phase Reports:** [Error & Robustness](reports/error_robustness_analysis.md) · [Risk Policy](reports/risk_policy_evaluation.md) · [Explainability](reports/explainability_evaluation.md)
+- **Application Documentation:** [Architecture](docs/APP_ARCHITECTURE.md) · [API Reference](docs/API.md) · [Model Inference](docs/MODEL_INFERENCE.md) · [Local Setup](docs/LOCAL_SETUP.md) · [Security](docs/SECURITY.md)
+- **Application Audit & Implementation Notes:** [Repository Audit](reports/application/repository_audit.md) · [Implementation Report](reports/application/implementation_report.md)
+
+---
+
+## 9. Academic Citations & Dataset Provenance
 
 If utilizing this codebase or its experimental findings, please cite the underlying academic benchmarks:
 
