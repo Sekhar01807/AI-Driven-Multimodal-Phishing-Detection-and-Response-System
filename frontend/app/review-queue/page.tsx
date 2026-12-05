@@ -3,7 +3,7 @@
 import React, { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { ClipboardCheck, Download, ExternalLink, Save } from "lucide-react";
-import { apiClient } from "@/lib/api";
+import { apiClient, ApiError } from "@/lib/api";
 import {
   analysisModeLabel,
   formatDateTime,
@@ -35,6 +35,8 @@ export default function ReviewQueuePage() {
   const [notesDraft, setNotesDraft] = useState<Record<string, string>>({});
   const [statusDraft, setStatusDraft] = useState<Record<string, string>>({});
   const [savingId, setSavingId] = useState<string | null>(null);
+  const [analystKey, setAnalystKey] = useState("");
+  const [needsAnalystKey, setNeedsAnalystKey] = useState(false);
   const [loading, setLoading] = useState(true);
   const [message, setMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -72,14 +74,24 @@ export default function ReviewQueuePage() {
     setMessage(null);
     setError(null);
     try {
-      await apiClient.updateReviewRecord(analysisId, {
-        review_status: statusDraft[analysisId] || "in_review",
-        reviewer_notes: notesDraft[analysisId] || "",
-      });
+      await apiClient.updateReviewRecord(
+        analysisId,
+        {
+          review_status: statusDraft[analysisId] || "in_review",
+          reviewer_notes: notesDraft[analysisId] || "",
+        },
+        analystKey
+      );
+      setNeedsAnalystKey(false);
       setMessage(`Saved analyst triage record for ${analysisId}.`);
       load();
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to save review.");
+      if (err instanceof ApiError && err.status === 401) {
+        setNeedsAnalystKey(true);
+        setError("Enter a valid X-Analyst-Key token to save triage updates.");
+      } else {
+        setError(err instanceof Error ? err.message : "Failed to save review.");
+      }
     } finally {
       setSavingId(null);
     }
@@ -139,6 +151,16 @@ export default function ReviewQueuePage() {
           }
         />
         <CardContent className="space-y-4">
+          {needsAnalystKey && (
+            <input
+              type="password"
+              value={analystKey}
+              onChange={(e) => setAnalystKey(e.target.value)}
+              placeholder="Enter X-Analyst-Key token..."
+              aria-label="Analyst access token"
+              className="h-8 w-full max-w-xs rounded-md border border-slate-300 bg-white px-3 text-xs text-slate-900"
+            />
+          )}
           {message && <AlertBanner tone="success" message={message} />}
           {error && <AlertBanner tone="error" message={error} />}
 

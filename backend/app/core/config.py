@@ -7,7 +7,7 @@ from __future__ import annotations
 
 from functools import lru_cache
 from pathlib import Path
-from typing import Dict, List
+from typing import Dict, List, Optional
 
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -51,6 +51,15 @@ class Settings(BaseSettings):
     max_url_length: int = 2048
     max_html_upload_bytes: int = 2 * 1024 * 1024  # 2 MB
     max_image_upload_bytes: int = 10 * 1024 * 1024  # 10 MB
+    analyze_rate_limit_per_minute: int = Field(
+        default=30,
+        ge=0,
+        description="Max POST /api/v1/analyze requests per IP per minute (0 disables).",
+    )
+    analyst_api_key: Optional[str] = Field(
+        default=None,
+        description="Optional token required via X-Analyst-Key header for PATCH /review-queue.",
+    )
     app_storage_dir: Path | None = None
 
     # Frozen baseline model versions & parameters (verified against Phase 4-8 artifacts)

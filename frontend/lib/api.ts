@@ -125,16 +125,24 @@ export const apiClient = {
   },
   updateReviewRecord: (
     analysisId: string,
-    payload: { review_status: string; reviewer_notes?: string }
-  ) =>
-    requestJson<ReviewRecord>(
+    payload: { review_status: string; reviewer_notes?: string },
+    analystKey?: string
+  ) => {
+    const headers: Record<string, string> = {
+      "Content-Type": "application/json",
+    };
+    if (analystKey?.trim()) {
+      headers["X-Analyst-Key"] = analystKey.trim();
+    }
+    return requestJson<ReviewRecord>(
       `/api/v1/review-queue/${encodeURIComponent(analysisId)}`,
       {
         method: "PATCH",
-        headers: { "Content-Type": "application/json" },
+        headers,
         body: JSON.stringify(payload),
       }
-    ),
+    );
+  },
   getReports: () => requestJson<ReportMetadata[]>("/api/v1/reports"),
   getReportDownloadUrl: (analysisId: string) =>
     `${API_BASE_URL}/api/v1/reports/${encodeURIComponent(analysisId)}`,

@@ -36,6 +36,7 @@ from backend.app.schemas.research import (
     ModelVersionSchema,
     RobustnessResponse,
 )
+from backend.app.security.rate_limit import check_analyst_key, get_client_ip
 from backend.app.security.uploads import resolve_controlled_artifact
 from backend.app.services.analysis_service import AnalysisService
 from backend.app.services.report_generator import generate_analysis_pdf_report
@@ -64,6 +65,26 @@ def get_analysis_service(request: Request) -> AnalysisService:
 
 def get_research_service(request: Request) -> ResearchDataService:
     return request.app.state.research_service
+
+
+def enforce_analyze_rate_limit(request: Request) -> None:
+    limiter = getattr(request.app.state, "analyze_limiter", None)
+    if limiter is None:
+        return
+    allowed, retry_after = limiter.allow(get_client_ip(request))
+    if not allowed:
+        raise HTTPException(
+            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+            detail="Rate limit exceeded for webpage analysis. Please retry shortly.",
+            headers={"Retry-After": str(retry_after)},
+        )
+
+
+def require_analyst_access(
+    request: Request,
+    settings: Settings = Depends(get_settings_dep),
+) -> None:
+    check_analyst_key(request, settings)
 
 
 # ---------------------------------------------------------------------------
@@ -117,6 +138,7 @@ def readiness_check(request: Request) -> JSONResponse:
     response_model=AnalysisResponse,
     status_code=status.HTTP_201_CREATED,
     tags=["Analysis"],
+    dependencies=[Depends(enforce_analyze_rate_limit)],
 )
 async def analyze_webpage(
     request: Request,
@@ -389,6 +411,7 @@ def get_review_queue(
     "/review-queue/{analysis_id}",
     response_model=ReviewRecordSchema,
     tags=["Review Queue"],
+    dependencies=[Depends(require_analyst_access)],
 )
 def update_review_status(
     analysis_id: str,

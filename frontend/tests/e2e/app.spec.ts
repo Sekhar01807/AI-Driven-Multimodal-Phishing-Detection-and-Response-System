@@ -60,14 +60,35 @@ test.describe("PhishGuard Full-Stack E2E", () => {
     await expect(page.getByText("REVIEW_REQUIRED")).toBeVisible();
     await expect(page.getByText("Modality Outputs")).toBeVisible();
     await expect(
+      page.getByRole("link", { name: /Attach HTML \/ Screenshot/i })
+    ).toBeVisible();
+    await expect(
+      page.getByRole("button", { name: /Save Review/i })
+    ).toBeVisible();
+    await expect(
       page.getByRole("link", { name: /PDF Report/i })
     ).toBeVisible();
+  });
+
+  test("loads demo phishing fixture and runs full multimodal analysis", async ({
+    page,
+  }) => {
+    await page.goto("/analyze");
+    await page.getByRole("button", { name: /Load Phishing Sample/i }).click();
+    await expect(page.getByText("Full Multimodal")).toBeVisible();
+    await expect(page.getByText("phishing-fixture.html")).toBeVisible();
+    await page.getByRole("button", { name: /^Analyse$/i }).click();
+
+    await page.waitForURL(/\/analysis\/scan-/);
+    await expect(page.getByText("Full Multimodal")).toBeVisible();
+    await expect(page.getByText("Modality Outputs")).toBeVisible();
   });
 
   test("runs full multimodal upload analysis, filters investigations, and verifies report link", async ({
     page,
   }) => {
     await page.goto("/analyze");
+
     await page
       .getByLabel(/Target URL/i)
       .fill("https://portal.example.org/account/login");

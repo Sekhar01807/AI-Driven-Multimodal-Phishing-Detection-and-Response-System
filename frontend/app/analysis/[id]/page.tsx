@@ -2,8 +2,8 @@
 
 import React, { use, useEffect, useState } from "react";
 import Link from "next/link";
-import { Download } from "lucide-react";
-import { apiClient } from "@/lib/api";
+import { Download, Paperclip, Save } from "lucide-react";
+import { apiClient, ApiError } from "@/lib/api";
 import {
   analysisModeLabel,
   decisionBadgeStyle,
@@ -15,6 +15,7 @@ import {
 import {
   AlertBanner,
   Badge,
+  Button,
   Card,
   CardContent,
   CardHeader,
@@ -29,6 +30,14 @@ import {
 } from "@/components/charts/ModalityCharts";
 import type { AnalysisResponse } from "@/types/api";
 
+const REVIEW_STATUSES = [
+  "pending",
+  "in_review",
+  "confirmed_suspicious",
+  "confirmed_benign",
+  "escalated",
+];
+
 export default function AnalysisDetailPage({
   params,
 }: {
@@ -39,6 +48,13 @@ export default function AnalysisDetailPage({
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<"url" | "html" | "visual">("url");
+  const [reviewStatus, setReviewStatus] = useState("pending");
+  const [reviewerNotes, setReviewerNotes] = useState("");
+  const [analystKey, setAnalystKey] = useState("");
+  const [needsAnalystKey, setNeedsAnalystKey] = useState(false);
+  const [savingReview, setSavingReview] = useState(false);
+  const [reviewMessage, setReviewMessage] = useState<string | null>(null);
+  const [reviewError, setReviewError] = useState<string | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -47,6 +63,8 @@ export default function AnalysisDetailPage({
       .then((res) => {
         if (!active) return;
         setData(res);
+        setReviewStatus(res.review?.review_status ?? "pending");
+        setReviewerNotes(res.review?.reviewer_notes ?? "");
         setError(null);
       })
       .catch((err) => {
@@ -62,6 +80,38 @@ export default function AnalysisDetailPage({
       active = false;
     };
   }, [id]);
+
+  async function handleSaveReview(e: React.FormEvent) {
+    e.preventDefault();
+    if (!data) return;
+    setSavingReview(true);
+    setReviewMessage(null);
+    setReviewError(null);
+    try {
+      const updated = await apiClient.updateReviewRecord(
+        data.analysis_id,
+        {
+          review_status: reviewStatus,
+          reviewer_notes: reviewerNotes,
+        },
+        analystKey
+      );
+      setData({ ...data, review: updated });
+      setNeedsAnalystKey(false);
+      setReviewMessage("Saved analyst triage record.");
+    } catch (err) {
+      if (err instanceof ApiError && err.status === 401) {
+        setNeedsAnalystKey(true);
+        setReviewError("Enter a valid analyst key to save triage updates.");
+      } else {
+        setReviewError(
+          err instanceof Error ? err.message : "Failed to save triage record."
+        );
+      }
+    } finally {
+      setSavingReview(false);
+    }
+  }
 
   if (loading) {
     return (
@@ -108,7 +158,15 @@ export default function AnalysisDetailPage({
             { label: data.analysis_id },
           ]}
         />
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          {data.analysis_mode !== "full_multimodal" && (
+            <Link
+              href={`/analyze?url=${encodeURIComponent(data.submitted_url)}`}
+              className="inline-flex h-8 items-center gap-1.5 rounded-md border border-slate-200 bg-white px-3 text-xs font-medium text-slate-700 hover:bg-slate-50"
+            >
+              <Paperclip className="h-3.5 w-3.5" /> Attach HTML / Screenshot
+            </Link>
+          )}
           {data.decision === "REVIEW_REQUIRED" && (
             <Link
               href="/review-queue"
@@ -216,6 +274,74 @@ export default function AnalysisDetailPage({
       </div>
 
       {/* 3. Expandable Progressive Disclosure (Collapsed by default) */}
+      {(data.decision === "REVIEW_REQUIRED" || data.review !== null) && (
+        <Card>
+          <CardHeader
+            title="Analyst Triage"
+            description="Record human review status and notes (does not alter ML scores)"
+            action={
+              data.review?.reviewed_at ? (
+                <span className="text-[11px] text-slate-400">
+                  Updated {formatDateTime(data.review.reviewed_at)}
+                </span>
+              ) : undefined
+            }
+          />
+          <CardContent className="space-y-2.5">
+            <form
+              onSubmit={handleSaveReview}
+              className="grid grid-cols-1 gap-2.5 sm:grid-cols-12"
+            >
+              <select
+                value={reviewStatus}
+                onChange={(e) => setReviewStatus(e.target.value)}
+                aria-label="Analyst triage status"
+                className="h-9 rounded-md border border-slate-300 bg-white px-2.5 text-xs text-slate-800 sm:col-span-3"
+              >
+                {REVIEW_STATUSES.map((s) => (
+                  <option key={s} value={s}>
+                    {s}
+                  </option>
+                ))}
+              </select>
+              <input
+                type="text"
+                value={reviewerNotes}
+                onChange={(e) => setReviewerNotes(e.target.value)}
+                placeholder="Add triage rationale or investigation notes..."
+                aria-label="Analyst triage notes"
+                className="h-9 rounded-md border border-slate-300 bg-white px-3 text-xs text-slate-900 placeholder:text-slate-400 sm:col-span-7"
+              />
+              <Button
+                type="submit"
+                size="sm"
+                disabled={savingReview}
+                className="h-9 sm:col-span-2"
+              >
+                <Save className="h-3.5 w-3.5" />
+                {savingReview ? "Saving..." : "Save Review"}
+              </Button>
+            </form>
+            {needsAnalystKey && (
+              <input
+                type="password"
+                value={analystKey}
+                onChange={(e) => setAnalystKey(e.target.value)}
+                placeholder="Enter X-Analyst-Key token..."
+                aria-label="Analyst access token"
+                className="h-8 w-full max-w-xs rounded-md border border-slate-300 bg-white px-3 text-xs text-slate-900"
+              />
+            )}
+            {reviewMessage && (
+              <p className="text-xs font-medium text-emerald-700">
+                {reviewMessage}
+              </p>
+            )}
+            {reviewError && <AlertBanner tone="error" message={reviewError} />}
+          </CardContent>
+        </Card>
+      )}
+
       <CollapsibleSection
         title="Feature Contributions (TreeSHAP)"
         description="Expand to inspect top features driving each model score"

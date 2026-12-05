@@ -233,21 +233,46 @@ export default function RobustnessPage() {
                 <table className="w-full text-left text-xs">
                   <thead className="bg-slate-50 text-slate-600">
                     <tr>
-                      {Object.keys(data.html_sensitivity[0]).map((col) => (
-                        <th key={col} className="px-3 py-2 font-semibold">
-                          {col}
-                        </th>
-                      ))}
+                      <th className="px-4 py-2.5 font-semibold">Scenario</th>
+                      <th className="px-3 py-2.5 font-semibold">Eligible N</th>
+                      <th className="px-3 py-2.5 font-semibold">Mean |ΔP_html|</th>
+                      <th className="px-3 py-2.5 font-semibold">Max |ΔP_html|</th>
+                      <th className="px-3 py-2.5 font-semibold">HTML Flip Rate</th>
+                      <th className="px-3 py-2.5 font-semibold">Mean |ΔP_late|</th>
+                      <th className="px-3 py-2.5 font-semibold">Max |ΔP_late|</th>
+                      <th className="px-3 py-2.5 font-semibold">Late Flip Rate</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100">
+                  <tbody className="divide-y divide-slate-100 tabular-nums">
                     {data.html_sensitivity.map((row, idx) => (
-                      <tr key={idx}>
-                        {Object.values(row).map((val, cIdx) => (
-                          <td key={cIdx} className="px-3 py-2 font-mono">
-                            {val}
-                          </td>
-                        ))}
+                      <tr key={idx} className="hover:bg-slate-50/70">
+                        <td className="px-4 py-3 font-mono font-medium text-slate-900">
+                          {String(row.scenario ?? "")}
+                          <p className="mt-0.5 font-sans text-[11px] font-normal text-slate-500">
+                            {String(row.description ?? "")}
+                          </p>
+                        </td>
+                        <td className="px-3 py-3">{Number(row.samples_evaluated ?? 0)}</td>
+                        <td className="px-3 py-3 font-mono">
+                          {Number(row.mean_abs_delta_html ?? 0).toFixed(4)}
+                        </td>
+                        <td className="px-3 py-3 font-mono">
+                          {Number(row.max_abs_delta_html ?? 0).toFixed(4)}
+                        </td>
+                        <td className="px-3 py-3">
+                          {formatPercent(Number(row.html_flip_rate ?? 0))} (
+                          {Number(row.html_prediction_flips ?? 0)})
+                        </td>
+                        <td className="px-3 py-3 font-mono">
+                          {Number(row.mean_abs_delta_late ?? 0).toFixed(4)}
+                        </td>
+                        <td className="px-3 py-3 font-mono">
+                          {Number(row.max_abs_delta_late ?? 0).toFixed(4)}
+                        </td>
+                        <td className="px-3 py-3 font-semibold text-slate-900">
+                          {formatPercent(Number(row.late_fusion_flip_rate ?? 0))} (
+                          {Number(row.late_fusion_flips ?? 0)})
+                        </td>
                       </tr>
                     ))}
                   </tbody>
@@ -270,21 +295,46 @@ export default function RobustnessPage() {
                 <table className="w-full text-left text-xs">
                   <thead className="bg-slate-50 text-slate-600">
                     <tr>
-                      {Object.keys(data.visual_sensitivity[0]).map((col) => (
-                        <th key={col} className="px-3 py-2 font-semibold">
-                          {col}
-                        </th>
-                      ))}
+                      <th className="px-4 py-2.5 font-semibold">Scenario</th>
+                      <th className="px-3 py-2.5 font-semibold">Eligible N</th>
+                      <th className="px-3 py-2.5 font-semibold">Mean |ΔP_vis|</th>
+                      <th className="px-3 py-2.5 font-semibold">Max |ΔP_vis|</th>
+                      <th className="px-3 py-2.5 font-semibold">Visual Flip Rate</th>
+                      <th className="px-3 py-2.5 font-semibold">Mean |ΔP_late|</th>
+                      <th className="px-3 py-2.5 font-semibold">Max |ΔP_late|</th>
+                      <th className="px-3 py-2.5 font-semibold">Late Flip Rate</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100">
+                  <tbody className="divide-y divide-slate-100 tabular-nums">
                     {data.visual_sensitivity.map((row, idx) => (
-                      <tr key={idx}>
-                        {Object.values(row).map((val, cIdx) => (
-                          <td key={cIdx} className="px-3 py-2 font-mono">
-                            {val}
-                          </td>
-                        ))}
+                      <tr key={idx} className="hover:bg-slate-50/70">
+                        <td className="px-4 py-3 font-mono font-medium text-slate-900">
+                          {String(row.scenario ?? "")}
+                          <p className="mt-0.5 font-sans text-[11px] font-normal text-slate-500">
+                            {String(row.description ?? "")}
+                          </p>
+                        </td>
+                        <td className="px-3 py-3">{Number(row.samples_evaluated ?? 0)}</td>
+                        <td className="px-3 py-3 font-mono">
+                          {Number(row.mean_abs_delta_vis ?? 0).toFixed(4)}
+                        </td>
+                        <td className="px-3 py-3 font-mono">
+                          {Number(row.max_abs_delta_vis ?? 0).toFixed(4)}
+                        </td>
+                        <td className="px-3 py-3">
+                          {formatPercent(Number(row.visual_flip_rate ?? 0))} (
+                          {Number(row.visual_prediction_flips ?? 0)})
+                        </td>
+                        <td className="px-3 py-3 font-mono">
+                          {Number(row.mean_abs_delta_late ?? 0).toFixed(4)}
+                        </td>
+                        <td className="px-3 py-3 font-mono">
+                          {Number(row.max_abs_delta_late ?? 0).toFixed(4)}
+                        </td>
+                        <td className="px-3 py-3 font-semibold text-slate-900">
+                          {formatPercent(Number(row.late_fusion_flip_rate ?? 0))} (
+                          {Number(row.late_fusion_flips ?? 0)})
+                        </td>
                       </tr>
                     ))}
                   </tbody>

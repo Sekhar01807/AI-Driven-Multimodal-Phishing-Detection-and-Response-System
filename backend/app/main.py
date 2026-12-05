@@ -28,6 +28,7 @@ from backend.app.inference.predictor import UnifiedPhishingPredictor
 from backend.app.inference.registry import ModelRegistry
 import backend.app.models.entities  # noqa: F401 - register ORM models
 from backend.app.repositories.analysis_repo import AnalysisRepository
+from backend.app.security.rate_limit import SlidingWindowRateLimiter
 from backend.app.services.analysis_service import AnalysisService
 from backend.app.services.research_data import ResearchDataService
 
@@ -77,6 +78,10 @@ def create_app(settings_override: Optional[Settings] = None) -> FastAPI:
         app.state.predictor = predictor
         app.state.analysis_service = analysis_service
         app.state.research_service = research_service
+        app.state.analyze_limiter = SlidingWindowRateLimiter(
+            max_requests=settings.analyze_rate_limit_per_minute,
+            window_seconds=60,
+        )
 
         yield
         engine.dispose()

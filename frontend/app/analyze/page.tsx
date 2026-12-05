@@ -1,9 +1,10 @@
 "use client";
 
-import React, { useRef, useState } from "react";
-import { useRouter } from "next/navigation";
+import React, { Suspense, useEffect, useRef, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import {
   FileCode2,
+  FlaskConical,
   ImageIcon,
   Loader2,
   ScanSearch,
@@ -23,8 +24,63 @@ import {
 const MAX_HTML_BYTES = 2 * 1024 * 1024;
 const MAX_IMAGE_BYTES = 10 * 1024 * 1024;
 
-export default function AnalyzePage() {
+const FALLBACK_PNG_BYTES = Uint8Array.from(
+  atob(
+    "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
+  ),
+  (c) => c.charCodeAt(0)
+);
+
+async function buildFixtureScreenshot(
+  variant: "phishing" | "legitimate"
+): Promise<File> {
+  if (typeof document !== "undefined") {
+    const canvas = document.createElement("canvas");
+    canvas.width = 480;
+    canvas.height = 300;
+    const ctx = canvas.getContext("2d");
+    if (ctx) {
+      ctx.fillStyle = variant === "phishing" ? "#fff1f2" : "#f8fafc";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = variant === "phishing" ? "#be123c" : "#0f766e";
+      ctx.fillRect(0, 0, canvas.width, 46);
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(60, 74, 360, 180);
+      ctx.strokeStyle = "#cbd5e1";
+      ctx.strokeRect(60, 74, 360, 180);
+      ctx.fillStyle = "#0f172a";
+      ctx.font = "bold 16px sans-serif";
+      ctx.fillText(
+        variant === "phishing"
+          ? "Account Verification Required"
+          : "Library Reference Documentation",
+        84,
+        112
+      );
+      ctx.fillStyle = "#e2e8f0";
+      ctx.fillRect(84, 134, 312, 28);
+      ctx.fillRect(84, 174, 312, 28);
+      ctx.fillStyle = variant === "phishing" ? "#e11d48" : "#1d4ed8";
+      ctx.fillRect(84, 214, 140, 26);
+
+      const blob = await new Promise<Blob | null>((resolve) =>
+        canvas.toBlob(resolve, "image/png")
+      );
+      if (blob) {
+        return new File([blob], `${variant}-fixture.png`, {
+          type: "image/png",
+        });
+      }
+    }
+  }
+  return new File([FALLBACK_PNG_BYTES], `${variant}-fixture.png`, {
+    type: "image/png",
+  });
+}
+
+function AnalyzeForm() {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const htmlInputRef = useRef<HTMLInputElement>(null);
   const imgInputRef = useRef<HTMLInputElement>(null);
 
@@ -32,8 +88,16 @@ export default function AnalyzePage() {
   const [htmlFile, setHtmlFile] = useState<File | null>(null);
   const [screenshotFile, setScreenshotFile] = useState<File | null>(null);
   const [screenshotPreview, setScreenshotPreview] = useState<string | null>(null);
+  const [fixtureNote, setFixtureNote] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    const prefill = searchParams.get("url");
+    if (prefill && prefill.trim()) {
+      setUrl(prefill.trim());
+    }
+  }, [searchParams]);
 
   const isFullMultimodal = Boolean(htmlFile && screenshotFile);
   const isPartial = Boolean((htmlFile && !screenshotFile) || (!htmlFile && screenshotFile));
@@ -46,6 +110,7 @@ export default function AnalyzePage() {
 
   function handleHtmlSelect(file: File | null) {
     setError(null);
+    setFixtureNote(null);
     if (!file) {
       setHtmlFile(null);
       return;
@@ -64,6 +129,7 @@ export default function AnalyzePage() {
 
   function handleImageSelect(file: File | null) {
     setError(null);
+    setFixtureNote(null);
     if (screenshotPreview) {
       URL.revokeObjectURL(screenshotPreview);
       setScreenshotPreview(null);
@@ -88,6 +154,38 @@ export default function AnalyzePage() {
     }
     setScreenshotFile(file);
     setScreenshotPreview(URL.createObjectURL(file));
+  }
+
+  async function loadSampleFixture(variant: "phishing" | "legitimate") {
+    setError(null);
+    if (screenshotPreview) {
+      URL.revokeObjectURL(screenshotPreview);
+      setScreenshotPreview(null);
+    }
+
+    if (variant === "phishing") {
+      setUrl(
+        "http://secure-account-verify.login-session-check.example/auth/update.php?token=9182"
+      );
+      const htmlContent =
+        "<html><head><title>Sign in to verify your account</title></head><body><form action='http://collect.example/submit' method='post'><input type='password' name='pwd'/><button>Verify Now</button></form></body></html>";
+      setHtmlFile(
+        new File([htmlContent], "phishing-fixture.html", { type: "text/html" })
+      );
+      setFixtureNote("Loaded synthetic phishing demo fixture (runs live ML inference).");
+    } else {
+      setUrl("https://docs.python.org/3/library/urllib.parse.html");
+      const htmlContent =
+        "<html><head><title>urllib.parse — Parse URLs into components</title></head><body><main><h1>urllib.parse</h1><p>Standard library URL parsing module documentation.</p><a href='/3/library/index.html'>Index</a></main></body></html>";
+      setHtmlFile(
+        new File([htmlContent], "legitimate-fixture.html", { type: "text/html" })
+      );
+      setFixtureNote("Loaded synthetic legitimate demo fixture (runs live ML inference).");
+    }
+
+    const imgFile = await buildFixtureScreenshot(variant);
+    setScreenshotFile(imgFile);
+    setScreenshotPreview(URL.createObjectURL(imgFile));
   }
 
   async function handleSubmit(e: React.FormEvent) {
@@ -167,6 +265,28 @@ export default function AnalyzePage() {
                     </>
                   )}
                 </Button>
+              </div>
+              <div className="mt-2.5 flex flex-wrap items-center gap-2 text-[11px] text-slate-500">
+                <span className="inline-flex items-center gap-1 font-medium text-slate-600">
+                  <FlaskConical className="h-3 w-3" /> Demo fixtures:
+                </span>
+                <button
+                  type="button"
+                  onClick={() => void loadSampleFixture("phishing")}
+                  className="rounded border border-slate-200 bg-slate-50 px-2 py-0.5 font-medium text-slate-700 hover:bg-slate-100"
+                >
+                  Load Phishing Sample
+                </button>
+                <button
+                  type="button"
+                  onClick={() => void loadSampleFixture("legitimate")}
+                  className="rounded border border-slate-200 bg-slate-50 px-2 py-0.5 font-medium text-slate-700 hover:bg-slate-100"
+                >
+                  Load Legitimate Sample
+                </button>
+                {fixtureNote && (
+                  <span className="text-blue-700">{fixtureNote}</span>
+                )}
               </div>
             </div>
 
@@ -292,5 +412,13 @@ export default function AnalyzePage() {
         </CardContent>
       </Card>
     </div>
+  );
+}
+
+export default function AnalyzePage() {
+  return (
+    <Suspense fallback={<div className="mx-auto max-w-2xl h-72" />}>
+      <AnalyzeForm />
+    </Suspense>
   );
 }

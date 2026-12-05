@@ -229,3 +229,56 @@ def test_database_unavailable_handled_safely(tmp_path: Path):
         hist = tc.get("/api/v1/history")
         assert hist.status_code == 503
         assert "unavailable" in hist.json()["detail"].lower()
+
+
+def test_analyze_rate_limit_returns_429(tmp_path: Path):
+    settings = Settings(
+        project_root=PROJECT_ROOT,
+        database_url=f"sqlite:///{(tmp_path / 'rate.db').as_posix()}",
+        app_storage_dir=tmp_path / "storage",
+        analyze_rate_limit_per_minute=2,
+    )
+    app = create_app(settings_override=settings)
+    with TestClient(app) as tc:
+        r1 = tc.post("/api/v1/analyze", data={"url": "https://example.org/a"})
+        r2 = tc.post("/api/v1/analyze", data={"url": "https://example.org/b"})
+        r3 = tc.post("/api/v1/analyze", data={"url": "https://example.org/c"})
+        assert r1.status_code == 201
+        assert r2.status_code == 201
+        assert r3.status_code == 429
+        assert "Retry-After" in r3.headers
+
+
+def test_review_queue_requires_analyst_key_when_configured(tmp_path: Path):
+    settings = Settings(
+        project_root=PROJECT_ROOT,
+        database_url=f"sqlite:///{(tmp_path / 'auth.db').as_posix()}",
+        app_storage_dir=tmp_path / "storage",
+        analyst_api_key="secret-triage-token",
+    )
+    app = create_app(settings_override=settings)
+    with TestClient(app) as tc:
+        scan = tc.post("/api/v1/analyze", data={"url": "https://example.org/need-review"})
+        assert scan.status_code == 201
+        aid = scan.json()["analysis_id"]
+
+        unauth = tc.patch(
+            f"/api/v1/review-queue/{aid}",
+            json={"review_status": "in_review", "reviewer_notes": "Checking"},
+        )
+        assert unauth.status_code == 401
+
+        wrong = tc.patch(
+            f"/api/v1/review-queue/{aid}",
+            headers={"X-Analyst-Key": "wrong-key"},
+            json={"review_status": "in_review", "reviewer_notes": "Checking"},
+        )
+        assert wrong.status_code == 401
+
+        ok = tc.patch(
+            f"/api/v1/review-queue/{aid}",
+            headers={"X-Analyst-Key": "secret-triage-token"},
+            json={"review_status": "confirmed_suspicious", "reviewer_notes": "Verified."},
+        )
+        assert ok.status_code == 200
+        assert ok.json()["review_status"] == "confirmed_suspicious"
